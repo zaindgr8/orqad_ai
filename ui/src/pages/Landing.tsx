@@ -1,11 +1,28 @@
-import { useEffect } from "react";
+import { useEffect, type ReactNode } from "react";
 import { Link } from "@/lib/router";
 import { ArrowRight, Check, X } from "lucide-react";
 import { OrqadLogo, OrqadMark, TeammateFace } from "../components/OrqadMark";
 import { cn } from "../lib/utils";
+import { useSuppressConnectionBanner } from "../components/ConnectionStatusBanner";
 
 /** Where every "open the app" button goes: the signed-in home of the user's organisation. */
 export const ORQAD_APP_HOME_PATH = "/home";
+
+/**
+ * When the landing page is hosted on its own (for example on Vercel), set
+ * VITE_ORQAD_APP_URL at build time to the app's public address so every
+ * "open the app" button leaves the static site for the running Orqad server.
+ */
+export function orqadAppHref(appUrl: string | undefined = import.meta.env.VITE_ORQAD_APP_URL): string | null {
+  const base = appUrl?.trim().replace(/\/+$/, "");
+  return base ? `${base}${ORQAD_APP_HOME_PATH}` : null;
+}
+
+function AppLink({ className, children }: { className?: string; children: ReactNode }) {
+  const external = orqadAppHref();
+  if (external) return <a href={external} className={className}>{children}</a>;
+  return <Link to={ORQAD_APP_HOME_PATH} className={className}>{children}</Link>;
+}
 
 type Teammate = {
   name: string;
@@ -96,6 +113,9 @@ function TeammateCard({ teammate }: { teammate: Teammate }) {
 }
 
 export function LandingPage() {
+  // A separately hosted landing page has no Orqad server behind it, so the
+  // app-wide "Connection interrupted" notice would be wrong there.
+  useSuppressConnectionBanner(orqadAppHref() !== null);
   useEffect(() => {
     const previous = document.title;
     document.title = "Orqad AI: Hire an AI Squad That Never Sleeps";
@@ -138,9 +158,9 @@ export function LandingPage() {
             <a href="#how-it-works" className="orqad-nav-link max-md:hidden">How it works</a>
             <a href="#squad" className="orqad-nav-link max-md:hidden">Meet the squad</a>
             <a href="#control" className="orqad-nav-link max-md:hidden">Why it’s safe</a>
-            <Link to={ORQAD_APP_HOME_PATH} className="orqad-button orqad-button-primary">
+            <AppLink className="orqad-button orqad-button-primary">
               Open dashboard
-            </Link>
+            </AppLink>
           </nav>
         </div>
       </header>
@@ -156,9 +176,9 @@ export function LandingPage() {
                 An entire AI team, working towards your goals, for the price of a software subscription.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-3">
-                <Link to={ORQAD_APP_HOME_PATH} className="orqad-button orqad-button-primary orqad-button-lg">
+                <AppLink className="orqad-button orqad-button-primary orqad-button-lg">
                   Build my squad <ArrowRight className="size-5" aria-hidden="true" />
-                </Link>
+                </AppLink>
                 <a href="#squad" className="orqad-button orqad-button-quiet orqad-button-lg">
                   Meet your squad
                 </a>
@@ -288,9 +308,9 @@ export function LandingPage() {
               </div>
               <h2 id="orqad-cta-title" className="orqad-heading mt-6">Your new team doesn’t need coffee.</h2>
               <p className="mt-3 max-w-xl">Set a goal, hire your squad and see the first results on your dashboard today.</p>
-              <Link to={ORQAD_APP_HOME_PATH} className="orqad-button orqad-button-on-violet orqad-button-lg mt-8">
+              <AppLink className="orqad-button orqad-button-on-violet orqad-button-lg mt-8">
                 Build my squad <ArrowRight className="size-5" aria-hidden="true" />
-              </Link>
+              </AppLink>
             </div>
           </div>
         </section>
@@ -305,7 +325,7 @@ export function LandingPage() {
             </p>
           </div>
           <div className="flex flex-col items-start gap-3 text-sm">
-            <Link to={ORQAD_APP_HOME_PATH} className="font-semibold text-primary">Open dashboard</Link>
+            <AppLink className="font-semibold text-primary">Open dashboard</AppLink>
             <span className="flex items-center gap-2 text-muted-foreground">
               <OrqadMark className="size-4" /> Orqad AI · hire your squad
             </span>
