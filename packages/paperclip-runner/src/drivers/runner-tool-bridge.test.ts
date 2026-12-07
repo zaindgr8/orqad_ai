@@ -272,7 +272,7 @@ describe("runner semantic MCP bridge", () => {
     ).toMatchObject({
       result: {
         isError: true,
-        content: [{ text: "Paperclip tool call timed out" }],
+        content: [{ text: "Orqad tool call timed out" }],
       },
     });
   });
@@ -316,7 +316,7 @@ describe("runner semantic MCP bridge", () => {
     expect(await (await pending).json()).toMatchObject({
       result: {
         isError: true,
-        content: [{ text: "Paperclip tool call cancelled" }],
+        content: [{ text: "Orqad tool call cancelled" }],
       },
     });
     expect(aborted).toHaveBeenCalledOnce();
@@ -335,7 +335,7 @@ describe("runner semantic MCP bridge", () => {
     await bridge.close();
     expect(signal?.aborted).toBe(true);
     expect(await (await pending).json()).toMatchObject({ result: { isError: true,
-      content: [{ text: "Paperclip tool call cancelled" }],
+      content: [{ text: "Orqad tool call cancelled" }],
     } });
   });
 
@@ -616,7 +616,7 @@ describe("provider tool-use identity", () => {
     await vi.waitFor(() => expect(handler).toHaveBeenCalledOnce());
     expect((await rpc(bridge, { method: "notifications/cancelled", params: { requestId: 4 } })).status).toBe(202);
     expect(signal?.aborted).toBe(true);
-    expect(await (await pending).json()).toMatchObject({ result: { isError: true, content: [{ text: "Paperclip tool call cancelled" }] } });
+    expect(await (await pending).json()).toMatchObject({ result: { isError: true, content: [{ text: "Orqad tool call cancelled" }] } });
   });
 
   it("cancels only the call of the MCP session that sent the cancel when two sessions reuse a request id", async () => {
@@ -637,7 +637,7 @@ describe("provider tool-use identity", () => {
     expect((await send("session-a", { method: "notifications/cancelled", params: { requestId: 7 } })).status).toBe(202);
     expect(signals.get("toolu_first")?.aborted).toBe(true);
     expect(signals.get("toolu_second")?.aborted).toBe(false);
-    expect(await (await first).json()).toMatchObject({ result: { isError: true, content: [{ text: "Paperclip tool call cancelled" }] } });
+    expect(await (await first).json()).toMatchObject({ result: { isError: true, content: [{ text: "Orqad tool call cancelled" }] } });
     expect((await send("session-b", { method: "notifications/cancelled", params: { requestId: 7 } })).status).toBe(202);
     expect(signals.get("toolu_second")?.aborted).toBe(true);
     await second;

@@ -188,7 +188,7 @@ describe("pi_local execute", () => {
           cwd: workspace,
           model: "google/gemini-3-flash-preview",
           promptTemplate: "Keep working.",
-          // The implicit legacy default applies only to the canonical Paperclip
+          // The implicit legacy default applies only to the canonical Orqad
           // operational skill, so this unrelated skill remains unselected.
           paperclipRuntimeSkills: [
             { key: "not-injected", runtimeName: "not-injected", source: nonInjectedSkillDir },

@@ -596,7 +596,7 @@ export function fakeSlackFetch(botId = `U-BOT-${randomUUID()}`) {
           JSON.stringify({
             ok: true,
             team_id: "T-PAPERCLIP",
-            team: "Paperclip Test",
+            team: "Orqad Test",
             user_id: botId,
             user: `maya-${botId.slice(-8)}`,
           }),
@@ -703,7 +703,7 @@ export function fakeTelegramFetch(
           result: {
             id: botId,
             username: `paperclip_${botId}_bot`,
-            first_name: "Paperclip Test",
+            first_name: "Orqad Test",
           },
         }),
         { status: 200, headers: { "content-type": "application/json" } },

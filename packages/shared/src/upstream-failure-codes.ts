@@ -1,11 +1,11 @@
 /**
  * Structured error codes emitted with HTTP 502 when a remote MCP server, OAuth
- * authorization server, or remote HTTP target fails — rather than Paperclip
+ * authorization server, or remote HTTP target fails — rather than Orqad
  * itself being unavailable.
  *
  * Shared between the server failure sanitizer and the UI error classifier so
  * both layers agree on which structured 502 responses are upstream failures
- * versus Paperclip outages, and which of those failures are retryable.
+ * versus Orqad outages, and which of those failures are retryable.
  */
 export const UPSTREAM_MCP_OAUTH_FAILURE_CODES = [
   "mcp_remote_http_error",

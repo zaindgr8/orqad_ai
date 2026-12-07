@@ -10,7 +10,7 @@ import { getConnectableAppDefinition } from "@paperclipai/shared";
 
 /**
  * Credentials for AWS's hosted MCP server, minted on the control plane for each
- * connection. A connection proves who it is with a Paperclip-signed OIDC token
+ * connection. A connection proves who it is with an Orqad-signed OIDC token
  * (role method) or its own stored access key, gets short-lived AWS credentials,
  * and exchanges them for a one-hour MCP bearer token. Agents never see any of it.
  */
@@ -223,18 +223,18 @@ export function classifyAwsMcpError(step: Step, error: unknown): AwsMcpCredentia
     if (details.code === "workload_identity_issuer_changed") {
       return new AwsMcpCredentialError(
         "aws_issuer_changed", 409,
-        "This Paperclip instance's address changed since AWS was connected. Register the new identity provider address in AWS, then reconnect AWS.",
+        "This Orqad instance's address changed since AWS was connected. Register the new identity provider address in AWS, then reconnect AWS.",
         "error",
       );
     }
     if (details.code === "workload_identity_unavailable") {
       return new AwsMcpCredentialError(
         "aws_identity_unavailable", 422,
-        "The AWS role method needs this Paperclip instance to have a stable public HTTPS address. Use an access key instead.",
+        "The AWS role method needs this Orqad instance to have a stable public HTTPS address. Use an access key instead.",
         "error",
       );
     }
-    return new AwsMcpCredentialError("aws_unavailable", 503, "Paperclip could not prepare this AWS connection's identity. Try again.", "degraded");
+    return new AwsMcpCredentialError("aws_unavailable", 503, "Orqad could not prepare this AWS connection's identity. Try again.", "degraded");
   }
   const transient = !status || status >= 500 || status === 429
     || ["ThrottlingException", "Throttling", "TimeoutError", "RequestTimeout", "IDPCommunicationError"].includes(name ?? "");

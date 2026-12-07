@@ -162,7 +162,7 @@ describe("ACPX sidecar provider-started Claude turns", () => {
       expect(await send("session.provider_turn", { turnId: "turn-1", armed: true })).toEqual({ armed: true });
       release("offer");
       await sidecar.next(frame => frame.eventType === "runtime.turn_started");
-      expect(await request("turn.start", { turnId: "turn-2", message: "Paperclip's turn." })).toMatchObject({ ok: false,
+      expect(await request("turn.start", { turnId: "turn-2", message: "Orqad's turn." })).toMatchObject({ ok: false,
         error: { message: expect.stringContaining("already has an active turn") } });
       expect(await send("turn.cancel", { turnId: PROVIDER, reason: "Stop" })).toEqual({ cancelled: true, sessionClosed: true });
       const terminal = await sidecar.next(frame => frame.eventType === "runtime.turn_terminal" && frame.turnId === PROVIDER);
@@ -357,7 +357,7 @@ describe("ACPX sidecar provider-started Claude turns", () => {
       await superseded.send("turn.start", { turnId: "turn-1", message: "Start." });
       await superseded.sidecar.next(frame => frame.eventType === "runtime.turn_terminal" && frame.turnId === "turn-1");
       expect(await superseded.send("session.provider_turn", { turnId: "turn-1", armed: true })).toEqual({ armed: true });
-      await superseded.send("turn.start", { turnId: "turn-2", message: "Paperclip's next turn." });
+      await superseded.send("turn.start", { turnId: "turn-2", message: "Orqad's next turn." });
       await superseded.sidecar.next(frame => frame.eventType === "runtime.turn_terminal" && frame.turnId === "turn-2");
       superseded.release("offer");
       await expect.poll(() => superseded.observed().dropped, { timeout: 5_000 }).toBe(true);

@@ -153,7 +153,7 @@ describe("managed Google access removal", () => {
     expect(resolveConnectionGrantSecret).not.toHaveBeenCalled();
   });
 
-  it("reports access not ended when Paperclip Cloud is not configured or the token is unreadable", async () => {
+  it("reports access not ended when Orqad Cloud is not configured or the token is unreadable", async () => {
     resolveConnectionGrantSecret.mockRejectedValueOnce(new Error("missing"));
     const removal = createManagedGoogleAccessRemoval(fakeDb(), { currentCloudConnector: () => null });
     await expect(run(removal, managedGoogle, [
@@ -162,7 +162,7 @@ describe("managed Google access removal", () => {
     ])).resolves.toEqual({ provider: "google", result: "not_ended", outcomes: ["credential_unavailable", "broker_unavailable"] });
   });
 
-  it("reports access not ended when creating the Paperclip Cloud client throws", async () => {
+  it("reports access not ended when creating the Orqad Cloud client throws", async () => {
     const removal = createManagedGoogleAccessRemoval(fakeDb(), {
       currentCloudConnector: () => { throw new Error("instance key is invalid"); },
     });

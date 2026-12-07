@@ -558,7 +558,7 @@ async function dispatch(
   if (request.command === "turn.cancel" && providerTurnId !== null && request.params.turnId === providerTurnId) {
     const activeHost = requireHost();
     providerCycles?.cancel();
-    await activeHost.close({ reason: boundedOptionalText(request.params.reason, "Paperclip cancellation", 4_000) });
+    await activeHost.close({ reason: boundedOptionalText(request.params.reason, "Orqad cancellation", 4_000) });
     return { cancelled: true, sessionClosed: activeHost.isClosed() };
   }
   if (request.command === "turn.cancel") {
@@ -568,7 +568,7 @@ async function dispatch(
     await activeHost.interruptActiveTurn(
       boundedOptionalText(
         request.params.reason,
-        "Paperclip cancellation",
+        "Orqad cancellation",
         4_000,
       ),
     );
@@ -631,7 +631,7 @@ async function dispatch(
       pending.reject(
         new Error(
           safeText(
-            text(record(request.params.error).message, "Paperclip tool failed"),
+            text(record(request.params.error).message, "Orqad tool failed"),
           ),
         ),
       );
@@ -715,7 +715,7 @@ async function dispatch(
     );
     await closeSidecarHostForCommand(
       activeHost,
-      boundedOptionalText(request.params.reason, "Paperclip suspension", 4_000),
+      boundedOptionalText(request.params.reason, "Orqad suspension", 4_000),
       undefined,
       (cleanup) => retainActiveHostCleanup(activeHost, cleanup),
     );
@@ -737,7 +737,7 @@ async function dispatch(
       const activeHost = host;
       await closeSidecarHostForCommand(
         activeHost,
-        boundedOptionalText(request.params.reason, "Paperclip close", 4_000),
+        boundedOptionalText(request.params.reason, "Orqad close", 4_000),
         undefined,
         (cleanup) => retainActiveHostCleanup(activeHost, cleanup),
       );

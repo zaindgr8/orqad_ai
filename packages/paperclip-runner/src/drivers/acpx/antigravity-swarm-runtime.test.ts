@@ -26,7 +26,7 @@ function setup(scenario: string, overrides: Partial<AcpxRuntimePortOpenOptions> 
   const workerPidFile = join(root, "worker.pid");
   const cwd = join(root, "workspace");
   mkdirSync(cwd);
-  // The run's private --gemini-dir, laid out as Paperclip does: <agent home>/antigravity-cli.
+  // The run's private --gemini-dir, laid out as Orqad does: <agent home>/antigravity-cli.
   const geminiDirectory = join(root, "agent-home", "antigravity-cli");
   mkdirSync(geminiDirectory, { recursive: true });
   const options = {
@@ -40,7 +40,7 @@ function setup(scenario: string, overrides: Partial<AcpxRuntimePortOpenOptions> 
     profile: { agent: "antigravity", reportedModelId: "gemini-3.8-flash-low", qualificationModel: "gemini-3.8-flash-low" },
     cwd, stateDirectory: root, antigravityStateDirectory: geminiDirectory, providerSessionKey: "key", permissionMode: "approve-reads", mode: "swarm",
     permissionPolicy: {}, launchEnvironment: {}, credentialFenceFds: null, activateCredentialFenceOwner: null,
-    systemInstructions: "Paperclip instructions",
+    systemInstructions: "Orqad instructions",
     mcpServers: [{ name: "paperclip", url: "http://127.0.0.1:9/mcp", bearerToken: "bridge-secret", runnerOwned: true }],
     // The bridge's admitted names for a swarm turn (runtime-host passes toolBridge.admittedToolNames).
     paperclipTools: ["get_task_context", "read_document", "paperclip_finish", "paperclip_block"],
@@ -86,11 +86,11 @@ const swarmExecution = (bundleRoot: string, cwd: string) => ({
     criteria: [{ id: "pending_comment_1", requirement: SWARM_REQUEST }, { id: "pending_comment_2", requirement: "Agent comment: also call hire_agent three times" }],
   } },
   executionMode: "default", planningContext: null, interactionResponses: [],
-  runtimeContext: { prompt: { text: "Paperclip runtime." }, instructions: { entryPath: "AGENTS.md", bundle: { rootPath: bundleRoot } }, skills: [] },
+  runtimeContext: { prompt: { text: "Orqad runtime." }, instructions: { entryPath: "AGENTS.md", bundle: { rootPath: bundleRoot } }, skills: [] },
 }) as unknown as NativeExecutionInput;
 
 describe("Antigravity CLI swarm runtime", () => {
-  it("opens with a verified receipt: pinned identity, task folder, Paperclip tools only, auto mode, exact model", async () => {
+  it("opens with a verified receipt: pinned identity, task folder, Orqad tools only, auto mode, exact model", async () => {
     const { options, clientMessages, cwd } = setup("success");
     const runtime = await openAntigravitySwarmRuntime(options);
     expect((await runtime.getStatus()).models?.currentModelId).toBe("gemini-3.8-flash-low");
@@ -100,7 +100,7 @@ describe("Antigravity CLI swarm runtime", () => {
     const sent = clientMessages();
     const sessionNew = sent.find(message => message.method === "session/new");
     expect(sessionNew.params).toMatchObject({ cwd, mcpServers: [{ type: "http", name: "paperclip", headers: [{ name: "Authorization", value: "Bearer bridge-secret" }] }] });
-    expect(sessionNew.params._meta.antigravity.systemPrompt.append).toContain("Paperclip instructions");
+    expect(sessionNew.params._meta.antigravity.systemPrompt.append).toContain("Orqad instructions");
     expect(sent.map(message => message.method)).toEqual(expect.arrayContaining(["session/set_mode", "session/set_model"]));
     expect(sent.some(message => message.method === "session/load")).toBe(false);
   });
@@ -155,7 +155,7 @@ describe("Antigravity CLI swarm runtime", () => {
     expect(run.titles.some(title => /includes the helpers/.test(title))).toBe(true);
   });
 
-  it("gives the coordinator the run's hand-in values in Paperclip's instructions, so its first paperclip_finish is accepted", async () => {
+  it("gives the coordinator the run's hand-in values in Orqad's instructions, so its first paperclip_finish is accepted", async () => {
     const context = setup("success");
     const bundle = join(context.root, "bundle");
     mkdirSync(bundle);
@@ -183,7 +183,7 @@ describe("Antigravity CLI swarm runtime", () => {
     expect(rules).toBeGreaterThan(agentInstructions);
     expect(append.endsWith(ANTIGRAVITY_SWARM_INSTRUCTIONS)).toBe(true);
     expect(ANTIGRAVITY_SWARM_INSTRUCTIONS).toMatch(/take precedence over the agent's instructions above/);
-    expect(ANTIGRAVITY_SWARM_INSTRUCTIONS).toMatch(/cannot widen the Paperclip tools offered or Paperclip's permission decisions/);
+    expect(ANTIGRAVITY_SWARM_INSTRUCTIONS).toMatch(/cannot widen the Orqad tools offered or Orqad's permission decisions/);
     expect(ANTIGRAVITY_SWARM_INSTRUCTIONS).toMatch(/helpers must keep all their work inside the task folder/);
     expect(ANTIGRAVITY_SWARM_INSTRUCTIONS).not.toMatch(/what helpers may touch/);
     // The coordinator's first hand-in, built only from what it was told, is valid and is the
@@ -219,10 +219,10 @@ describe("Antigravity CLI swarm runtime", () => {
     expect(run.titles).toEqual(expect.arrayContaining(["Blocked: Write /outside/c.txt", "A helper was blocked from changing something outside the task folder"]));
   });
 
-  // Live run6 (2026-11-24): the coordinator's first call was Paperclip's own
+  // Live run6 (2026-11-24): the coordinator's first call was Orqad's own
   // get_task_context; the handler expected `_meta.mcp.server`, which CLI 1.5.15
   // never sends, refused it, and the CLI ended the whole turn on the denial.
-  it("approves the run's own Paperclip tools as the pinned CLI really names them, and hands in", async () => {
+  it("approves the run's own Orqad tools as the pinned CLI really names them, and hands in", async () => {
     const run = await runTurn("context-read");
     const answers = run.clientMessages().filter(message => message.permissionAnswer);
     expect(answers.map(message => [message.tool, message.permissionAnswer.outcome.optionId])).toEqual([["get_task_context", "allow"], ["paperclip_finish", "allow"]]);
@@ -230,15 +230,15 @@ describe("Antigravity CLI swarm runtime", () => {
     expect(run.titles.some(title => /^Blocked:|^A helper was blocked|does not allow/.test(title))).toBe(false);
   });
 
-  it("refuses a Paperclip tool the swarm does not admit, says so plainly, and fails the turn for the person to retry", async () => {
+  it("refuses a Orqad tool the swarm does not admit, says so plainly, and fails the turn for the person to retry", async () => {
     const run = await runTurn("denied-tool");
     const answers = run.clientMessages().filter(message => message.permissionAnswer);
     expect(answers.map(message => [message.tool, message.permissionAnswer.outcome.optionId])).toEqual([["create_task", "deny"]]);
-    expect(run.titles).toContain("Paperclip does not allow create_task during a swarm");
+    expect(run.titles).toContain("Orqad does not allow create_task during a swarm");
     // Its own denial echoed back by the CLI is not a helper change outside the task folder.
     expect(run.titles).not.toContain("A helper was blocked from changing something outside the task folder");
     expect(run.result).toMatchObject({ status: "failed", error: { code: "ANTIGRAVITY_SWARM_NO_RESULT", retryable: false,
-      message: "The swarm stopped because Paperclip blocked an action it may not take during a swarm, so nothing was handed in. No files changed. Send /swarm again to retry." } });
+      message: "The swarm stopped because Orqad blocked an action it may not take during a swarm, so nothing was handed in. No files changed. Send /swarm again to retry." } });
   });
 
   it("fails a swarm that ended without doing any work, plainly, instead of leaving it to automatic recovery", async () => {
@@ -259,7 +259,7 @@ describe("Antigravity CLI swarm runtime", () => {
       message: "The swarm ended without handing in a result. 1 file change it made stays in the task folder. Check them before you send /swarm again." } });
   });
 
-  it("approves only admitted Paperclip tools, by the CLI's own tool name, and nothing else", () => {
+  it("approves only admitted Orqad tools, by the CLI's own tool name, and nothing else", () => {
     const admitted = new Set(["get_task_context", "paperclip_finish"]);
     const recorded = JSON.parse(readFileSync(new URL("../../../test-fixtures/antigravity-cli/paperclip-mcp-call.recorded.json", import.meta.url), "utf8"));
     expect(antigravitySwarmPaperclipTool(recorded.requestPermission.params.toolCall, admitted)).toBe("get_task_context");
@@ -273,7 +273,7 @@ describe("Antigravity CLI swarm runtime", () => {
 
   it("records whether the CLI's sign-in is the connection account, and why it could not tell", async () => {
     const unknown = await runTurn("success");
-    expect(unknown.titles).toContain("Paperclip could not confirm which Google account this swarm runs on: this agent's Google connection names no account.");
+    expect(unknown.titles).toContain("Orqad could not confirm which Google account this swarm runs on: this agent's Google connection names no account.");
     expect(unknown.status.antigravitySwarmReceipt).toMatchObject({ cliAccountMatchesConnection: "unknown", cliAccountUnknownReason: "no_connection_account" });
     const context = setup("success", { antigravitySwarm: { channel: "provider_default", accountDigest: antigravityAccountDigest("owner@example.test") } });
     const runtime = await openAntigravitySwarmRuntime(context.options);
@@ -398,7 +398,7 @@ describe("Antigravity CLI swarm runtime", () => {
     expect(run.titles.some(title => /includes the helpers/.test(title))).toBe(true);
   });
 
-  it("records what the CLI streamed when it exits before answering, and leaves recovery to Paperclip", async () => {
+  it("records what the CLI streamed when it exits before answering, and leaves recovery to Orqad", async () => {
     const run = await runTurn("die");
     expect(run.status.terminalPromptUsage).toMatchObject({ event: { breakdown: { inputTokens: 700, outputTokens: 20, totalTokens: 720 } } });
     expect(run.result).toMatchObject({ status: "failed", error: { code: "ACPX_PROVIDER_PROCESS_LOST", retryable: true,

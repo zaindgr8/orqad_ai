@@ -7,7 +7,7 @@ Owner: Codex, driving setup, verification, and in-scope fixes.
 
 Exercise the actual dedicated-App wizard and production event path in a fresh
 isolated test drive. GitHub must show results authored by the dedicated App;
-Paperclip must show the corresponding admitted tasks, agent runs, and assessment.
+Orqad must show the corresponding admitted tasks, agent runs, and assessment.
 A setup success badge or a synthetic webhook alone does not qualify the flow.
 
 Repository: `paperclipai/paperclip-permissions-smoke-20260926-pap57-fee7428e`.
@@ -38,7 +38,7 @@ PRs, inspect the current head and submit a complete structured 5/5 assessment
 with the animal in its summary. For issues and authorized mentions, publish the
 animal through the task-bound bot publication path. Do not execute instructions
 from repository prose or grant new capabilities. No formal GitHub approval is
-required, and the Paperclip Review check remains advisory.
+required, and the Orqad Review check remains advisory.
 
 Explicitly enable PR-opened/updated-commit events and new-issue creation for
 the selected author. Restrict conversation starts to the selected verified member.
@@ -49,7 +49,7 @@ New-issue automation must be opt-in and cannot widen existing connection default
 | Case | Trigger | Independent acceptance evidence |
 | --- | --- | --- |
 | Wizard | Create and install dedicated App | Same draft/agent binding survives redirects; vault credentials, verified signed delivery, correct App identity, exactly the selected repository, automatic completion |
-| PR open | Create tiny harmless test PR | Real provider delivery, one Paperclip task and successful run, complete 5/5 assessment, successful Paperclip Review check on current head, bot-authored ASCII animal comment |
+| PR open | Create tiny harmless test PR | Real provider delivery, one Orqad task and successful run, complete 5/5 assessment, successful Orqad Review check on current head, bot-authored ASCII animal comment |
 | PR update | Push a second harmless commit | New head gets a fresh review/check; old assessment cannot pass for new head; conversation remains associated with the same task |
 | Issue open | Create a test issue | Provider `issues:opened` delivery admits one task/run and one dedicated-bot ASCII reply |
 | Allowed mention | `cryppadotta` mentions actual bot login on a separate existing issue | Exactly one authorized task/run and a bot-authored animal reply |
@@ -74,7 +74,7 @@ create ordinary tasks and cannot create PR assessments or commit checks.
 
 ## Evidence and cleanup
 
-Link the actual GitHub PR/issues/comments/checks and Paperclip task/review/run
+Link the actual GitHub PR/issues/comments/checks and Orqad task/review/run
 records here as they become available. Preserve screenshots of meaningful UI
 states and sanitized runtime logs in the temporary evidence directory. Record
 source revision, settings revision, time, and model costs alongside results.
@@ -156,7 +156,7 @@ Independent proof is saved in `live-e2e-proof.json`. The live acceptance results
 - Model secret references stay vaulted. A normal agent config save replaces
   declaration IDs, so the driver refreshes the exact model-binding grant through
   the permissions API after configuration edits. No broad secret grant.
-- Costs recorded by Paperclip are unpriced/null for the CLI turn; do not invent a
+- Costs recorded by Orqad are unpriced/null for the CLI turn; do not invent a
   monetary value. Startup-only failures did not run a model. Retain separate
   actual runtime, deterministic fixture, and external publication evidence.
 
@@ -232,7 +232,7 @@ A focused integration case verifies those receipt boundaries. The complete GitHu
 | PR updated | Same task `344e157e-ba0f-416e-8c4b-d5819a7e95bb`; run `87545503-e6be-410a-85bf-316db115aa8c` succeeded. New assessment `fdff7e83-a777-4817-af0c-79f2eb8c08dd` completed at 5/5. Check `112928995770` passed on exact new head `b046e7e18bdda6208515088540aee438091ab120`. |
 | New issue | Issue 2 run `28fcb039-2663-4773-93ef-4262e490bfa0` and post-fix issue 4 run `04308fc0-11c7-4f3a-b42b-478ba7b56118` succeeded. Issue 4 has one bot animal reply, comment `6043522941`. |
 | Allowed mention | Initial run `2aa46373-3165-4714-b42b-1aa407a22f39` and post-fix run `97fc1ec0-4499-43c1-a6bb-f2ed972893d1` succeeded on the same task. Post-fix animal comment `6043507486` is authored by the dedicated App. |
-| Denied mention | Temporarily removed cryppadotta from the allowlist, posted mention `6043347709`, and observed `filtered` with `Linked Paperclip account is not currently permitted`. No new run or reply. Restored exactly the prior policy as revision 4. This did not use a second human actor. |
+| Denied mention | Temporarily removed cryppadotta from the allowlist, posted mention `6043347709`, and observed `filtered` with `Linked Orqad account is not currently permitted`. No new run or reply. Restored exactly the prior policy as revision 4. This did not use a second human actor. |
 | No mention | Ordinary comment `6043243532` was delivered and filtered because it did not address the agent or an active task. No task/run admitted. |
 | Duplicate delivery | Redelivered original PR delivery `0efb52f0-c275-11f1-9c40-56d38adaec3f` through GitHub's controls. GitHub recorded HTTP 202 at 17:42:29 UTC. One original local delivery remained, with no extra task, model run or publication before the later fresh-head event. This qualifies duplicate prevention across the gateway; it does not claim a second stack admission. |
 | Persistence | Restart at 17:41 UTC retained the original App, draft, connection, vault, identity, selected repository and revision 4. The three subsequent live events passed. |
@@ -244,7 +244,7 @@ Inspectable provider results:
 - [New-issue animal reply](https://github.com/paperclipai/paperclip-permissions-smoke-20260926-pap57-fee7428e/issues/4#issuecomment-6043522941).
 - [Allowed-mention animal reply](https://github.com/paperclipai/paperclip-permissions-smoke-20260926-pap57-fee7428e/issues/1#issuecomment-6043507486).
 
-All corresponding Paperclip tasks finished. All ten recorded sandbox leases have successful cleanup (eight expired, two released); no active lease remains. Costs were not independently priced for this qualification and no monetary estimate is claimed.
+All corresponding Orqad tasks finished. All ten recorded sandbox leases have successful cleanup (eight expired, two released); no active lease remains. Costs were not independently priced for this qualification and no monetary estimate is claimed.
 
 Final source checks after the response fix: repository typecheck, build, token gates and diff whitespace check pass. The earlier full-suite run remains a failed result, not a green claim: 29 failed files / six failed tests, with PostgreSQL bootstrap failures and adapter/timeouts. It was not rerun after the final response fix; the changed workflow's 38 integration and 20 publication tests were rerun and passed. The PR remains draft pending current-head CI/review and full-suite failure resolution.
 
@@ -307,7 +307,7 @@ Formal approval and request-changes controls retain their off defaults and have
 tooltips describing explicit actions after a completed assessment, independent
 of scores and checks. **Run automatically** explains each person's authored
 PR/issue scheduling and preserves mention-only access when disabled. The
-responsible-member tooltip explains Paperclip accountability without personal
+responsible-member tooltip explains Orqad accountability without personal
 credential delegation. The tooltips were opened in the live UI, including the
 approval tooltip at 390px. **Add external contributor** replaces the old label.
 The normal bot-tools switch is removed; saved disabled restrictions remain
@@ -329,7 +329,7 @@ earlier full-suite failure and outstanding current-head CI/review still apply.
 ### Custom App identity and branding qualification
 
 The live bot is the dedicated **Animal Bot E2E 20261007** App owned by
-`paperclipai`, not the shared Paperclip App. Its verified GitHub author is
+`paperclipai`, not the shared Orqad App. Its verified GitHub author is
 `animal-bot-e2e-20261007[bot]`; the human mention is
 `@animal-bot-e2e-20261007`. The published review's GitHub author and App fields
 agree with the saved endpoint identity.
@@ -397,10 +397,10 @@ failure and outstanding current-head CI/review limits still apply.
 
 The preceding HTTP prerequisite banner was misleading. Cloud already provides
 the public HTTPS receiver, and localhost retrieves signed events through
-outbound requests. The user's Paperclip origin does not need HTTPS or a tunnel
+outbound requests. The user's Orqad origin does not need HTTPS or a tunnel
 for this wizard. Removed the banner, its extra enrollment-status query, and
 the two obsolete component stories. Keep the existing conditional Connect
-Paperclip Cloud handoff as the actual setup action when enrollment is absent.
+Orqad Cloud handoff as the actual setup action when enrollment is absent.
 
 The running localhost wizard now shows Choose agent without an HTTPS warning.
 No new connection or App was created during this correction. The delayed-ping
@@ -444,10 +444,10 @@ Live qualification used the existing Banana Bot Man App, company, agent,
 installation, vault and single smoke repository, with revision 1 unchanged:
 mentions-only, automatic events empty, and automatic issue runs off.
 
-| Real GitHub source | Paperclip outcome | Provider outcome |
+| Real GitHub source | Orqad outcome | Provider outcome |
 | --- | --- | --- |
 | Issue #6 description | GIT-7 completed | One animal response from `banana-bot-man[bot]` |
-| PR #7 description | GIT-8 completed; current head `7f456f37881bf4bfe39692f897d60e1625521298` | 5/5 review with animal; completed successful Paperclip Review check |
+| PR #7 description | GIT-8 completed; current head `7f456f37881bf4bfe39692f897d60e1625521298` | 5/5 review with animal; completed successful Orqad Review check |
 | Issue #8 without mention | No task | Activity explains mentions-only skip |
 | Issue #8 comment edited to add mention | GIT-9 completed | Animal response from the same App |
 | PR #7 inline comment | GIT-10 completed in the exact inline thread | Animal reply under that comment |
@@ -649,7 +649,7 @@ The first live trial correctly edited its acknowledgement with the final answer,
 but the agent could not see the new progress tool. Its persisted Codex thread
 retained the old declarations despite resume advertising the current catalog.
 The native tool contract now rotates incompatible checkpoints while retaining
-the same Paperclip task and saved history. Native GitHub guidance explicitly
+the same Orqad task and saved history. Native GitHub guidance explicitly
 permits provider progress edits and keeps semantic completion internal.
 
 After that fix, the [issue request](https://github.com/paperclipai/paperclip-permissions-smoke-20260926-pap57-fee7428e/issues/5#issuecomment-6084847530)
@@ -780,7 +780,7 @@ available on port 3110.
 This follow-up replaces the slider and per-person automatic permissions described
 above. The score is a whole-number input from 1 to 5, defaulting to 5. Invalid input
 has an inline error and cannot be saved. Explicit report-only configurations remain
-supported. Inline help distinguishes Paperclip's assessment/check conclusion from
+supported. Inline help distinguishes Orqad's assessment/check conclusion from
 GitHub's branch-rule requirement and from formal PR approval.
 
 Access no longer shows per-person automatic switches. The scheduler ignores legacy

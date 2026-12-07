@@ -104,7 +104,7 @@ function fixtureEnvironment(apiUrl: string): NodeJS.ProcessEnv {
 
 const launchOnlyEnvironment = { DISABLE_TELEMETRY: "1", DISABLE_ERROR_REPORTING: "1", DISABLE_AUTOUPDATER: "1", ENABLE_TOOL_SEARCH: "false" };
 
-it("withholds Claude's self-scheduling tools from a Paperclip-launched ACPX session", async () => {
+it("withholds Claude's self-scheduling tools from a Orqad-launched ACPX session", async () => {
   const root = await mkdtemp(join(tmpdir(), "claude-scheduling-tools-"));
   cleanup.push(() => rm(root, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 }));
   const workspace = join(root, "workspace"), runtimeDirectory = join(root, "runtime");

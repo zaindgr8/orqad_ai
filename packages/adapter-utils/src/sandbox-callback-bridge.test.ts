@@ -320,7 +320,7 @@ describe("sandbox callback bridge", () => {
     expect(seenRequests[0]?.headers.authorization).toBeUndefined();
     expect(seenRequests[0]?.headers["x-paperclip-run-id"]).toBeUndefined();
 
-    // The public Paperclip API documents the "X-API-Key" header, so an agent in
+    // The public Orqad API documents the "X-API-Key" header, so an agent in
     // the sandbox sends that header before it sends "Authorization: Bearer".
     // The gateway accepts the same per-run token through either header.
     const apiKeyResponse = await fetch(`${bridge.baseUrl}/api/agents/me`, {
@@ -1385,7 +1385,7 @@ describe("sandbox callback bridge", () => {
     ).resolves.toEqual([]);
   });
 
-  // The process-session remote script is a static, Paperclip-authored `.mjs`
+  // The process-session remote script is a static, Orqad-authored `.mjs`
   // written into the sandbox on every bridge start. `syncRemoteTextFileWithHashSkip`
   // (which now backs that write, mirroring the bridge-entrypoint sha256 gate)
   // content-hash-skips it so a warm start where the remote script already matches

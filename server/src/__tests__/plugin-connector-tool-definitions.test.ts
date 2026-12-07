@@ -96,7 +96,7 @@ const support = await getEmbeddedPostgresTestSupport();
     expect(await reports.buildReport()).toBeUndefined();
   });
 
-  it("never treats a plugin's tools as Paperclip-trusted for catalog review", async () => {
+  it("never treats a plugin's tools as Orqad-trusted for catalog review", async () => {
     const reports = await connectedReports();
     const [connection] = await db.select().from(toolConnections).where(eq(toolConnections.id, reports.connectionId));
     expect(paperclipDefinedTool(connection, "build_report")).toBeNull();

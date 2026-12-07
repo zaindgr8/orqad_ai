@@ -117,7 +117,7 @@ describe("boxd sandbox provider plugin", () => {
   it("normalizes config", async () => {
     const result = await hooks.onEnvironmentValidateConfig?.({
       driverKey: "boxd",
-      config: { apiKey: "  bxd_test  ", org: " acme ", vcpu: "4", namePrefix: "My Paperclip!", timeoutMs: "450000.9", reuseLease: true },
+      config: { apiKey: "  bxd_test  ", org: " acme ", vcpu: "4", namePrefix: "My Orqad!", timeoutMs: "450000.9", reuseLease: true },
     });
     expect(result).toEqual({
       ok: true,

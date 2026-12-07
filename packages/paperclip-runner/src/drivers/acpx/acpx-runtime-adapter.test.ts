@@ -229,7 +229,7 @@ describe("Codex ACPX runtime adapter", () => {
     }
   }, 30_000);
 
-  it("captures Claude's ExitPlanMode plan for Paperclip approval and declines the native prompt", async () => {
+  it("captures Claude's ExitPlanMode plan for Orqad approval and declines the native prompt", async () => {
     const pending = pendingExtensionTurn("plan-turn");
     const runtime = fakeRuntime();
     vi.mocked(runtime.startTurn).mockReturnValue(pending.turn);
@@ -1039,7 +1039,7 @@ describe("Codex ACPX runtime adapter", () => {
       cwd: "/workspace",
       sessionOptions: {
         model: "gpt-5.6-sol",
-        systemPrompt: { append: "Use Paperclip tools." },
+        systemPrompt: { append: "Use Orqad tools." },
       },
     });
     expect(
@@ -4076,7 +4076,7 @@ function openOptions(
     // supplies both live credential-quorum listener descriptors.
     credentialFenceFds: [42, 43] as const,
     activateCredentialFenceOwner: async () => undefined,
-    systemInstructions: "Use Paperclip tools.",
+    systemInstructions: "Use Orqad tools.",
     mcpServers: [],
     retainFailedAdmissionCleanup: vi.fn(),
   };

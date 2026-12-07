@@ -42,9 +42,9 @@ Last updated: November 24, 2026.
 | Nov 17 | **The gateway sets the REST result size limit** | The REST tools enforce the number the gateway passes: the gateway's MCP response limit less framing, 999,885 bytes. A result Google's MCP server could deliver is also delivered over REST. See the folder README's "Result size". |
 | Nov 23 | **All six launch services switched to REST now** | Replaced on Nov 24 (see below). Gmail, Drive, Docs, Sheets, Slides and Calendar were `paperclip_rest`. This replaces the Nov 17 "one service at a time after a live test" rule: live testing happens on the staging tester right after the switch deploys, and problems are fixed forward. Chat, People and Search stay on `google_mcp`. |
 | Nov 23 | **Write actions default to "Allowed"** | No approval step by default, including actions labelled destructive. Operators can still set Ask first per action. |
-| Nov 23 | **Images by public web address are allowed in Docs and Slides** | `insertInlineImage`, `replaceImage`, `createImage` and `replaceAllShapesWithImage` may use any public link. Links to Drive or Docs files stay refused (Nov 17 rule). Accepted risk: Google, not Paperclip, fetches the address, and Paperclip's own requests still go only to the allowed Google hosts. What remains is that an agent could put data in the address it chooses. Owner decision; do not restrict it. |
+| Nov 23 | **Images by public web address are allowed in Docs and Slides** | `insertInlineImage`, `replaceImage`, `createImage` and `replaceAllShapesWithImage` may use any public link. Links to Drive or Docs files stay refused (Nov 17 rule). Accepted risk: Google, not Orqad, fetches the address, and Orqad's own requests still go only to the allowed Google hosts. What remains is that an agent could put data in the address it chooses. Owner decision; do not restrict it. |
 | Nov 23 | **Unconfirmed Google revocation is retried by the app, not Cloud** | When access must end and Google cannot be reached or confirm, the app keeps the token in `google_pending_revocations` and retries (1 minute up to 6 hours backoff, 30-day hard stop). Cloud still never stores provider tokens. Company deletion and a Cloud-removed instance queue the same way. The broker lets a removed instance sign a Google revoke (Cloud broker change, November 23). See [connector doc](../connections/GOOGLE-WORKSPACE.md), "Pending revocation". |
-| Nov 23 | **Paperclip's Google sign-in is for Paperclip Cloud only** | Self-hosted instances bring their own Google OAuth client. Google's restricted-scope verification and security assessment cover Paperclip's infrastructure, so the broker does not give restricted-scope Google tokens to servers Paperclip does not run. The app hides the method on self-hosted instances and refuses to start it; the broker refuses it too (`PROVIDER_CLOUD_ONLY`). Google connections a self-hosted instance already has keep refreshing until a sunset date the owner will set on the broker; after it, the app asks the user to reconnect with their own Google client. |
+| Nov 23 | **Orqad's Google sign-in is for Orqad Cloud only** | Self-hosted instances bring their own Google OAuth client. Google's restricted-scope verification and security assessment cover Orqad's infrastructure, so the broker does not give restricted-scope Google tokens to servers Orqad does not run. The app hides the method on self-hosted instances and refuses to start it; the broker refuses it too (`PROVIDER_CLOUD_ONLY`). Google connections a self-hosted instance already has keep refreshing until a sunset date the owner will set on the broker; after it, the app asks the user to reconnect with their own Google client. |
 | Nov 23 | **Google's reviewers get the staging tester** | `googletester.staging.paperclip.app`, on the separate Google app, pinned to a tested build. Not the production tester. |
 | Nov 23 | **Security lab: TAC Security (recommended, not yet engaged)** | Google's discounted Tier 2 partner. Plan about $2,000 for year one including a retest. Confirm with a quote; Google assigns the tier. |
 | Nov 23 | **A tool refuses an argument it does not know** | All 36 tools fail before any request to Google and name the accepted arguments. Found live: `list_threads` ignored a filter and returned unfiltered mail. |
@@ -60,11 +60,11 @@ Last updated: November 24, 2026.
 | PR | What it does | Merged commit |
 | --- | --- | --- |
 | [#21996](https://github.com/paperclipai/paperclip/pull/21996) | Plan docs: this file, the production checklist and the code-fix plan. | `12cb18e17d` |
-| [#21998](https://github.com/paperclipai/paperclip/pull/21998) | Data-use disclosure in the service picker, shown just before Google consent. Every Google Workspace sign-in start goes through the picker, including four sign-in paths on the app page (Reconnect, Connect as me, Connect organization identity, dedicated-agent connect). The Gmail read & write line says Google's screen also mentions sending and that Paperclip does not send. Removed on Nov 24 by owner decision (see "Decisions"); the picker keeps the privacy policy link. | `b124ad0674` |
+| [#21998](https://github.com/paperclipai/paperclip/pull/21998) | Data-use disclosure in the service picker, shown just before Google consent. Every Google Workspace sign-in start goes through the picker, including four sign-in paths on the app page (Reconnect, Connect as me, Connect organization identity, dedicated-agent connect). The Gmail read & write line says Google's screen also mentions sending and that Orqad does not send. Removed on Nov 24 by owner decision (see "Decisions"); the picker keeps the privacy policy link. | `b124ad0674` |
 | [#21999](https://github.com/paperclipai/paperclip/pull/21999) | Prompt-injection screening now also covers resource reads through a named gateway, the one path that was not screened. Applies to every connector, not only Google. | `65eac24876` |
-| [#22001](https://github.com/paperclipai/paperclip/pull/22001) | Scope lock. `GOOGLE_WORKSPACE_SUBMITTED_SCOPES` is the hand-written list of 14, and `workspace.all` uses it. Paperclip-managed Google methods outside the 14 (Gmail archive, Chat, People, Workspace Search) are no longer offered for new setup or reconnect through Paperclip's Google app; saved ones keep refreshing and running. | `66ac5d7aa0` |
+| [#22001](https://github.com/paperclipai/paperclip/pull/22001) | Scope lock. `GOOGLE_WORKSPACE_SUBMITTED_SCOPES` is the hand-written list of 14, and `workspace.all` uses it. Orqad-managed Google methods outside the 14 (Gmail archive, Chat, People, Workspace Search) are no longer offered for new setup or reconnect through Orqad's Google app; saved ones keep refreshing and running. | `66ac5d7aa0` |
 | [#22000](https://github.com/paperclipai/paperclip/pull/22000) | REST tool set part 1: the folder `server/src/google-workspace-rest-tools/` with Gmail `get_message`, `search_threads` and `create_draft`. Nothing calls it yet; the switch comes in a later PR. | `a29658b5b7` |
-| [#22010](https://github.com/paperclipai/paperclip/pull/22010) | Users can delete the data Paperclip stored from a connection's tool calls: "Delete data" on the connection's page, or a checkbox when removing it. Live for every connector, not only Google. Help page: `docs/guides/board-operator/deleting-connection-data.md`. | `d1b5cfe038` |
+| [#22010](https://github.com/paperclipai/paperclip/pull/22010) | Users can delete the data Orqad stored from a connection's tool calls: "Delete data" on the connection's page, or a checkbox when removing it. Live for every connector, not only Google. Help page: `docs/guides/board-operator/deleting-connection-data.md`. | `d1b5cfe038` |
 | [#22017](https://github.com/paperclipai/paperclip/pull/22017) | Nine Calendar tools in the REST tool set (Calendar 9 of 9). | `c41ca4a992` |
 | [#22016](https://github.com/paperclipai/paperclip/pull/22016) | Per-service transport switch (`GOOGLE_WORKSPACE_TOOL_TRANSPORT`) and in-process dispatch to the REST tools. Every service is still on Google's MCP. Discovery and health run a scope-aware probe for a service on REST. | `c652c813bc` |
 | [#22014](https://github.com/paperclipai/paperclip/pull/22014) | The remaining six Gmail read tools in the REST tool set (Gmail 9 of 9). | `1d3b4201e3` |
@@ -93,7 +93,7 @@ The REST tool set covers all 36 actions. All six services ran on it from Nov 23 
 
 ### On Google's MCP servers (since Nov 24)
 
-What Paperclip still does before it sends a call to Google's MCP server:
+What Orqad still does before it sends a call to Google's MCP server:
 
 - Offers only the actions on the allowlist (`toolScopes` in
   `packages/shared/src/google-workspace-connectors.ts`) that the grant
@@ -172,7 +172,7 @@ They apply only while a service is on the REST fallback.
 - **Privacy policy.** paperclipai/paperclip-website PR 197 merged on
   November 17 and the page shows "Last updated: November 17, 2026". Its
   no-training promise is narrower than before: it now covers only the model
-  providers Paperclip selects and configures. That needs legal review; it is
+  providers Orqad selects and configures. That needs legal review; it is
   not required for Google approval. Whether it covers the OpenRouter model
   used by the optional injection-screening check is not confirmed (see
   "Privacy policy").
@@ -255,7 +255,7 @@ current MCP build):
   entry), and reconnect works.
 
 Left in the owner's Google account by the tests: five files named
-"Paperclip QA 1123 …" and three unsent test drafts.
+"Orqad QA 1123 …" and three unsent test drafts.
 
 Found while testing, and fixed:
 
@@ -414,9 +414,9 @@ nested run answers and migrated log originals.
 | Transcripts of later runs that read an app view's shared context | Shared context | No. Nothing records which runs read it. | Only when the run belongs to the deleted task | Yes |
 | Questions a provider asked a person; provider tool and skill definitions | Not tool results | No. | Not changed | Yes, rows deleted |
 | Raw provider traces | Full traffic | No. Admin opt-in, encrypted, expire within 24 hours. | No | No, they expire |
-| Feedback exports already sent | Run logs the user chose to share | No. Already outside Paperclip. | No | No |
-| Optional model check for injection screening | If a company turns it on, the full tool result is sent to an OpenRouter model | Not stored by Paperclip. | Not stored | Not stored |
-| Connection removal | Deletes tokens locally | Asks Paperclip Cloud to revoke at Google; it does so only when no other connection could share the grant. Customer-owned clients stay local. | Not changed | Connections are deleted locally; revocation at Google is not requested |
+| Feedback exports already sent | Run logs the user chose to share | No. Already outside Orqad. | No | No |
+| Optional model check for injection screening | If a company turns it on, the full tool result is sent to an OpenRouter model | Not stored by Orqad. | Not stored | Not stored |
+| Connection removal | Deletes tokens locally | Asks Orqad Cloud to revoke at Google; it does so only when no other connection could share the grant. Customer-owned clients stay local. | Not changed | Connections are deleted locally; revocation at Google is not requested |
 
 Task and company deletion are hard deletes. A task deletion queues an
 `issue_connection_content_deletions` job that records the task's runs
@@ -468,7 +468,7 @@ precedence, is a Google app, or its broker profile is a Google profile). The job
 | A grant revoked (personal, agent or organization) | `access_revoked` | `connections/grants.ts` |
 | Refresh shows Google ended the access: broker `409 PROVIDER_REAUTHORIZATION_REQUIRED`, or `invalid_grant` from Google's token endpoint | `provider_access_ended` | `oauth/grant-refresh.ts`, `oauth/connection-refresh.ts` |
 | The grant's owner leaves the company or loses membership | `member_removed` | `services/access.ts` |
-| Paperclip Cloud removed the instance | `instance_removed` | `google-pending-revocation.ts` |
+| Orqad Cloud removed the instance | `instance_removed` | `google-pending-revocation.ts` |
 | Company deleted | rows deleted with the company | `company-deletion.ts` (unchanged) |
 
 Not a trigger: a network failure, a broker outage, Google `5xx`, a scope
@@ -500,7 +500,7 @@ the person chose to disconnect that identity.
   `sessionId`), so neither the next run nor "resume from this run" reopens a
   conversation that holds old Google results. The run's result gets a
   `contentDeletedAt` mark; run completion checks it after saving session
-  pointers and clears them again. Before resuming, Paperclip also refuses a
+  pointers and clears them again. Before resuming, Orqad also refuses a
   saved task session or runtime session whose last run carries the mark, and
   refuses "resume from this run" for a marked run. So a session restored by a
   crash between saving and clearing is never resumed.
@@ -556,14 +556,14 @@ User data obtained from Google:
 | Run transcripts: run log in every copy, run events, excerpts, answer text | Yes | Yes, also for runs that were still working | |
 | Saved large results (`runner-api` files) | Yes | Yes | |
 | Saved harness session pointers | No | Yes | |
-| The harness's own transcript files on the agent's machine or sandbox (Codex `sessions`, Claude `projects`, ACP) | No | No; no longer resumed | Not yet. Open: delete the session files where Paperclip owns the folder (local adapters) and the sandbox copy |
+| The harness's own transcript files on the agent's machine or sandbox (Codex `sessions`, Claude `projects`, ACP) | No | No; no longer resumed | Not yet. Open: delete the session files where Orqad owns the folder (local adapters) and the sandbox copy |
 | `paperclip_runner` harness backups and runner checkpoints (encrypted) | No | No; removed 7 days after the task closes | Not yet. Open: remove the backups of a cleaned run's task at once |
 | Task document `continuation-summary` and its revisions (system copy of the run summary and run error) | No | No | Yes: revisions the cleaned run wrote are emptied, and the document body if that revision is the latest. Later revisions can keep paths or a next action carried over from it |
 | Handoff copy of the last run summary in the next run's context | No | No | Yes: removed from later settled runs of the same task, and from a run still working when it finishes; never included in training or feedback exports |
 | `native_run_results.result_json`, `heartbeat_runs.error` | No | No | Yes: every free-text value in the native result cleared (structural keys stay), and the run error cleared |
 | Decision training examples (manual snapshots of runs and cards; JSONL export) | No | No | Yes: a new snapshot stores only id, status and times for runs that called Google, received an approved Google result, or share a harness session with such a run, and drops the Google action from the card; the JSONL export applies the same rule to examples saved earlier; a cleaned run is replaced the same way in stored snapshots |
-| Feedback exports (local payload; bundle sent to Paperclip Labs when sharing is on) | No | No | Yes: a shared trace whose run, or any run of its harness session, called Google carries only run id, status and times; no events, log or harness files |
-| Customer observability export (OTLP or Braintrust, tool content on by default) | Outside Paperclip | Outside Paperclip | Not changed. Owner question below |
+| Feedback exports (local payload; bundle sent to Orqad Labs when sharing is on) | No | No | Yes: a shared trace whose run, or any run of its harness session, called Google carries only run id, status and times; no events, log or harness files |
+| Customer observability export (OTLP or Braintrust, tool content on by default) | Outside Orqad | Outside Orqad | Not changed. Owner question below |
 | Raw provider traces | Expire in 24 hours | Expire in 24 hours | |
 | Comments, documents, descriptions, work products, agent memory files and attachments that agents wrote | No, by design | No | Owner question below |
 | Text search indexes | Follow their rows | Follow their rows | |
@@ -577,7 +577,7 @@ Google Technical Information (derived, not user data):
 | Connection health message and last error (Google failure text) | Cleared 30 days after the last check, and at once when the connection is removed |
 | Tool-call error messages (invocations, call events, approval card) | Cleared 30 days after the call, and at once when access ends (first PR). Status and error code stay |
 | Scope evidence on a revoked grant (`providerTenant.oauth`) | Removed at once. A live grant keeps it: it is the record of the user's current consent, needed to run the grant |
-| Prompt-injection screening findings (labels, no content) | Kept: Paperclip's own classification of a result, not information from Google's access points |
+| Prompt-injection screening findings (labels, no content) | Kept: Orqad's own classification of a result, not information from Google's access points |
 | `google_pending_revocations` | Already: 30-day hard stop |
 | Activity rows for tool calls (IDs and status only) | Kept: activity log invariant |
 
@@ -604,17 +604,17 @@ result (covered above), so there is no byte-copy attachment to delete.
   arguments or results: connector events send only the app key, domain,
   transport, status, origin and duration; browser text is masked.
 - Server OpenTelemetry runs only when configured and adds no content.
-- Decision training examples and Feedback exports to Paperclip Labs could
+- Decision training examples and Feedback exports to Orqad Labs could
   carry Google results. Both now leave them out (second PR).
 - No embeddings, vector stores, evaluation datasets or model training use
-  Paperclip data. Tool calls happen only in an agent's task; the catalog is
+  Orqad data. Tool calls happen only in an agent's task; the catalog is
   listed when a connection is set up or its cache expires on use.
 
 ### Owner question: customer observability export
 
 A company admin can send agent traces to their own OTLP endpoint or to
 Braintrust. Tool content is on by default, so Google results go there too.
-This is the customer's own processing, not Paperclip's, but Braintrust is an
+This is the customer's own processing, not Orqad's, but Braintrust is an
 evaluation platform. Options: keep it (customer's choice; say so in the
 policy), turn tool content off by default for Google tools, or refuse
 Google tool content in that export.
@@ -643,7 +643,7 @@ disconnect. Options:
 - October 7: Google replied. Reviewers could not sign in because of the
   100-user cap, and the video did not show `gmail.readonly` working end to end.
   They asked for a separate test project set to In Production, working reviewer
-  login, and a new video showing a full email in Paperclip and then the same
+  login, and a new video showing a full email in Orqad and then the same
   email in Gmail.
 - No newer message from Google as of November 15.
 - Branding was verified at the last Console check; data access was still under
@@ -666,11 +666,11 @@ review correspondence in a public repository. We kept the summary.
   send, that content read by agents stays in tasks and runs until deleted, and
   how to delete data (full deletion within 30 days of a request).
 - Still to check:
-  - The no-training promise now covers only providers Paperclip selects and
+  - The no-training promise now covers only providers Orqad selects and
     configures. Legal review needed.
   - Whether it covers the OpenRouter model used by the optional
     injection-screening check.
-  - It names `my.paperclip.app` as the Google connection service on Paperclip
+  - It names `my.paperclip.app` as the Google connection service on Orqad
     Cloud; check that this matches the current flow.
 
 ## Other things to remember

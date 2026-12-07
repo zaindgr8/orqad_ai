@@ -76,9 +76,9 @@ describe("defaultGenericMcpName", () => {
       .toBe("example.test/mcp");
   });
 
-  it("names another Paperclip after the instance it reaches, distinctive part first", () => {
-    expect(defaultGenericMcpName("https://acme.paperclip.app/mcp/paperclip")).toBe("acme Paperclip");
-    expect(defaultGenericMcpName("http://localhost:3101/mcp/paperclip")).toBe("localhost-3101 Paperclip");
+  it("names another Orqad after the instance it reaches, distinctive part first", () => {
+    expect(defaultGenericMcpName("https://acme.paperclip.app/mcp/paperclip")).toBe("acme Orqad");
+    expect(defaultGenericMcpName("http://localhost:3101/mcp/paperclip")).toBe("localhost-3101 Orqad");
   });
 });
 
@@ -110,7 +110,7 @@ describe("genericConnectGuidance", () => {
   it("explains callback URL rejection during automatic sign-in setup and focuses browser sign-in client fields", () => {
     const guidance = genericConnectGuidance(
       "oauth_dynamic_client_registration_failed",
-      "The authorization server rejected Paperclip's callback URL.",
+      "The authorization server rejected Orqad's callback URL.",
       { providerError: "invalid_redirect_uri", upstreamStatus: 400 },
     );
     expect(guidance.focus).toBe("oauth_client");
@@ -122,7 +122,7 @@ describe("genericConnectGuidance", () => {
   it("handles other DCR provider errors, transient HTTP statuses, and manual client codes clearly", () => {
     const metadataRejected = genericConnectGuidance(
       "oauth_dynamic_client_registration_failed",
-      "The authorization server rejected Paperclip's registration metadata.",
+      "The authorization server rejected Orqad's registration metadata.",
       { providerError: "invalid_client_metadata", upstreamStatus: 400 },
     );
     expect(metadataRejected.focus).toBe("oauth_client");
@@ -193,7 +193,7 @@ describe("genericConnectGuidance", () => {
     expect(genericConnectGuidance("oauth_access_token_missing", null).focus).toBe("none");
   });
 
-  it("points at the deployment when Paperclip itself has no public HTTPS address", () => {
+  it("points at the deployment when Orqad itself has no public HTTPS address", () => {
     expect(genericConnectGuidance("oauth_redirect_origin_unsupported", null).focus).toBe("deployment");
   });
 
@@ -206,7 +206,7 @@ describe("genericConnectGuidance", () => {
   it("passes a rejected header's own message through", () => {
     const guidance = genericConnectGuidance(
       "mcp_header_rejected",
-      'Paperclip manages the "Host" header and cannot send a custom value for it.',
+      'Orqad manages the "Host" header and cannot send a custom value for it.',
     );
     expect(guidance.body).toContain('"Host"');
     expect(guidance.focus).toBe("credentials");
@@ -362,9 +362,9 @@ describe("customHeaderError", () => {
     ])).toBeNull();
   });
 
-  it("rejects headers Paperclip refuses to send", () => {
+  it("rejects headers Orqad refuses to send", () => {
     expect(customHeaderError([{ id: "a", name: "Host", value: "evil.example" }]))
-      .toContain('Paperclip manages the "Host" header');
+      .toContain('Orqad manages the "Host" header');
   });
 
   it("rejects a value that would split the request", () => {

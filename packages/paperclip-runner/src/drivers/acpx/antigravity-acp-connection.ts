@@ -128,7 +128,7 @@ export class AntigravityAcpConnection {
         result => this.#writeDelivered({ jsonrpc: "2.0", id, result }, resolveDelivery, rejectDelivery),
         error => {
           rejectDelivery(error instanceof Error ? error : new Error("Antigravity request handler failed"));
-          this.#write({ jsonrpc: "2.0", id, error: { code: -32601, message: "Not supported by Paperclip" } });
+          this.#write({ jsonrpc: "2.0", id, error: { code: -32601, message: "Not supported by Orqad" } });
         },
       );
       return;

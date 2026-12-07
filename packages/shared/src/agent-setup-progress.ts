@@ -50,7 +50,7 @@ export interface AgentSetupProgress {
 /** Returned once, when the page creates the checklist: everything the agent needs to write to it. */
 export interface AgentSetupProgressHandoff {
   progress: AgentSetupProgress;
-  /** Sent as `Authorization: Bearer <token>`. Shown only in this response; Paperclip keeps a hash. */
+  /** Sent as `Authorization: Bearer <token>`. Shown only in this response; Orqad keeps a hash. */
   token: string;
   urls: {
     /** PUT: replace the checklist. */

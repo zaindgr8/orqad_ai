@@ -32,7 +32,7 @@ function storedTools(events: Iterable<AcpRuntimeEventShape | null>): ToolPayload
 const completed = (tools: ToolPayload[]) => tools.filter(tool => tool.status !== "running");
 
 describe("Antigravity tool identity", () => {
-  it("names a swarm's Paperclip tools the way every other harness does, not after the CLI's title", () => {
+  it("names a swarm's Orqad tools the way every other harness does, not after the CLI's title", () => {
     const all = storedTools(fixture.updates.map(update => antigravitySwarmEvent(update, fixture.workspace) as AcpRuntimeEventShape | null));
     // Not even as live progress: the CLI's titles are display text.
     expect(JSON.stringify(all)).not.toMatch(/Run mcp_|mcp_paperclip_|File \.\.\//);
@@ -72,7 +72,7 @@ describe("Antigravity tool identity", () => {
     ]);
   });
 
-  it("names an ordinary run's Paperclip tools from their `<server>_<tool>` title or ACP MCP metadata", () => {
+  it("names an ordinary run's Orqad tools from their `<server>_<tool>` title or ACP MCP metadata", () => {
     const project = createAntigravityToolEventProjection();
     const updates: AcpRuntimeEventShape[] = [
       { type: "tool_call", tag: "tool_call", toolCallId: "t1", title: "paperclip_set_task_title", kind: "other", status: "in_progress" },

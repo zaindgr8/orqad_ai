@@ -5,7 +5,7 @@
 Implementation is in [PR #18334](https://github.com/paperclipai/paperclip/pull/18334).
 Hosted qualification uses the owned disposable
 [test tenant](https://ephemeral-skills-qa-oct-30.test.paperclip.app), external
-Postgres, S3, and a real remote Paperclip Computer. Cloud policy reserves the
+Postgres, S3, and a real remote Orqad Computer. Cloud policy reserves the
 staging domain for master; the rejected staging branch request below made no
 deployment.
 
@@ -150,7 +150,7 @@ handoff, and production volume removal are outside this slice.
   Deploy request `19c33461-d232-453a-bdd1-ba357459be48`, campaign
   `fleet-campaign-1793366873548`, Cloud run `41094804453`: one target succeeded.
   The user approved saving the same OpenAI key to this test tenant; its remote
-  Codex environment verification succeeded on a Paperclip Computer.
+  Codex environment verification succeeded on a Orqad Computer.
 - Studio created unassigned managed skill `3ade7878-8aaf-47c7-aebd-7da23a8afb5d`
   (Ephemeral Skills Proof), with instructions, `references/value.txt`, and
   `scripts/prove.sh`. Remote agent `300911d4-590d-4a26-b1c0-c80db14fa072` is

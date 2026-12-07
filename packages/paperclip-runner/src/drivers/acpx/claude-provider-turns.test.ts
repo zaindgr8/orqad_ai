@@ -127,7 +127,7 @@ describe("Claude provider-started turns", () => {
     expect(await cancelled.adopted[0]!.done).toEqual({ status: "cancelled", stopReason: "cancelled" });
   });
 
-  it("fails a silent turn after the bound unless Paperclip still owns pending work", async () => {
+  it("fails a silent turn after the bound unless Orqad still owns pending work", async () => {
     vi.useFakeTimers();
     const { cycles, adopted, setBusy } = harness({ silenceMs: 1_000 });
     cycles.observe("inbound", toolCall("toolu_1"));

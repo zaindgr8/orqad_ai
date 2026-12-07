@@ -70,7 +70,7 @@ function servedPatterns(value: unknown, path: string, out: Array<{ path: string;
   }
 }
 
-it("serves only RE2-compatible patterns for every Paperclip tool on the swarm route", async () => {
+it("serves only RE2-compatible patterns for every Orqad tool on the swarm route", async () => {
   const { PAPERCLIP_PROTOCOL_ACTIONS } = await import("../protocol-actions/index.js");
   const tools: Array<{ name: string; inputSchema: Record<string, unknown> }> = [];
   const collect = (value: unknown, name: string): void => {

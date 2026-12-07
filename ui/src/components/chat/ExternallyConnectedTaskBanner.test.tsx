@@ -753,7 +753,7 @@ describe("ExternallyConnectedTaskBanner publication truth", () => {
         provider,
         botLabel: "Maya",
         externalLabel: "paperclipai/paperclip#42",
-        externalUrl: "https://github.com/paperclipai/paperclip/issues/42",
+        externalUrl: "https://github.com/zaindgr8/orqad_ai/issues/42",
         conversationId: "conversation-github",
         publicationState: null,
         assignedAgentLocked: true,

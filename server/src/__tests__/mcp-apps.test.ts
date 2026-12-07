@@ -113,7 +113,7 @@ const support = await getEmbeddedPostgresTestSupport();
         if (rpc.method === "tools/call") {
           return Response.json({ jsonrpc: "2.0", id: rpc.id, result: {
             content: [{ type: "text", text: `${rpc.params.name} done` }],
-            structuredContent: { tool: rpc.params.name, meetings: [{ id: "m1", name: "Paperclip <> Heavybit" }] },
+            structuredContent: { tool: rpc.params.name, meetings: [{ id: "m1", name: "Orqad <> Heavybit" }] },
             _meta: { "circleback/cards": [{ id: "m1" }] },
           } });
         }
@@ -176,7 +176,7 @@ const support = await getEmbeddedPostgresTestSupport();
 
   it("keeps the view declaration, hides app-only tools from the agent, and records the call's view", async () => {
     const f = await fixture();
-    // Paperclip only initializes stateful servers; when it does, it advertises MCP Apps.
+    // Orqad only initializes stateful servers; when it does, it advertises MCP Apps.
     expect(f.initializeCapabilities.every((capabilities) => JSON.stringify(capabilities).includes(MCP_APPS_EXTENSION_ID))).toBe(true);
     const catalog = await db.select().from(toolCatalogEntries).where(eq(toolCatalogEntries.connectionId, f.connectionId));
     expect(catalog.find(entry => entry.toolName === "DisplayMeetings")?.uiMeta).toEqual({ resourceUri: VIEW_URI, visibility: ["model", "app"] });
@@ -204,7 +204,7 @@ const support = await getEmbeddedPostgresTestSupport();
       toolInput: { meetingIds: ["m1"] },
       toolResult: {
         content: [{ type: "text", text: "DisplayMeetings done" }],
-        structuredContent: { tool: "DisplayMeetings", meetings: [{ id: "m1", name: "Paperclip <> Heavybit" }] },
+        structuredContent: { tool: "DisplayMeetings", meetings: [{ id: "m1", name: "Orqad <> Heavybit" }] },
         _meta: { "circleback/cards": [{ id: "m1" }] },
       },
     });

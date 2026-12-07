@@ -564,7 +564,7 @@ export async function createApp(
   // Default is unset → Express trusts nothing, which is the only safe choice
   // when the server may be reachable without a known reverse proxy in front.
   applyTrustProxy(app, parseTrustProxyEnv(process.env.TRUST_PROXY));
-  // Browser analytics on Paperclip Cloud only. Mounted before every body
+  // Browser analytics on Orqad Cloud only. Mounted before every body
   // parser so PostHog payloads stream through unread; see routes/posthog-proxy.ts.
   const posthogProxy = resolvePostHogProxyMount(process.env);
   if (posthogProxy) app.use(posthogProxy.path, posthogProxy.router);
@@ -592,7 +592,7 @@ export async function createApp(
   app.use((req, res, next) => (dotPrincipalHttp.matchesPost(req) || ["/mcp/files/upload", "/mcp/runner/files/upload"].includes(req.path)) ? next() : jsonBodyParser(req, res, next));
   app.use("/api", apiCompression());
   app.use(httpLogger);
-  // Paperclip Cloud only: link server analytics events to the browser session
+  // Orqad Cloud only: link server analytics events to the browser session
   // that caused them. Self-hosted servers never mount this, so posthog-js
   // tracing headers are ignored there.
   const postHogRequestContext = postHogRequestContextMiddlewareForEnv();
@@ -693,7 +693,7 @@ export async function createApp(
 
   // Provider-authenticated ingress is intentionally outside the board
   // mutation guard. The Chat SDK adapter verifies the provider signature
-  // before Paperclip persists or acts on any event.
+  // before Orqad persists or acts on any event.
   const emailChannels = emailChannelService(db, {
     isReconciliationEnabled: () => !isWarmStandby(),
     isBackgroundWorkEnabled: () => !isWarmStandby() && !isIdleTaskDrainActive(),

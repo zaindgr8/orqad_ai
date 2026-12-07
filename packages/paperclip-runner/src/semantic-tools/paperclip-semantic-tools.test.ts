@@ -677,7 +677,7 @@ describe("instruction history contracts", () => {
     const history = live.find(tool => tool.name === "get_agent_instruction_history")!.description;
     const restore = live.find(tool => tool.name === "restore_agent_instructions")!.description;
     for (const description of [history, getAgentInstructionHistoryAction.live.descriptor.description])
-      expect(description).toMatch(/Current saves keep only the current file and add no revision, so an empty list means Paperclip retains no earlier version/);
+      expect(description).toMatch(/Current saves keep only the current file and add no revision, so an empty list means Orqad retains no earlier version/);
     for (const description of [restore, restoreAgentInstructionsAction.live.descriptor.description])
       expect(description).toContain("Only revisions returned by get_agent_instruction_history can be restored.");
   });

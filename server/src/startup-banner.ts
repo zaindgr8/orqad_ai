@@ -112,7 +112,7 @@ export function printStartupBanner(opts: StartupBannerOptions): void {
       : color("external-postgres", "yellow");
   const uiMode =
     opts.uiMode === "vite-dev"
-      ? color("vite-dev-middleware", "cyan")
+      ? color("vite-dev-middleware", "magenta")
       : opts.uiMode === "static"
         ? color("static-ui", "magenta")
         : color("headless-api", "yellow");
@@ -135,12 +135,12 @@ export function printStartupBanner(opts: StartupBannerOptions): void {
     : color("disabled", "yellow");
 
   const art = [
-    color("██████╗  █████╗ ██████╗ ███████╗██████╗  ██████╗██╗     ██╗██████╗ ", "cyan"),
-    color("██╔══██╗██╔══██╗██╔══██╗██╔════╝██╔══██╗██╔════╝██║     ██║██╔══██╗", "cyan"),
-    color("██████╔╝███████║██████╔╝█████╗  ██████╔╝██║     ██║     ██║██████╔╝", "cyan"),
-    color("██╔═══╝ ██╔══██║██╔═══╝ ██╔══╝  ██╔══██╗██║     ██║     ██║██╔═══╝ ", "cyan"),
-    color("██║     ██║  ██║██║     ███████╗██║  ██║╚██████╗███████╗██║██║     ", "cyan"),
-    color("╚═╝     ╚═╝  ╚═╝╚═╝     ╚══════╝╚═╝  ╚═╝ ╚═════╝╚══════╝╚═╝╚═╝     ", "cyan"),
+    color(" ██████╗ ██████╗  ██████╗  █████╗ ██████╗ ", "magenta"),
+    color("██╔═══██╗██╔══██╗██╔═══██╗██╔══██╗██╔══██╗", "magenta"),
+    color("██║   ██║██████╔╝██║   ██║███████║██║  ██║", "magenta"),
+    color("██║   ██║██╔══██╗██║▄▄ ██║██╔══██║██║  ██║", "magenta"),
+    color("╚██████╔╝██║  ██║╚██████╔╝██║  ██║██████╔╝", "magenta"),
+    color(" ╚═════╝ ╚═╝  ╚═╝ ╚══▀▀═╝ ╚═╝  ╚═╝╚═════╝ ", "magenta"),
   ];
 
   const lines = [

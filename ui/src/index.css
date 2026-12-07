@@ -6263,3 +6263,8 @@ html.dark .coordinator-workspace {
   .orqad-button svg { transition: transform 0.2s ease; }
   .orqad-button:hover svg { transform: translateX(3px); }
 }
+
+/* Orqad agent faces: a calm float for active agents. */
+@media (prefers-reduced-motion: no-preference) {
+  .orqad-agent-float { animation: orqad-float 4.5s ease-in-out infinite; }
+}

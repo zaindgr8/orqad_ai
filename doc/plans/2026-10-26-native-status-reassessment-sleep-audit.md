@@ -1040,7 +1040,7 @@ three workers; the explicit company authority boundary still wakes genuine globa
 changes. Actual coalesced input and concurrent Photon recovery exercise all three
 queues. Ten active Photon assertions produce zero hints/SELECTs per worker;
 three concurrent attention assertions produce one wake/SELECT, then return quiet.
-Paperclip callbacks and PostgreSQL are real; external Photon transport is mocked.
+Orqad callbacks and PostgreSQL are real; external Photon transport is mocked.
 
 Broad source `9fddb3f0b1157df32b64fb1f22e9d6e9624470e8` passes **2731
 distinct cases across 28 complete files**, with no skipped cases: 2458 across

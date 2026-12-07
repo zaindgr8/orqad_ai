@@ -34,7 +34,7 @@ Decisions and the details behind them are kept in the
 - [x] **Launch transport** (Nov 24): Google's hosted MCP servers for Gmail,
       Drive, Docs, Sheets, Slides and Calendar, because Google's Workspace AI
       Tools Addendum requires a Google MCP for a tool that is or is driven by
-      an AI agent. Paperclip's REST tool set stays in the code as the
+      an AI agent. Orqad's REST tool set stays in the code as the
       fallback. This replaces the Nov 17 decision to launch on REST.
 - [x] **Owner** (Nov 17): Dotta owns submission, security, privacy and release.
 - [x] **Engineering test instance** (Nov 17): create
@@ -77,11 +77,11 @@ Decisions and the details behind them are kept in the
 - [x] Help page: how to disconnect and how to delete stored Google data
       (Nov 17, [#22010](https://github.com/paperclipai/paperclip/pull/22010):
       `docs/guides/board-operator/deleting-connection-data.md`).
-- [x] Paperclip-managed Google sign-in can only request the 14 scopes for the
+- [x] Orqad-managed Google sign-in can only request the 14 scopes for the
       unified connection (Nov 17,
       [#22001](https://github.com/paperclipai/paperclip/pull/22001)). The Cloud
       broker still accepts more; see the working memory.
-- [x] `gmail.modify` is not reachable through the Paperclip-managed client
+- [x] `gmail.modify` is not reachable through the Orqad-managed client
       (Nov 17, [#22001](https://github.com/paperclipai/paperclip/pull/22001)).
 - [x] Prompt-injection screening confirmed on every Google tool result
       (Nov 17, [#21999](https://github.com/paperclipai/paperclip/pull/21999)).
@@ -156,7 +156,7 @@ The policy is in the `paperclip-website` repository
 - [x] Policy says Gmail drafts, not "send" (Nov 17, [paperclip-website PR 197](https://github.com/paperclipai/paperclip-website/pull/197)).
 - [x] Policy gives the steps and timeline for deleting data (Nov 17, [paperclip-website PR 197](https://github.com/paperclipai/paperclip-website/pull/197)).
 - [ ] Legal review of the narrowed no-training wording in [paperclip-website PR 197](https://github.com/paperclipai/paperclip-website/pull/197) (it now
-      covers only providers Paperclip selects and configures). Not required
+      covers only providers Orqad selects and configures). Not required
       for Google approval.
 - [ ] Policy's description of the sign-in path matches the current flow.
 - [ ] Model-provider terms and settings checked against that statement.
@@ -208,7 +208,7 @@ The policy is in the `paperclip-website` repository
 
 - [ ] Real browser with the address bar and OAuth client ID readable.
 - [ ] Consent screen in English with all permissions expanded.
-- [ ] Email shown in full in Paperclip, then the same email in Gmail.
+- [ ] Email shown in full in Orqad, then the same email in Gmail.
 - [ ] Every scope shown in use, with a chapter per scope.
 - [ ] Task automation and the direction of data flow explained.
 - [ ] No private data visible; plays for someone outside the team.

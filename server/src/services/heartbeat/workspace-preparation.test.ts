@@ -629,7 +629,7 @@ describe.skipIf(!support.supported && !externalDatabaseUrl)("heartbeat workspace
     const resolve = vi.spyOn(input.services, "resolveWorkspaceForRun").mockRejectedValue(new Error("local folder retained"));
     process.env.PAPERCLIP_EPHEMERAL_SERVER = String(ephemeral);
     await expect(prepareHeartbeatWorkspace(db, input)).rejects.toThrow(ephemeral
-      ? "Volume-free servers require native Paperclip Runner execution with remote workspace storage." : "local folder retained");
+      ? "Volume-free servers require native Orqad Runner execution with remote workspace storage." : "local folder retained");
     if (ephemeral) expect(resolve).not.toHaveBeenCalled();
     else expect(resolve).toHaveBeenCalledOnce();
     expect(await db.select().from(executionWorkspaces)).toHaveLength(0);
@@ -657,7 +657,7 @@ describe.skipIf(!support.supported && !externalDatabaseUrl)("heartbeat workspace
     // An unavailable provider cannot explain the rejection; keep the original reason.
     input.policy.projectExecutionWorkspacePolicy = { enabled: true, storageProviderPluginId: randomUUID() };
     await expect(prepareHeartbeatWorkspace(db, input)).rejects.toThrow(
-      "Volume-free servers require native Paperclip Runner execution with remote workspace storage.");
+      "Volume-free servers require native Orqad Runner execution with remote workspace storage.");
     expect(resolve).not.toHaveBeenCalled();
     expect(acquire).not.toHaveBeenCalled();
     expect(await db.select().from(executionWorkspaces).where(eq(executionWorkspaces.companyId, input.agent.companyId))).toHaveLength(0);

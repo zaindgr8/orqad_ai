@@ -473,7 +473,7 @@ describe("the controller consumer with provider-started turn sequences", () => {
   });
 
   const dispositionRequests = (startTurn: ReturnType<typeof harness>["startTurn"]) =>
-    startTurn.mock.calls.filter(([value]) => value.message.text.includes("Paperclip semantic-result recovery")).length;
+    startTurn.mock.calls.filter(([value]) => value.message.text.includes("Orqad semantic-result recovery")).length;
   const dispositionTurn = () => [
     event("turn-disposition", "turn.started", { status: "inProgress" }),
     event("turn-disposition", "run.result.proposed", result as unknown as Record<string, unknown>),

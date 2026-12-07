@@ -38,15 +38,15 @@ async function openWithConnectFailures(failures: string) {
   return { ...opened, diagnostics, connects };
 }
 
-it("reconnects the Paperclip tools when OpenCode's first MCP connect fails", async () => {
+it("reconnects the Orqad tools when OpenCode's first MCP connect fails", async () => {
   const { session, error, diagnostics, connects } = await openWithConnectFailures("1");
   expect(error).toBeNull();
   expect(connects).toBe(2);
-  expect(diagnostics.join("\n")).toContain("OpenCode reported the Paperclip tools as failed (Failed to get tools); reconnecting");
+  expect(diagnostics.join("\n")).toContain("OpenCode reported the Orqad tools as failed (Failed to get tools); reconnecting");
   await session?.close({ reason: "test" });
 });
 
-it("restarts OpenCode when its Paperclip tools stay unavailable", async () => {
+it("restarts OpenCode when its Orqad tools stay unavailable", async () => {
   const { session, error, diagnostics, connects } = await openWithConnectFailures("3");
   expect(error).toBeNull();
   expect(connects).toBe(4);
@@ -54,7 +54,7 @@ it("restarts OpenCode when its Paperclip tools stay unavailable", async () => {
   await session?.close({ reason: "test" });
 });
 
-it("reconnects the Paperclip tools when a saved session resumes in a new OpenCode process", async () => {
+it("reconnects the Orqad tools when a saved session resumes in a new OpenCode process", async () => {
   const { session, connects } = await openWithConnectFailures("0");
   expect(connects).toBe(1);
   const snapshot = await session!.snapshot();
@@ -74,10 +74,10 @@ it("reconnects the Paperclip tools when a saved session resumes in a new OpenCod
   await recovered.session?.close({ reason: "test" });
 });
 
-it("fails the session visibly instead of starting it without Paperclip tools", async () => {
+it("fails the session visibly instead of starting it without Orqad tools", async () => {
   const { session, error } = await openWithConnectFailures("always");
   expect(session).toBeNull();
-  expect(error).toContain("paperclip_tools_unavailable: OpenCode could not load the Paperclip tools (failed: Failed to get tools)");
+  expect(error).toContain("paperclip_tools_unavailable: OpenCode could not load the Orqad tools (failed: Failed to get tools)");
 });
 
 it("keeps the named failure when OpenCode's MCP status cannot be read", async () => {
@@ -102,5 +102,5 @@ it("keeps the named failure when OpenCode's MCP status cannot be read", async ()
     normalizedSessionId: "tools",
     workingDirectory: workspace,
   }).then(() => "session unexpectedly started", (cause: unknown) => String(cause));
-  expect(error).toContain("paperclip_tools_unavailable: OpenCode could not load the Paperclip tools (unreachable: OpenCode API /mcp request failed");
+  expect(error).toContain("paperclip_tools_unavailable: OpenCode could not load the Orqad tools (unreachable: OpenCode API /mcp request failed");
 });

@@ -5,7 +5,7 @@ import { PAPERCLIP_CORE_PROTOCOL_ACTIONS } from "./core.js";
 import { requestHumanInputExamples } from "./request-human-input.js";
 import { toolInputVariantError } from "../contracts/tool-input-variants.js";
 
-describe("core Paperclip protocol action contracts", () => {
+describe("core Orqad protocol action contracts", () => {
   const ajv = new Ajv2020({ allErrors: true, allowUnionTypes: true, strict: false });
   // Advertised schemas are flat; cross-field variants are part of admission.
   const valid = (schema: object, input: unknown) => ajv.validate(schema, input) && toolInputVariantError("request_human_input", input) === null;
@@ -38,7 +38,7 @@ describe("core Paperclip protocol action contracts", () => {
     expect(valid(schema, { ...questions, payload: { version: 1 } })).toBe(false);
   });
 
-  it("accepts the payload version forms models naturally send, because Paperclip stores version 1 itself", () => {
+  it("accepts the payload version forms models naturally send, because Orqad stores version 1 itself", () => {
     // Recorded opencode/deepseek runs sent payload.version as the string "1" (or
     // omitted it after the rejection) and every call failed with
     // "/payload/version must be equal to constant". The server overwrites the

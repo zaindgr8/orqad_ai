@@ -68,7 +68,7 @@ describeEmbeddedPostgres("chat channels: github review response maintenance", ()
       } else {
         await githubResponseCommentService(db, f.providerFetch).failRun({ companyId: f.companyId, endpointId: f.endpoint.id,
           issueId: f.conversation.issueId!, runId: next.id,
-          body: "This turn ended without publishing a final response. See the Paperclip task for details." });
+          body: "This turn ended without publishing a final response. See the Orqad task for details." });
       }
       for (let pass = 0; pass < 3; pass++) await githubResponseCommentService(db, f.providerFetch).processPending();
       expect([...f.responseComments.keys()]).toEqual([mainId]);
@@ -139,7 +139,7 @@ describeEmbeddedPostgres("chat channels: github review response maintenance", ()
         .where(eq(heartbeatRuns.id, f.run.id));
       const responses = githubResponseCommentService(db, f.providerFetch);
       const stopped = { companyId: f.companyId, endpointId: f.endpoint.id, issueId: f.conversation.issueId!, runId: f.run.id,
-        body: "This turn stopped before completing. See the Paperclip task for details." };
+        body: "This turn stopped before completing. See the Orqad task for details." };
       if (failedAgoMs === 0) {
         await expect(responses.failRun(stopped)).rejects.toMatchObject({ status: 409 });
         await responses.processPending();
@@ -155,7 +155,7 @@ describeEmbeddedPostgres("chat channels: github review response maintenance", ()
           kind: "github_review_publication", providerActionId: `github_publication:${randomUUID()}`, status: "processed",
           payload: { operation: "assessment", session: { companyId: f.companyId, issueId: f.conversation.issueId,
             runId: randomUUID(), agentId: f.assignedAgentId } },
-          result: { summaryUrl: "https://github.com/paperclipai/paperclip/pull/418#issuecomment-5" } });
+          result: { summaryUrl: "https://github.com/zaindgr8/orqad_ai/pull/418#issuecomment-5" } });
         await responses.processPending();
       } else {
         await responses.failRun(stopped);
@@ -196,7 +196,7 @@ describeEmbeddedPostgres("chat channels: github review response maintenance", ()
           kind: "github_review_publication", providerActionId: `github_publication:${randomUUID()}`, status: "processed",
           payload: { operation: "assessment", session: { companyId: f.companyId, issueId: f.conversation.issueId,
             runId: randomUUID(), agentId: f.assignedAgentId } },
-          result: { summaryUrl: "https://github.com/paperclipai/paperclip/pull/418#issuecomment-5" } });
+          result: { summaryUrl: "https://github.com/zaindgr8/orqad_ai/pull/418#issuecomment-5" } });
         await githubResponseCommentService(db, f.providerFetch).registerTerminalResponseWork(coordinator, () => true).ready;
         await vi.waitFor(() => expect(f.responseComments.get(firstId)?.body).toContain("See the [latest response]"),
           { timeout: 10_000 });
@@ -239,7 +239,7 @@ describeEmbeddedPostgres("chat channels: github review response maintenance", ()
       await db.insert(chatActions).values({ companyId: f.companyId, endpointId: f.endpoint.id, conversationId: main.id,
         kind: "github_review_publication", providerActionId: `github_publication:${randomUUID()}`, status: "processed",
         payload: { operation: "assessment", session: { companyId: f.companyId, issueId: f.conversation.issueId, runId: randomUUID(), agentId: f.assignedAgentId } },
-        result: { summaryUrl: "https://github.com/paperclipai/paperclip/pull/418#issuecomment-1" } });
+        result: { summaryUrl: "https://github.com/zaindgr8/orqad_ai/pull/418#issuecomment-1" } });
       await db.update(heartbeatRuns).set({ status: "succeeded", runtimeMode: "native", nativePhase: "committed", resultJson: {
         finalizationPhase: "committed", finalizationReasonCode: "completion_claim_policy_accepted",
         nativeResult: { schema: "paperclip.run_result.v1", reportedWorkDisposition: "done" },
@@ -247,8 +247,8 @@ describeEmbeddedPostgres("chat channels: github review response maintenance", ()
         .where(eq(heartbeatRuns.id, f.run.id));
       await githubResponseCommentService(db, f.providerFetch).failRun({ companyId: f.companyId, endpointId: f.endpoint.id,
         issueId: f.conversation.issueId!, runId: f.run.id,
-        body: "This turn ended without publishing a final response. See the Paperclip task for details." });
-      expect(f.responseComments.get(firstId)?.body).toContain("See the [latest response](https://github.com/paperclipai/paperclip/pull/418)");
+        body: "This turn ended without publishing a final response. See the Orqad task for details." });
+      expect(f.responseComments.get(firstId)?.body).toContain("See the [latest response](https://github.com/zaindgr8/orqad_ai/pull/418)");
       expect(f.responseComments.get(firstId)?.body).not.toContain("ended without publishing");
     });
     it("links a GitHub thread whose run waited to the response a later run published", async () => {
@@ -266,7 +266,7 @@ describeEmbeddedPostgres("chat channels: github review response maintenance", ()
       await db.insert(chatActions).values({ companyId: f.companyId, endpointId: f.endpoint.id, conversationId: other.id,
         kind: "github_review_publication", providerActionId: `github_publication:${randomUUID()}`, status: "processed",
         payload: { operation: "comment", session: { companyId: f.companyId, issueId: f.conversation.issueId, runId: randomUUID(), agentId: f.assignedAgentId } },
-        result: { id: "77", url: "https://github.com/paperclipai/paperclip/pull/4180#issuecomment-77" } });
+        result: { id: "77", url: "https://github.com/zaindgr8/orqad_ai/pull/4180#issuecomment-77" } });
       await db.update(issues).set({ status: "in_progress" }).where(eq(issues.id, f.conversation.issueId!));
       await responses.processPending();
       expect(f.responseComments.get(firstId)?.body).toContain("Working on this");
@@ -295,7 +295,7 @@ describeEmbeddedPostgres("chat channels: github review response maintenance", ()
         issueId: f.conversation.issueId!, repositoryId: "42", repository: "paperclipai/paperclip", pullNumber: 418,
         headSha: "b".repeat(40), deliveryId: "inline-only", configurationRevision: 1, policySnapshot: {} as never, event: {} as never,
         state: "completed", publicationReceipts: { "finding:1": { id: "88",
-          url: "https://github.com/paperclipai/paperclip/pull/418#discussion_r88", digest: "d" } } });
+          url: "https://github.com/zaindgr8/orqad_ai/pull/418#discussion_r88", digest: "d" } } });
       await db.insert(chatActions).values({ companyId: f.companyId, endpointId: f.endpoint.id, conversationId: f.conversation.id,
         kind: "github_review_publication", providerActionId: `github_publication:${randomUUID()}`, status: "processed",
         payload: { operation: "assessment", reviewId, session: { companyId: f.companyId, issueId: f.conversation.issueId, runId: f.run.id, agentId: f.assignedAgentId } },
@@ -303,7 +303,7 @@ describeEmbeddedPostgres("chat channels: github review response maintenance", ()
       await db.update(issues).set({ status: "done" }).where(eq(issues.id, f.conversation.issueId!));
       await responses.processPending();
       // The outgoing-text projection drops URL fragments, so the link names the pull request.
-      expect(f.responseComments.get(firstId)?.body).toContain("See the [latest response](https://github.com/paperclipai/paperclip/pull/418)");
+      expect(f.responseComments.get(firstId)?.body).toContain("See the [latest response](https://github.com/zaindgr8/orqad_ai/pull/418)");
       expect(f.responseComments.get(firstId)?.body).not.toContain("ended without publishing");
     });
     it("settles a waiting GitHub thread once the task finishes without a later response", async () => {

@@ -84,7 +84,7 @@ describe("on-demand agent avatars", () => {
     const send = vi.spyOn(S3Client.prototype, "send").mockImplementation(async (command: any) => {
       const key = command.input.Key as string;
       expect(command.input.Bucket).toBe("avatar-test");
-      expect(key).toMatch(/^paperclip\/generated-agent-avatars\/cap-v1\//);
+      expect(key).toMatch(/^paperclip\/generated-agent-avatars\/orqad-v1\/cap-v1\//);
       if (command instanceof PutObjectCommand) { objects.set(key, Buffer.from(command.input.Body as Uint8Array)); return {}; }
       if (command instanceof DeleteObjectCommand) { objects.delete(key); return {}; }
       const bytes = objects.get(key);
@@ -120,7 +120,8 @@ describe("on-demand agent avatars", () => {
     const front = await fetch(url + "?size=256&scale=2");
     const portrait = await fetch(url + "?size=256&scale=2&view=portrait");
     expect(portrait.status).toBe(200);
-    expect(portrait.headers.get("etag")).not.toBe(front.headers.get("etag"));
+    // Orqad faces have no separate portrait angle: same image, own cache entry.
+    expect(portrait.headers.get("etag")).toBeTruthy();
     await front.arrayBuffer();
     const bytes = Buffer.from(await portrait.arrayBuffer());
     expect(await sharp(bytes).metadata()).toMatchObject({ width: 512, height: 512, format: "png", hasAlpha: true });
@@ -142,7 +143,7 @@ describe("on-demand agent avatars", () => {
     }
     expect(data[(256 * info.width + 256) * info.channels + 3]).toBe(255);
   }, 20_000);
-  it("serves Slack exports on the Paperclip dark-mode color in a separate cache", async () => {
+  it("serves Slack exports on the Orqad dark-mode color in a separate cache", async () => {
     const css = await readFile(new URL("../../../ui/src/index.css", import.meta.url), "utf8");
     const lightness = Number(css.match(/\.dark\s*\{\s*--background:\s*oklch\(([\d.]+) 0 0\)/)?.[1]);
     // Neutral OKLCH converts to equal sRGB channels; PNG rounds to 8-bit color.

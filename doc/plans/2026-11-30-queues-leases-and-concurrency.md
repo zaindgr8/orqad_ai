@@ -5,15 +5,15 @@
 
 ---
 
-## 1. Core Question: What Even *Is* a Queue in Paperclip?
+## 1. Core Question: What Even *Is* a Queue in Orqad?
 
-> *"Within Paperclip the project itself has all these semantics around the environment that project will run in for your agents, what repos it has access to. So what is the idea of a queue? Where even is this queue? It should be kind of outside of even project..."*
+> *"Within Orqad the project itself has all these semantics around the environment that project will run in for your agents, what repos it has access to. So what is the idea of a queue? Where even is this queue? It should be kind of outside of even project..."*
 
 ### The Answer: A Queue Is **Not** a Project — and It Doesn't Need a Heavy New Container Object Either!
 
-In Paperclip:
+In Orqad:
 - **Projects** bind *execution infrastructure* (Git repos, sandboxes, secrets).
-- **Org-Chart Assignment (`assigneeAgentId`)** routes work to *one specific named employee* that Paperclip wakes and runs.
+- **Org-Chart Assignment (`assigneeAgentId`)** routes work to *one specific named employee* that Orqad wakes and runs.
 - **A Queue** is simply **an ordered, pullable slice of unassigned `ready` tasks in a Company**, naturally addressed by **Channel** (`build/checkout`, `security/triage`, or `general`) and narrowed by **`key=value` Labels** (`--label role=worker`, `--label step=review`)!
 
 Why making **Channels + Labels = Queues** (outside of Projects!) works so well:
@@ -32,9 +32,9 @@ Why making **Channels + Labels = Queues** (outside of Projects!) works so well:
 
 ---
 
-## 2. Reconciling Push-Assignee and Pull-Pool Without Breaking Paperclip Invariants
+## 2. Reconciling Push-Assignee and Pull-Pool Without Breaking Orqad Invariants
 
-Paperclip's #1 control-plane invariant ([AGENTS.md §5.3](../../AGENTS.md)) is **single-assignee ownership and atomic checkout**: two agents must never work the same task concurrently.
+Orqad's #1 control-plane invariant ([AGENTS.md §5.3](../../AGENTS.md)) is **single-assignee ownership and atomic checkout**: two agents must never work the same task concurrently.
 
 Here is how **Named Push Assignment** and **Pool Pull Leases** coexist cleanly as two mutually exclusive modes of the *same* `issues` state machine:
 
@@ -76,7 +76,7 @@ stateDiagram-v2
 3. **Prompt-Injection / Untrusted-Task Guard on `--ready`:**
    - Because a task's `description` becomes instructions to whichever worker claims it, tasks whose `source_trust` marks them as untrusted external ingress (e.g., public webhook/unverified external sender) are **excluded** from wildcard `--ready` claims unless explicitly promoted/triaged by a trusted company member or claimed with `--include-untrusted`. Same-company authenticated members and agents are trusted within company RBAC.
 4. **Blocking / Asking a Question Frees the Pool Worker:**
-   - In Paperclip's *Managed Employee* mode, an agent owns its task across turns: when it posts an `ask_user_questions` card and sets `status = 'in_review'`, `assigneeAgentId` stays set to that agent so answering the card wakes that exact agent back up.
+   - In Orqad's *Managed Employee* mode, an agent owns its task across turns: when it posts an `ask_user_questions` card and sets `status = 'in_review'`, `assigneeAgentId` stays set to that agent so answering the card wakes that exact agent back up.
    - In *Headless Pool* mode, workers are fungible processes (`worker-1`, `worker-2`, `worker-3` in a loop or CI matrix). Holding a claim while waiting 4 hours for a human answer would deadlock the worker slot!
    - Therefore, when a pool-claimed worker runs `pc ask`, `pc confirm`, or `pc tasks block`:
      1. Its active claim lease is **ended cleanly** (`claim_lease_expires_at = NULL`, `claim_token_hash = NULL`, `claim_epoch = claim_epoch + 1`).
@@ -87,7 +87,7 @@ stateDiagram-v2
 
 ## 3. Fenced Lease Schema & Atomic SQL Protocol
 
-We take the exact fencing lesson from Paperclip's own [2026-11-09-explicit-native-lease-claim-tokens.md](./2026-11-09-explicit-native-lease-claim-tokens.md) (`epoch` + `token`, never relying on wall-clock timestamps alone to fence stale writers!).
+We take the exact fencing lesson from Orqad's own [2026-11-09-explicit-native-lease-claim-tokens.md](./2026-11-09-explicit-native-lease-claim-tokens.md) (`epoch` + `token`, never relying on wall-clock timestamps alone to fence stale writers!).
 
 ### 3.1 New Columns on `issues` (`packages/db/src/schema/issues.ts`)
 
@@ -218,7 +218,7 @@ Per [sleep-aware-background-work.mdc](../../rules/sleep-aware-background-work.md
 
 ## 5. `pc tasks run`: The Zero-Glue Worker Wrapper
 
-`pc tasks run` turns *any* CLI coding agent or shell command (`claude`, `codex`, `opencode`, `gemini`, `npm test`, a Python script) into a well-behaved Paperclip worker with **one line**:
+`pc tasks run` turns *any* CLI coding agent or shell command (`claude`, `codex`, `opencode`, `gemini`, `npm test`, a Python script) into a well-behaved Orqad worker with **one line**:
 
 ```bash
 pc tasks run --ready build/checkout --label role=worker --wait 10m --as worker-1 \
@@ -241,10 +241,10 @@ pc tasks run --ready build/checkout --label role=worker --wait 10m --as worker-1
 
 ---
 
-## 6. Seamless Graduation: Letting Paperclip Runner Drain a Queue Automatically
+## 6. Seamless Graduation: Letting Orqad Runner Drain a Queue Automatically
 
-Because queues live on Paperclip's core `issues` + `channels` tables, a team can start on Minute 1 with local bash loops:
+Because queues live on Orqad's core `issues` + `channels` tables, a team can start on Minute 1 with local bash loops:
 ```bash
 for i in 1 2 3; do (while pc tasks run --ready build --as "worker-$i" -- claude ...; do :; done) & done
 ```
-And on Day 2 — **without changing how tasks or `plan.json` are created** — bind a Paperclip-managed Agent Pool (`channels.queue_config.managedPool = { agentId, maxConcurrency: 4 }`) so Paperclip's native Runner spins up isolated Daytona/local worktree sandboxes to drain `build` automatically under company budget and Task Watchdog governance!
+And on Day 2 — **without changing how tasks or `plan.json` are created** — bind a Orqad-managed Agent Pool (`channels.queue_config.managedPool = { agentId, maxConcurrency: 4 }`) so Orqad's native Runner spins up isolated Daytona/local worktree sandboxes to drain `build` automatically under company budget and Task Watchdog governance!

@@ -50,7 +50,7 @@ function recordUsedRedirectCodeDigest(digest: string): void {
 export type AntigravityBrowserLoginFailureReason = "runtime_unavailable" | "start_failed" | "login_incomplete" | "aborted";
 
 const FAILURE_MESSAGES: Readonly<Record<AntigravityBrowserLoginFailureReason, string>> = {
-  runtime_unavailable: "This server does not have the current Google Antigravity runtime, so Google sign-in cannot start. Use a Google API key instead, or update Paperclip on this server.",
+  runtime_unavailable: "This server does not have the current Google Antigravity runtime, so Google sign-in cannot start. Use a Google API key instead, or update Orqad on this server.",
   start_failed: "Google sign-in could not start on this server. Start sign-in again.",
   login_incomplete: LOGIN_ERROR,
   aborted: LOGIN_ERROR,
@@ -104,7 +104,7 @@ export function sanitizeAntigravityCredential(serialized: string): string {
   });
 }
 
-/** Project Paperclip's canonical Google credential into `agy`'s file-backed `antigravity-oauth-token`. */
+/** Project Orqad's canonical Google credential into `agy`'s file-backed `antigravity-oauth-token`. */
 export function antigravityCliStoredTokenFromCanonical(canonicalCredential: string): string {
   const canonical = sanitizeAntigravityCredential(canonicalCredential);
   const parsed = record(JSON.parse(canonical));
@@ -119,7 +119,7 @@ export function antigravityCliStoredTokenFromCanonical(canonicalCredential: stri
   });
 }
 
-/** Extract a canonical Paperclip Google credential from `agy`'s `antigravity-oauth-token`. */
+/** Extract a canonical Orqad Google credential from `agy`'s `antigravity-oauth-token`. */
 export function canonicalAntigravityCredentialFromCliToken(
   cliTokenSerialized: string,
   baseCanonical?: string,
@@ -707,7 +707,7 @@ export function startAntigravityBrowserLogin(home: string, options: { onFailure?
       await lease.close(); lease = undefined;
       if (failure || controller.signal.aborted) throw new Error(LOGIN_ERROR);
 
-      // Convert `agy`'s `antigravity-oauth-token` to Paperclip's canonical `acp_token.json` and verify identity.
+      // Convert `agy`'s `antigravity-oauth-token` to Orqad's canonical `acp_token.json` and verify identity.
       const cliTokenPath = join(home, ANTIGRAVITY_CLI_TOKEN_DIR, ANTIGRAVITY_CLI_TOKEN_FILE);
       const rawCliToken = await readPrivateTokenFile(join(home, ANTIGRAVITY_CLI_TOKEN_DIR), ANTIGRAVITY_CLI_TOKEN_FILE);
       const converted = canonicalAntigravityCredentialFromCliToken(rawCliToken);

@@ -927,7 +927,7 @@ describe("Codex app-server Codex driver", () => {
     };
     const requestHumanInput = {
       name: "request_human_input",
-      description: "Ask one structured question through Paperclip.",
+      description: "Ask one structured question through Orqad.",
       inputSchema: { type: "object", properties: {} },
     };
     const listChatAttachments = {

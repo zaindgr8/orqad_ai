@@ -17,10 +17,10 @@ describe("issue references", () => {
   it("parses relative and absolute issue hrefs", () => {
     expect(parseIssueReferenceHref("/issues/PAP-123")).toEqual({ identifier: "PAP-123" });
     expect(parseIssueReferenceHref("/PAP/issues/pap-456")).toEqual({ identifier: "PAP-456" });
-    expect(parseIssueReferenceHref("https://paperclip.ing/PAP/issues/pap-789#comment-1")).toEqual({
+    expect(parseIssueReferenceHref("https://github.com/zaindgr8/orqad_ai/issues/pap-789#comment-1")).toEqual({
       identifier: "PAP-789",
     });
-    expect(parseIssueReferenceHref("https://paperclip.ing/projects/PAP-789")).toBeNull();
+    expect(parseIssueReferenceHref("https://github.com/zaindgr8/orqad_ai/PAP-789")).toBeNull();
   });
 
   it.each([
@@ -29,7 +29,7 @@ describe("issue references", () => {
     "data:text/html,x//issues/PAP-1",
     "vbscript:x//issues/PAP-1",
     "file:///issues/PAP-1",
-    "blob:https://paperclip.ing/issues/PAP-1",
+    "blob:https://github.com/zaindgr8/orqad_ai/PAP-1",
   ])("rejects issue hrefs with a non-http scheme: %s", (href) => {
     expect(parseIssueReferenceHref(href)).toBeNull();
   });

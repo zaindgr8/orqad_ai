@@ -445,7 +445,7 @@ Optional auth flags (for authenticated mode):
 
 ## PostHog MCP Live Smoke Test
 
-The PostHog smoke targets an already-running authenticated Paperclip instance.
+The PostHog smoke targets an already-running authenticated Orqad instance.
 It is deliberately separate from `pnpm test` and `pnpm test:e2e` because it
 uses a live vendor OAuth flow and creates a short-lived connection plus one
 fresh-run proof issue.
@@ -458,18 +458,18 @@ pnpm smoke:posthog-live https://paperclip.example.test
 ```
 
 The command fails before browser launch unless all three integration bindings
-are present, and never prints their values. A Paperclip heartbeat derives the
+are present, and never prints their values. A Orqad heartbeat derives the
 target origin from its injected `PAPERCLIP_API_URL`; the positional URL (or
 `--base-url <url>`) selects the running instance for a manual invocation. It
 creates no trace, video, or HAR, begins
-screenshots only after OAuth returns to Paperclip, enables read actions only,
+screenshots only after OAuth returns to Orqad, enables read actions only,
 installs the connection on `CodexCoderPro` only, runs `project-get` with `{}`
 from the board Test panel and a fresh agent run, then removes the connection.
 Sanitized JSON and PNG evidence defaults to `PAPERCLIP_RUN_SCRATCH_DIR` when the
 command runs in a heartbeat; set `POSTHOG_EVIDENCE_DIR` for a different output
 directory.
 
-Run the focused harness checks without contacting Paperclip or PostHog:
+Run the focused harness checks without contacting Orqad or PostHog:
 
 ```sh
 node --test scripts/smoke/posthog-live.test.mjs
@@ -501,9 +501,9 @@ State behavior for this smoke script:
 
 Networking behavior for this smoke script:
 
-- auto-detects and prints a Paperclip host URL reachable from inside OpenClaw Docker
+- auto-detects and prints a Orqad host URL reachable from inside OpenClaw Docker
 - default container-side host alias is `host.docker.internal` (override with `PAPERCLIP_HOST_FROM_CONTAINER` / `PAPERCLIP_HOST_PORT`)
-- if Paperclip rejects container hostnames in authenticated/private mode, allow `host.docker.internal` via `npx paperclipai allowed-hostname host.docker.internal` and restart Paperclip
+- if Orqad rejects container hostnames in authenticated/private mode, allow `host.docker.internal` via `npx paperclipai allowed-hostname host.docker.internal` and restart Orqad
 
 ## Sidebar badge run-query benchmark
 

@@ -5,7 +5,7 @@ summary: First-party server-side onboarding funnel telemetry endpoint
 
 # Onboarding Telemetry API
 
-First-party board endpoint for recording structured onboarding funnel and interaction events server-side on Paperclip Cloud.
+First-party board endpoint for recording structured onboarding funnel and interaction events server-side on Orqad Cloud.
 
 ## Record Onboarding Telemetry Event
 

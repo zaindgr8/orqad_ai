@@ -104,7 +104,7 @@ async function fixture(options: { wrongCode?: boolean; unsafeOverlay?: boolean; 
   const layer = await transportLayer("opt/paperclip-runner/", transportNames);
   const config = Buffer.from(JSON.stringify({ architecture: "amd64", os: "linux", config: { Labels: {
     "org.opencontainers.image.revision": selected.manifest.payload.runnerSourceRevision,
-    "org.opencontainers.image.source": "https://github.com/paperclipai/paperclip",
+    "org.opencontainers.image.source": "https://github.com/zaindgr8/orqad_ai",
   } }, history: [{ created_by: "COPY /provider-pack-transport/ /opt/paperclip-runner/ # buildkit" }] }));
   const manifest = Buffer.from(JSON.stringify({ schemaVersion: 2, mediaType: "application/vnd.oci.image.manifest.v1+json", config: { digest: `sha256:${hash(config)}`, size: config.length }, layers: [{ digest: `sha256:${hash(layer)}`, size: layer.length, mediaType: "application/vnd.oci.image.layer.v1.tar+gzip" }] }));
   const index = Buffer.from(JSON.stringify({ schemaVersion: 2, mediaType: "application/vnd.oci.image.index.v1+json", manifests: [{ digest: `sha256:${hash(manifest)}`, size: manifest.length, platform: { os: "linux", architecture: "amd64" } }] }));

@@ -55,7 +55,7 @@ it("starts with every app schema dialect, reused $id values and an uncompilable 
   expect(calls).not.toContain("paperclip_finish");
 });
 
-it("refuses a Paperclip-owned private tool whose schema cannot compile", async () => {
+it("refuses a Orqad-owned private tool whose schema cannot compile", async () => {
   await expect(startRunnerToolBridge({
     tools: [],
     privateTools: [{ name: "__paperclip_permission", inputSchema: { type: "object", properties: { a: { type: "text" } } } }],

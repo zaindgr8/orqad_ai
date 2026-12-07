@@ -184,7 +184,7 @@ async function readGit(cwd: string, args: string[]) {
 async function createTempRepo() {
   const repoRoot = await fs.mkdtemp(path.join(os.tmpdir(), "paperclip-execution-workspace-"));
   await runGit(repoRoot, ["init"]);
-  await runGit(repoRoot, ["config", "user.name", "Paperclip Test"]);
+  await runGit(repoRoot, ["config", "user.name", "Orqad Test"]);
   await runGit(repoRoot, ["config", "user.email", "test@paperclip.local"]);
   await fs.writeFile(path.join(repoRoot, "README.md"), "# Test repo\n", "utf8");
   await runGit(repoRoot, ["add", "README.md"]);
@@ -429,7 +429,7 @@ describeEmbeddedPostgres("executionWorkspaceService.getCloseReadiness", () => {
     const headSha = await readGit(worktreePath, ["rev-parse", "HEAD"]);
     await db.insert(companies).values({
       id: companyId,
-      name: "Paperclip",
+      name: "Orqad",
       issuePrefix,
       requireBoardApprovalForNewAgents: false,
     });
@@ -450,7 +450,7 @@ describeEmbeddedPostgres("executionWorkspaceService.getCloseReadiness", () => {
       cwd: worktreePath,
       providerRef: worktreePath,
       providerType: "git_worktree",
-      repoUrl: "https://github.com/paperclipai/paperclip.git",
+      repoUrl: "https://github.com/zaindgr8/orqad_ai.git",
       baseRef: "main",
       branchName: "PAP-16015-delivery",
     });
@@ -489,7 +489,7 @@ describeEmbeddedPostgres("executionWorkspaceService.getCloseReadiness", () => {
         type: "pull_request",
         provider: "github",
         title: "Delivered PR",
-        url: "https://github.com/paperclipai/paperclip/pull/10623",
+        url: "https://github.com/zaindgr8/orqad_ai/pull/10623",
         status: "merged",
       });
     }
@@ -649,7 +649,7 @@ describeEmbeddedPostgres("executionWorkspaceService.getCloseReadiness", () => {
     try {
       await workProductService(db).createForIssue(seed.sourceIssueId, seed.companyId, {
         type: "pull_request", provider: "github", title: "PR", status: "merged",
-        url: "https://github.com/paperclipai/paperclip/pull/10623", executionWorkspaceId: seed.executionWorkspaceId,
+        url: "https://github.com/zaindgr8/orqad_ai/pull/10623", executionWorkspaceId: seed.executionWorkspaceId,
       });
       expect(await service.sweepTerminalWorkspaces()).toMatchObject({ archived: 1 });
       await expect(fs.access(seed.worktreePath)).rejects.toMatchObject({ code: "ENOENT" });
@@ -665,7 +665,7 @@ describeEmbeddedPostgres("executionWorkspaceService.getCloseReadiness", () => {
     expect(await service.sweepTerminalWorkspaces(1)).toMatchObject({ checked: 1, skippedUndelivered: 1 });
     await workProductService(db).createForIssue(seed.sourceIssueId, seed.companyId, {
       type: "pull_request", provider: "github", title: "PR", status: "merged",
-      url: "https://github.com/paperclipai/paperclip/pull/10623",
+      url: "https://github.com/zaindgr8/orqad_ai/pull/10623",
     });
     service.terminalWorkspaceWorkSettled(new Set([`issue:${seed.sourceIssueId}`]));
     expect(await service.sweepTerminalWorkspaces(1)).toMatchObject({ checked: 0 });
@@ -764,7 +764,7 @@ describeEmbeddedPostgres("executionWorkspaceService.getCloseReadiness", () => {
       expect(events).toEqual(["intent", "settled"]);
       expect(databaseWorkPending(db, DELIVERY_QUEUES.terminalWorkspaces)).toBe(false);
       await workProductService(db).createForIssue(seed.sourceIssueId, seed.companyId, {
-        type: "pull_request", provider: "github", title: "PR", status: "merged", url: "https://github.com/paperclipai/paperclip/pull/10623",
+        type: "pull_request", provider: "github", title: "PR", status: "merged", url: "https://github.com/zaindgr8/orqad_ai/pull/10623",
       });
       expect(events.slice(-2)).toEqual(["intent", "settled"]);
       await svc.update(seed.executionWorkspaceId, { status: "idle" });
@@ -779,7 +779,7 @@ describeEmbeddedPostgres("executionWorkspaceService.getCloseReadiness", () => {
       providerRef: seeded.worktreePath,
       providerType: "git_worktree",
       baseRef: "main",
-      repoUrl: "https://github.com/paperclipai/paperclip.git",
+      repoUrl: "https://github.com/zaindgr8/orqad_ai.git",
       branchName: "PAP-16015-delivery",
     }).where(eq(executionWorkspaces.id, seeded.executionWorkspaceId));
     await db.insert(issueWorkProducts).values({
@@ -788,7 +788,7 @@ describeEmbeddedPostgres("executionWorkspaceService.getCloseReadiness", () => {
       type: "pull_request",
       provider: "github",
       title: "Cross-branch delivery",
-      url: "https://github.com/paperclipai/paperclip/pull/10623",
+      url: "https://github.com/zaindgr8/orqad_ai/pull/10623",
       status: "merged",
     });
 
@@ -930,7 +930,7 @@ describeEmbeddedPostgres("executionWorkspaceService.getCloseReadiness", () => {
     const issuePrefix = `P${companyId.slice(0, 8).toUpperCase()}`;
     await db.insert(companies).values({
       id: companyId,
-      name: "Paperclip",
+      name: "Orqad",
       issuePrefix,
       requireBoardApprovalForNewAgents: false,
     });
@@ -951,7 +951,7 @@ describeEmbeddedPostgres("executionWorkspaceService.getCloseReadiness", () => {
       cwd: worktreePath,
       providerRef: worktreePath,
       providerType: "git_worktree",
-      repoUrl: "https://github.com/paperclipai/paperclip.git",
+      repoUrl: "https://github.com/zaindgr8/orqad_ai.git",
       baseRef: "main",
       branchName,
     });
@@ -1064,7 +1064,7 @@ describeEmbeddedPostgres("executionWorkspaceService.getCloseReadiness", () => {
         state: "blocked",
         isDestructiveCloseAllowed: false,
         blockingReasons: [
-          "Paperclip could not verify the workspace git status. Retry before destructive cleanup.",
+          "Orqad could not verify the workspace git status. Retry before destructive cleanup.",
         ],
       });
 
@@ -1140,7 +1140,7 @@ describeEmbeddedPostgres("executionWorkspaceService.getCloseReadiness", () => {
     const issuePrefix = `P${companyId.slice(0, 8).toUpperCase()}`;
     await db.insert(companies).values({
       id: companyId,
-      name: "Paperclip",
+      name: "Orqad",
       issuePrefix,
       requireBoardApprovalForNewAgents: false,
     });
@@ -1461,7 +1461,7 @@ describeEmbeddedPostgres("executionWorkspaceService.getCloseReadiness", () => {
       type: "pull_request",
       provider: "github",
       title: "Unrelated merged PR",
-      url: "https://github.com/paperclipai/paperclip/pull/10624",
+      url: "https://github.com/zaindgr8/orqad_ai/pull/10624",
       status: "merged",
     });
 
@@ -1495,7 +1495,7 @@ describeEmbeddedPostgres("executionWorkspaceService.getCloseReadiness", () => {
         type: "pull_request",
         provider: "github",
         title: "Wrong branch merged PR",
-        url: "https://github.com/paperclipai/paperclip/pull/10624",
+        url: "https://github.com/zaindgr8/orqad_ai/pull/10624",
         status: "merged",
       },
       {
@@ -1581,7 +1581,7 @@ describeEmbeddedPostgres("executionWorkspaceService.getCloseReadiness", () => {
     expect(readiness?.git).toMatchObject({ hasUntrackedFiles: true, untrackedEntryCount: 5_000 });
     expect(readiness?.warnings).toContain("The workspace has 5000 untracked files.");
     expect(readiness?.blockingReasons).not.toContain(
-      "Paperclip could not verify the workspace git status. Retry before destructive cleanup.",
+      "Orqad could not verify the workspace git status. Retry before destructive cleanup.",
     );
     expect(await svc.sweepTerminalWorkspaces()).toMatchObject({ archived: 0, skippedUndelivered: 1 });
     await expect(fs.access(seeded.worktreePath)).resolves.toBeUndefined();
@@ -2327,7 +2327,7 @@ describeEmbeddedPostgres("executionWorkspaceService.getCloseReadiness", () => {
       type: "pull_request",
       provider: "github",
       title: "Descendant delivery",
-      url: "https://github.com/paperclipai/paperclip/pull/10625",
+      url: "https://github.com/zaindgr8/orqad_ai/pull/10625",
       status: "merged",
     });
 
@@ -2397,7 +2397,7 @@ describeEmbeddedPostgres("executionWorkspaceService.getCloseReadiness", () => {
 
     await db.insert(companies).values({
       id: companyId,
-      name: "Paperclip",
+      name: "Orqad",
       issuePrefix: "PAP",
       requireBoardApprovalForNewAgents: false,
     });
@@ -2470,7 +2470,7 @@ describeEmbeddedPostgres("executionWorkspaceService.getCloseReadiness", () => {
     const executionWorkspaceId = randomUUID();
     await db.insert(companies).values({
       id: companyId,
-      name: "Paperclip",
+      name: "Orqad",
       issuePrefix: "PAP",
       requireBoardApprovalForNewAgents: false,
     });
@@ -2553,7 +2553,7 @@ describeEmbeddedPostgres("executionWorkspaceService.getCloseReadiness", () => {
 
     expect(readiness).toMatchObject({ state: "blocked", isDestructiveCloseAllowed: false });
     expect(readiness?.blockingReasons).toContain(
-      "Paperclip could not verify the workspace git status. Retry before destructive cleanup.",
+      "Orqad could not verify the workspace git status. Retry before destructive cleanup.",
     );
   });
 
@@ -2567,7 +2567,7 @@ describeEmbeddedPostgres("executionWorkspaceService.getCloseReadiness", () => {
 
     expect(readiness).toMatchObject({ state: "blocked", isDestructiveCloseAllowed: false });
     expect(readiness?.blockingReasons).toContain(
-      "Paperclip could not verify the workspace git status. Retry before destructive cleanup.",
+      "Orqad could not verify the workspace git status. Retry before destructive cleanup.",
     );
   });
 
@@ -2582,7 +2582,7 @@ describeEmbeddedPostgres("executionWorkspaceService.getCloseReadiness", () => {
 
     expect(readiness).toMatchObject({ state: "blocked", isDestructiveCloseAllowed: false });
     expect(readiness?.blockingReasons).toContain(
-      "Paperclip could not verify the workspace git status. Retry before destructive cleanup.",
+      "Orqad could not verify the workspace git status. Retry before destructive cleanup.",
     );
   });
 
@@ -2596,7 +2596,7 @@ describeEmbeddedPostgres("executionWorkspaceService.getCloseReadiness", () => {
 
     await db.insert(companies).values({
       id: companyId,
-      name: "Paperclip",
+      name: "Orqad",
       issuePrefix: "PAP",
       requireBoardApprovalForNewAgents: false,
     });
@@ -2693,7 +2693,7 @@ describeEmbeddedPostgres("executionWorkspaceService.getCloseReadiness", () => {
 
     await db.insert(companies).values({
       id: companyId,
-      name: "Paperclip",
+      name: "Orqad",
       issuePrefix: "PAP",
       requireBoardApprovalForNewAgents: false,
     });
@@ -2772,7 +2772,7 @@ describeEmbeddedPostgres("executionWorkspaceService.getCloseReadiness", () => {
     const otherCompanyWorkspaceId = randomUUID();
 
     await db.insert(companies).values([
-      { id: companyId, name: "Paperclip", issuePrefix: `I${companyId.slice(0, 5).toUpperCase()}`, requireBoardApprovalForNewAgents: false },
+      { id: companyId, name: "Orqad", issuePrefix: `I${companyId.slice(0, 5).toUpperCase()}`, requireBoardApprovalForNewAgents: false },
       { id: otherCompanyId, name: "Other", issuePrefix: `O${otherCompanyId.slice(0, 5).toUpperCase()}`, requireBoardApprovalForNewAgents: false },
     ]);
     await db.insert(projects).values([
@@ -2834,7 +2834,7 @@ describeEmbeddedPostgres("executionWorkspaceService.getCloseReadiness", () => {
 
     await db.insert(companies).values({
       id: companyId,
-      name: "Paperclip",
+      name: "Orqad",
       issuePrefix: "PAP",
       requireBoardApprovalForNewAgents: false,
     });
@@ -2942,7 +2942,7 @@ describeEmbeddedPostgres("executionWorkspaceService.getCloseReadiness", () => {
 
     await db.insert(companies).values({
       id: companyId,
-      name: "Paperclip",
+      name: "Orqad",
       issuePrefix: "PAP",
       requireBoardApprovalForNewAgents: false,
     });
@@ -3009,7 +3009,7 @@ describeEmbeddedPostgres("executionWorkspaceService.getCloseReadiness", () => {
 
     await db.insert(companies).values({
       id: companyId,
-      name: "Paperclip",
+      name: "Orqad",
       issuePrefix: "PAP",
       requireBoardApprovalForNewAgents: false,
     });
@@ -3068,7 +3068,7 @@ describeEmbeddedPostgres("executionWorkspaceService.getCloseReadiness", () => {
 
     await db.insert(companies).values({
       id: companyId,
-      name: "Paperclip",
+      name: "Orqad",
       issuePrefix: "PAP",
       requireBoardApprovalForNewAgents: false,
     });
@@ -3133,7 +3133,7 @@ describeEmbeddedPostgres("executionWorkspaceService.getCloseReadiness", () => {
 
     await db.insert(companies).values({
       id: companyId,
-      name: "Paperclip",
+      name: "Orqad",
       issuePrefix: "PAP",
       requireBoardApprovalForNewAgents: false,
     });
@@ -3254,7 +3254,7 @@ describeEmbeddedPostgres("executionWorkspaceService.getCloseReadiness", () => {
 
     await db.insert(companies).values({
       id: companyId,
-      name: "Paperclip",
+      name: "Orqad",
       issuePrefix: "PAP",
       requireBoardApprovalForNewAgents: false,
     });
@@ -3358,7 +3358,7 @@ describeEmbeddedPostgres("executionWorkspaceService.getCloseReadiness", () => {
 
     await db.insert(companies).values({
       id: companyId,
-      name: "Paperclip",
+      name: "Orqad",
       issuePrefix: "PAP",
       requireBoardApprovalForNewAgents: false,
     });
@@ -3510,7 +3510,7 @@ describeEmbeddedPostgres("executionWorkspaceService.getCloseReadiness", () => {
 
       await db.insert(companies).values({
         id: companyId,
-        name: "Paperclip",
+        name: "Orqad",
         issuePrefix: "PAP",
         requireBoardApprovalForNewAgents: false,
       });
@@ -3667,7 +3667,7 @@ describeEmbeddedPostgres("executionWorkspaceService.getCloseReadiness", () => {
 
     await db.insert(companies).values({
       id: companyId,
-      name: "Paperclip",
+      name: "Orqad",
       issuePrefix: "PAP",
       requireBoardApprovalForNewAgents: false,
     });
@@ -3745,7 +3745,7 @@ describeEmbeddedPostgres("executionWorkspaceService.getCloseReadiness", () => {
 
     await db.insert(companies).values({
       id: companyId,
-      name: "Paperclip",
+      name: "Orqad",
       issuePrefix: "PAP",
       requireBoardApprovalForNewAgents: false,
     });
@@ -3823,7 +3823,7 @@ describeEmbeddedPostgres("executionWorkspaceService.getCloseReadiness", () => {
 
     await db.insert(companies).values({
       id: companyId,
-      name: "Paperclip",
+      name: "Orqad",
       issuePrefix: "PAP",
       requireBoardApprovalForNewAgents: false,
     });
@@ -3920,7 +3920,7 @@ describeEmbeddedPostgres("executionWorkspaceService.getCloseReadiness", () => {
 
     await db.insert(companies).values({
       id: companyId,
-      name: "Paperclip",
+      name: "Orqad",
       issuePrefix: "PAP",
       requireBoardApprovalForNewAgents: false,
     });
@@ -4006,7 +4006,7 @@ describeEmbeddedPostgres("executionWorkspaceService.getCloseReadiness", () => {
 
     await db.insert(companies).values({
       id: companyId,
-      name: "Paperclip",
+      name: "Orqad",
       issuePrefix: "PAP",
       requireBoardApprovalForNewAgents: false,
     });
@@ -4128,7 +4128,7 @@ describeEmbeddedPostgres("executionWorkspaceService.getCloseReadiness", () => {
 
     await db.insert(companies).values({
       id: companyId,
-      name: "Paperclip",
+      name: "Orqad",
       issuePrefix: "PAP",
       requireBoardApprovalForNewAgents: false,
     });
@@ -4321,7 +4321,7 @@ describeEmbeddedPostgres("executionWorkspaceService.getCloseReadiness", () => {
 
     await db.insert(companies).values({
       id: companyId,
-      name: "Paperclip",
+      name: "Orqad",
       issuePrefix: "PAP",
       requireBoardApprovalForNewAgents: false,
     });
@@ -4385,7 +4385,7 @@ describeEmbeddedPostgres("executionWorkspaceService.getCloseReadiness", () => {
 
     await db.insert(companies).values({
       id: companyId,
-      name: "Paperclip",
+      name: "Orqad",
       issuePrefix: "PAP",
       requireBoardApprovalForNewAgents: false,
     });
@@ -4477,7 +4477,7 @@ describeEmbeddedPostgres("executionWorkspaceService.getCloseReadiness", () => {
 
     await db.insert(companies).values({
       id: companyId,
-      name: "Paperclip",
+      name: "Orqad",
       issuePrefix: "PAP",
       requireBoardApprovalForNewAgents: false,
     });
@@ -4642,7 +4642,7 @@ describeEmbeddedPostgres("executionWorkspaceService.getCloseReadiness", () => {
 
     await db.insert(companies).values({
       id: companyId,
-      name: "Paperclip",
+      name: "Orqad",
       issuePrefix: "PAP",
       requireBoardApprovalForNewAgents: false,
     });
@@ -4815,7 +4815,7 @@ describeEmbeddedPostgres("executionWorkspaceService.getCloseReadiness", () => {
     await db.insert(companies).values([
       {
         id: companyId,
-        name: "Paperclip",
+        name: "Orqad",
         issuePrefix: "PAP",
         requireBoardApprovalForNewAgents: false,
       },
@@ -5035,7 +5035,7 @@ describeEmbeddedPostgres("executionWorkspaceService.getCloseReadiness", () => {
 
     await db.insert(companies).values({
       id: companyId,
-      name: "Paperclip",
+      name: "Orqad",
       issuePrefix: "PAP",
       requireBoardApprovalForNewAgents: false,
     });
@@ -5130,7 +5130,7 @@ describeEmbeddedPostgres("executionWorkspaceService.getCloseReadiness", () => {
 
     await db.insert(companies).values({
       id: companyId,
-      name: "Paperclip",
+      name: "Orqad",
       issuePrefix: "PAP",
       requireBoardApprovalForNewAgents: false,
     });

@@ -136,7 +136,7 @@ describeEmbeddedPostgres("chat channels: github review finding threads and fallb
         const threads = await Promise.all(["4332012267", "4332012626"].map(async (commentId) => {
           const thread = makeThread({ channelId: "paperclipai/paperclip", id: `${pr}:rc:${commentId}` }).thread;
           const [conversation] = await db.insert(chatConversations).values({ ...base, externalThreadId: thread.id,
-            providerUrl: `https://github.com/paperclipai/paperclip/pull/17044#discussion_r${commentId}` }).returning();
+            providerUrl: `https://github.com/zaindgr8/orqad_ai/pull/17044#discussion_r${commentId}` }).returning();
           return { thread, conversation };
         }));
         // The review-request run still holds the task when the linked user replies.
@@ -327,7 +327,7 @@ describeEmbeddedPostgres("chat channels: github review finding threads and fallb
             status: scenario === "unsettled" ? "processing" : scenario === "denied" || scenario === "cancelled_after_ambiguous" ? "cancelled" : scenario === "ambiguous_exhausted" ? "failed" : "processed",
             result: scenario === "check_only" || scenario === "missing_receipt" ? {} : scenario === "denied" ? { code: "authorization_changed", attempts: 1 } : scenario === "cancelled_after_ambiguous" ? { code: "authorization_changed", attempts: 2 }
               : scenario === "ambiguous_exhausted" ? { code: "publication_failed", retryable: false, attempts: 8 }
-              : { id: "41802", url: "https://github.com/paperclipai/paperclip/issues/418#issuecomment-41802" },
+              : { id: "41802", url: "https://github.com/zaindgr8/orqad_ai/issues/418#issuecomment-41802" },
           });
         }
         const unresolved = ["unsettled", "ambiguous_exhausted", "cancelled_after_ambiguous", "missing_receipt"].includes(scenario);
@@ -340,7 +340,7 @@ describeEmbeddedPostgres("chat channels: github review finding threads and fallb
         expect(posts).toHaveLength(0);
         expect(f.responseWrites).toHaveLength(expected === "none" ? 2 : 1);
         if (expected === "none") expect(f.responseWrites[1]).toMatchObject({ method: "PATCH", body: expect.stringContaining(
-          scenario === "different_run" ? "See the [latest response](https://github.com/paperclipai/paperclip/issues/418)" : "stopped before completing this turn") });
+          scenario === "different_run" ? "See the [latest response](https://github.com/zaindgr8/orqad_ai/issues/418)" : "stopped before completing this turn") });
         const [fallback] = await db.select().from(chatPublications).where(and(eq(chatPublications.endpointId, f.endpoint.id),
           eq(chatPublications.idempotencyKey, `run:${f.run.id}:failed:${f.endpoint.id}`)));
         expect(fallback.state).toBe(expected === "none" ? "published" : "cancelled");
@@ -370,7 +370,7 @@ describeEmbeddedPostgres("chat channels: github review finding threads and fallb
         const [conversation] = await readChatConversationsByEndpointId(f.endpoint.id);
         expect(conversation.externalThreadId).toBe(`github:PaperclipAI/Paperclip:${event === "issues" || event === "issue_comment" ? "issue:" : ""}83${event === "pull_request_review_comment" ? ":rc:83000" : ""}`);
         expect(conversation.providerUrl).not.toContain("mention-event");
-        if (event === "issues") expect(conversation.providerUrl).toBe("https://github.com/paperclipai/paperclip/issues/83");
+        if (event === "issues") expect(conversation.providerUrl).toBe("https://github.com/zaindgr8/orqad_ai/issues/83");
         const [task] = await readIssuesById(conversation.issueId!);
         expect(task).toMatchObject({ assigneeAgentId: f.assignedAgentId, responsibleUserId: "owner-user" });
         const comments = await readIssueCommentsByIssueId(task.id);

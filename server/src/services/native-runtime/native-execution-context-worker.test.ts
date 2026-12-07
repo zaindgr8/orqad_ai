@@ -11,7 +11,7 @@ import { NativeExecutionContext } from "./native-execution-context.js";
 const execution = { binding: { companyId: "company", agentId: "agent", runId: "run" } } as NativeExecutionInput;
 const manifest: PaperclipPluginManifestV1 = {
   id: "test.execution-context", apiVersion: 1, version: "1.0.0", displayName: "Execution context fixture",
-  description: "Execution context fixture", author: "Paperclip", categories: ["automation"], capabilities: [],
+  description: "Execution context fixture", author: "Orqad", categories: ["automation"], capabilities: [],
   entrypoints: { worker: "worker.cjs" },
 };
 const params = {

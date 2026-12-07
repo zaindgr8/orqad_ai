@@ -518,7 +518,7 @@ describe("executeNativeSession recovery", () => {
     recoveredTransport.push("turn/completed", { threadId: "thread-1", turn: { id: "turn-2", status: "completed", items: [] } });
     await vi.waitFor(() => expect(turnStarts()).toHaveLength(2));
     const disposition = JSON.stringify(turnStarts()[1]!.params);
-    expect(disposition).toContain("Paperclip semantic-result recovery after a restart continuation");
+    expect(disposition).toContain("Orqad semantic-result recovery after a restart continuation");
     recoveredTransport.push("paperclip/runResult", { threadId: "thread-1", turnId: "turn-3", result });
     recoveredTransport.push("turn/completed", { threadId: "thread-1", turn: { id: "turn-3", status: "completed", items: [] } });
     await expect(execution).resolves.toMatchObject({ result, turnId: "turn-3" });
@@ -1141,7 +1141,7 @@ describe("executeNativeSession recovery", () => {
     expect(continuation.message.text).toContain("background");
     const disposition = startTurn.mock.calls[1]![0] as Parameters<NativeSession["startTurn"]>[0];
     expect(disposition.continuation).toBeUndefined();
-    expect(disposition.message.text).toContain("Paperclip semantic-result recovery");
+    expect(disposition.message.text).toContain("Orqad semantic-result recovery");
     expect(disposition.message.text).toContain("paperclip_finish or paperclip_block");
     expect(disposition.message.text).not.toContain(input.task.prompt);
   });
@@ -1219,7 +1219,7 @@ describe("executeNativeSession recovery", () => {
     await startCheckpointHeld;
     expect(startTurn).toHaveBeenCalledTimes(2);
     expect((startTurn.mock.calls[0]![0] as { continuation?: true }).continuation).toBe(true);
-    expect(startTurn.mock.calls[1]![0].message.text).toContain("Paperclip semantic-result recovery after a restart continuation");
+    expect(startTurn.mock.calls[1]![0].message.text).toContain("Orqad semantic-result recovery after a restart continuation");
   });
 
   it("never continues task work when a restart loses a compaction turn", async () => {

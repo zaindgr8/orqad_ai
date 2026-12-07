@@ -206,7 +206,7 @@ describe("AWS connector with minted credentials", () => {
     expect(await call()).toMatchObject({ decision: "allowed" });
     expect(aws.createMcpToken.mock.calls.length).toBe(mintsBefore);
 
-    // AWS refuses the cached token: Paperclip mints a fresh one, never replays the call, and the retry works.
+    // AWS refuses the cached token: Orqad mints a fresh one, never replays the call, and the retry works.
     const lastAuthorization = requests.at(-1)!.headers.get("authorization")!;
     rejected.add(lastAuthorization);
     const toolCalls = () => requests.filter((request) => request.method === "tools/call").length;
@@ -279,7 +279,7 @@ describe("AWS connector with minted credentials", () => {
     expect(requests.filter((request) => request.method === "initialize").length).toBe(initializesBefore + 2);
   });
 
-  it("role: proves the connection with a Paperclip-signed token and reports AWS refusals plainly", async () => {
+  it("role: proves the connection with an Orqad-signed token and reports AWS refusals plainly", async () => {
     await instanceSettingsService(db).updateExperimental({ enableAwsConnector: true });
     const { org } = await company();
     const { service, aws, requests, rejected } = harness();
@@ -319,7 +319,7 @@ describe("AWS connector with minted credentials", () => {
     expect(row!.healthMessage ?? "").not.toContain("123456789012");
     expect(health).toMatchObject({ status: 422, details: { code: "aws_role_access_denied" } });
 
-    // The instance's address changes: Paperclip stops with a clear message instead of a role refusal from AWS.
+    // The instance's address changes: Orqad stops with a clear message instead of a role refusal from AWS.
     vi.stubEnv("PAPERCLIP_PUBLIC_URL", "https://renamed.paperclip.app");
     try {
       for (const request of requests) rejected.add(request.headers.get("authorization") ?? "");

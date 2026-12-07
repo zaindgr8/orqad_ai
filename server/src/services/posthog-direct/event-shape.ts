@@ -21,7 +21,7 @@ import { UNKNOWN_ENUM_FALLBACKS } from "./enum-fallbacks.generated.js";
 import type { PostHogEventContext } from "./request-context.js";
 
 /**
- * Builds PostHog capture messages for Paperclip Cloud direct delivery.
+ * Builds PostHog capture messages for Orqad Cloud direct delivery.
  *
  * The shape mirrors what the telemetry backend produces today for collector
  * events (ingest `normalizeCanonicalRecord` + loader `buildPostHogEvent`), so

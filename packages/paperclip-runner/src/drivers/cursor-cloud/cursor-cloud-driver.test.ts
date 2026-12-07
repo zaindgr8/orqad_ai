@@ -306,9 +306,9 @@ describe("Cursor Cloud native driver", () => {
     expect(sent.body).toMatchObject({ model: { id: "explicit-model", params: [{ id: "effort", value: "high" }] }, mode: "agent", mcpServers: [{ name: "paperclip", type: "http", url: f.options.relay.url, headers: { Authorization: `Bearer ${f.options.relay.token}` } }] });
     const prompt = sent.body.prompt.text;
     expect(prompt).toContain('get_mcp_tools({server:"paperclip"})');
-    expect(prompt).toContain("native Paperclip Runner");
+    expect(prompt).toContain("native Orqad Runner");
     expect(prompt).toContain("controller-managed MCP authentication");
-    expect(prompt).toContain("do not need Paperclip REST credentials in the Cloud VM");
+    expect(prompt).toContain("do not need Orqad REST credentials in the Cloud VM");
     expect(prompt).toContain("unrelated inherited dashboard MCP namespaces");
     for (const tool of ["request_human_input", "paperclip_finish", "paperclip_block"]) expect(prompt).toContain(tool);
     expect(prompt.endsWith(`\n\nPaperclip task:\n${task}`)).toBe(true);

@@ -581,7 +581,7 @@ describe("NativeExecutionInputV2 planning", () => {
     });
   });
 
-  it("fails closed when plan mode omits its pinned Paperclip context", () => {
+  it("fails closed when plan mode omits its pinned Orqad context", () => {
     expect(() => parseNativeExecutionInput({ ...planning, planningContext: null }))
       .toThrow("planningContext is required");
     expect(() => parseNativeExecutionInput({

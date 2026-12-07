@@ -12,7 +12,7 @@ type ParsedCodexProvidersConfig = {
   modelProvider: string | null;
 };
 
-// Marker comments delimiting the Paperclip-managed regions of config.toml.
+// Marker comments delimiting the Orqad-managed regions of config.toml.
 // TOML requires root-level keys (model_provider) to appear before the first
 // table header, while [model_providers.*] tables must not swallow the user's
 // root keys, so the managed content is split into a root block prepended to
@@ -369,7 +369,7 @@ export async function prepareCodexRuntimeConfig(input: {
         return {
           notes: [
             ...notes,
-            `Restored "${configTomlPath}" from its pre-run backup, removing stale Paperclip-managed model providers left by an interrupted run${reason}.`,
+            `Restored "${configTomlPath}" from its pre-run backup, removing stale Orqad-managed model providers left by an interrupted run${reason}.`,
           ],
           cleanup: async () => {},
         };
@@ -383,7 +383,7 @@ export async function prepareCodexRuntimeConfig(input: {
           return {
             notes: [
               ...notes,
-              `Removed stale Paperclip-managed model provider blocks from "${configTomlPath}"${reason}.`,
+              `Removed stale Orqad-managed model provider blocks from "${configTomlPath}"${reason}.`,
             ],
             cleanup: async () => {},
           };

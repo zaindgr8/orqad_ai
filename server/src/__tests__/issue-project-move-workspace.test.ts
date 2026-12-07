@@ -73,7 +73,7 @@ describe("project move workspace reconciliation", () => {
 
     const [coreProject] = await db.insert(projects).values({
       companyId,
-      name: "Paperclip (Deprecated)",
+      name: "Orqad (Deprecated)",
       executionWorkspacePolicy: {
         enabled: true,
         defaultMode: "isolated_workspace",
@@ -85,13 +85,13 @@ describe("project move workspace reconciliation", () => {
       projectId: coreProject!.id,
       name: "paperclipai/paperclip (core)",
       sourceType: "git_repo",
-      repoUrl: "https://github.com/paperclipai/paperclip",
+      repoUrl: "https://github.com/zaindgr8/orqad_ai",
       isPrimary: true,
     }).returning();
 
     const [pluginProject] = await db.insert(projects).values({
       companyId,
-      name: "Paperclip",
+      name: "Orqad",
       executionWorkspacePolicy: {
         enabled: true,
         storageProviderPluginId: storage.pluginId,
@@ -102,7 +102,7 @@ describe("project move workspace reconciliation", () => {
       projectId: pluginProject!.id,
       name: "paperclipai/paperclip (plugin)",
       sourceType: "git_repo",
-      repoUrl: "https://github.com/paperclipai/paperclip",
+      repoUrl: "https://github.com/zaindgr8/orqad_ai",
       isPrimary: true,
     }).returning();
 

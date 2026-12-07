@@ -178,7 +178,7 @@ export function resolvePinnedOpenCodeCommand(
     throw new Error("OpenCode qualified platform dependency is missing");
   } catch (error) {
     throw new Error(
-      `Pinned OpenCode runtime unavailable: ${(error as Error).message}. Restore Paperclip's runtime dependencies.`,
+      `Pinned OpenCode runtime unavailable: ${(error as Error).message}. Restore Orqad's runtime dependencies.`,
       { cause: error },
     );
   }
@@ -477,7 +477,7 @@ export class OpenCodeServerDriver implements HarnessDriver {
         } else {
           const created = await api(fetcher, runtime, "/session", {
             method: "POST",
-            body: JSON.stringify({ title: `Paperclip ${input.runId}` }),
+            body: JSON.stringify({ title: `Orqad ${input.runId}` }),
           });
           providerSessionId = text(record(created).id);
           if (!providerSessionId)
@@ -739,7 +739,7 @@ class OpenCodeHarnessSession implements HarnessSession {
           revision: contract.revision.trim(),
           criteria: contract.criterionIds.map((id) => ({
             id: id.trim(),
-            requirement: `Satisfy the Paperclip completion criterion ${id.trim()}.`,
+            requirement: `Satisfy the Orqad completion criterion ${id.trim()}.`,
           })),
         },
       };
@@ -845,7 +845,7 @@ class OpenCodeHarnessSession implements HarnessSession {
           // top level.  Older examples used a nested `model` object; 1.18
           // silently ignores that shape and falls back to the configured model,
           // which can turn `openrouter/deepseek/...` into a duplicated provider
-          // lookup. Keep Paperclip's persisted provider/model form, but adapt it
+          // lookup. Keep Orqad's persisted provider/model form, but adapt it
           // at this HTTP boundary.
           providerID,
           modelID,
@@ -1428,7 +1428,7 @@ class OpenCodeHarnessSession implements HarnessSession {
       }
     }
     if (!this.#dynamicToolHandler)
-      throw new Error("Unsupported Paperclip operation");
+      throw new Error("Unsupported Orqad operation");
     try {
       const result = await this.#dynamicToolHandler({
         tool,
@@ -2109,7 +2109,7 @@ class OpenCodeHarnessSession implements HarnessSession {
           "Aborted"
       ) {
         // OpenCode reports its normal /abort control path as session.error. That
-        // endpoint is also how Paperclip parks a provider turn after a durable
+        // endpoint is also how Orqad parks a provider turn after a durable
         // governed interaction is created, so presenting it as a provider
         // failure produces a false red error immediately above a healthy wait
         // card. Preserve the provider fact as a cancelled terminal event; the
@@ -2863,7 +2863,7 @@ async function startRuntime(input: {
           ...(modelProvider === "openrouter" ? { options: { headers: OPENROUTER_ATTRIBUTION_HEADERS } } : {}),
           ...(providerProxy ? {
             npm: "@ai-sdk/openai-compatible",
-            name: modelProvider === "openrouter" ? "OpenRouter" : "Paperclip connection",
+            name: modelProvider === "openrouter" ? "OpenRouter" : "Orqad connection",
             options: {
               ...(modelProvider === "openrouter" ? { headers: OPENROUTER_ATTRIBUTION_HEADERS } : {}),
               baseURL: providerProxy.baseURL,
@@ -3324,7 +3324,7 @@ async function ensurePaperclipMcpConnected(
     current = await status();
     for (let attempt = 1; current.status !== "connected" && attempt <= PAPERCLIP_MCP_RECONNECT_ATTEMPTS; attempt += 1) {
       onDiagnostic?.(redact(
-        `OpenCode reported the Paperclip tools as ${current.status}${current.error ? ` (${current.error})` : ""}; reconnecting (attempt ${attempt}).`,
+        `OpenCode reported the Orqad tools as ${current.status}${current.error ? ` (${current.error})` : ""}; reconnecting (attempt ${attempt}).`,
         runtime.sensitiveValues,
       ));
       await api(fetcher, runtime, `/mcp/${PAPERCLIP_MCP_SERVER}/connect`, { method: "POST" });
@@ -3335,7 +3335,7 @@ async function ensurePaperclipMcpConnected(
   }
   if (current.status !== "connected") {
     throw new Error(redact(
-      `${PAPERCLIP_TOOLS_UNAVAILABLE}: OpenCode could not load the Paperclip tools (${current.status}${current.error ? `: ${current.error}` : ""})`,
+      `${PAPERCLIP_TOOLS_UNAVAILABLE}: OpenCode could not load the Orqad tools (${current.status}${current.error ? `: ${current.error}` : ""})`,
       runtime.sensitiveValues,
     ));
   }

@@ -39,7 +39,7 @@ or written up as a known limitation that we accept.
 
 ## A. Self-hosted automatic setup
 
-Instance: isolated HTTPS self-hosted Paperclip with `enableChatConnectors` on.
+Instance: isolated HTTPS self-hosted Orqad with `enableChatConnectors` on.
 The tester enters the App Configuration Token directly.
 
 | # | Check | Pass when | Result |
@@ -52,7 +52,7 @@ The tester enters the App Configuration Token directly.
 | A6 | Same-thread follow-up | A second message in that thread reaches the same task and gets a reply in the thread | Never run live |
 | A7 | Interrupted setup | Closing the browser mid-setup and reopening resumes at the right step, without creating a second app | |
 | A8 | Reauthorize the same app | Reauthorization keeps the same app and connection, and messages still flow afterward | Never run live |
-| A9 | Remove the connection | Removing it in Paperclip stops delivery. Any outstanding attempt ends cleanly, with no retry storm and no orphaned task | Never run live |
+| A9 | Remove the connection | Removing it in Orqad stops delivery. Any outstanding attempt ends cleanly, with no retry storm and no orphaned task | Never run live |
 | A10 | Uninstall from Slack | `app_uninstalled` / `tokens_revoked` marks the connection disconnected. The UI offers a working reconnect | |
 
 ## B. Self-hosted manual and existing app
@@ -62,7 +62,7 @@ Run against the same instance as section A.
 | # | Check | Pass when | Result |
 | --- | --- | --- | --- |
 | B1 | Manual: create an app from the generated manifest, paste the bot token and signing secret | Setup completes and A5 passes for this app | |
-| B2 | Existing app: paste credentials for an app created outside Paperclip | Setup completes and A5 passes, or setup explains exactly which scope or event is missing | |
+| B2 | Existing app: paste credentials for an app created outside Orqad | Setup completes and A5 passes, or setup explains exactly which scope or event is missing | |
 | B3 | Wrong signing secret | Setup reports the error in plain language, never a raw ID or provider error text | |
 
 ## C. Conversation behavior
@@ -91,7 +91,7 @@ and its task thread to arrive.
 
 Prerequisites (blockers until done):
 
-- Slack has granted the `managed_apps:install` partner scope to Paperclip's
+- Slack has granted the `managed_apps:install` partner scope to Orqad's
   manager app.
 - The staging Cloud broker has the `slack.manager` profile enabled, with the
   manager app's client secret in the broker secret store.

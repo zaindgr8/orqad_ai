@@ -11,7 +11,7 @@ const WORKSPACE = "/work/task";
 const fixture = (name: string) => JSON.parse(readFileSync(new URL(`../../../test-fixtures/antigravity-cli/${name}`, import.meta.url), "utf8")) as Record<string, unknown>;
 const STABLE_ENDPOINT_SESSION = fixture("session-new.stable-endpoint.json");
 const DAILY_ENDPOINT_SESSION = fixture("session-new.daily-endpoint.json");
-const INSTRUCTIONS = "Paperclip instructions";
+const INSTRUCTIONS = "Orqad instructions";
 const SESSION = "s-1";
 
 function initializeResult(overrides: Record<string, unknown> = {}) {
@@ -68,7 +68,7 @@ describe("Antigravity CLI swarm guard (replaces the registry admission receipt)"
     });
   });
 
-  it("refuses a CLI that is not the pinned identity or cannot take Paperclip's instructions", () => {
+  it("refuses a CLI that is not the pinned identity or cannot take Orqad's instructions", () => {
     const guard = () => createAntigravitySwarmGuard({ model: "gemini-3.8-flash-low", instructions: INSTRUCTIONS, workspace: WORKSPACE });
     expect(() => guard().initialize(initializeResult({ agentInfo: { name: "Antigravity ACP Server", version: "1.5.20" } })))
       .toThrow(expect.objectContaining({ code: "ANTIGRAVITY_SWARM_RECEIPT_MISMATCH" }));

@@ -1510,7 +1510,7 @@ describe("Codex app-server Codex driver", () => {
 
   it("settles a missing persisted turn with the durable result it already proposed", async () => {
     // Provider history lost the turn (for example, it was killed before the
-    // turn terminal was flushed), but Paperclip durably holds the result that
+    // turn terminal was flushed), but Orqad durably holds the result that
     // turn proposed. That result is the turn's outcome: finalize it instead of
     // failing recovery and re-running finished work.
     const first = new FakeCodexTransport();
@@ -1637,7 +1637,7 @@ describe("Codex app-server Codex driver", () => {
 
   it.each([true, false])("settles a restore-lost turn from its durable result only when one is held (held=%s)", async (held) => {
     // The runner can report the checkpointed turn lost on restore when it
-    // cannot prove the accepted result itself, while Paperclip already holds it.
+    // cannot prove the accepted result itself, while Orqad already holds it.
     const lost = { code: "provider_turn_lost_on_restore", recoverable: true };
     const first = new FakeCodexTransport();
     const second = new FakeCodexTransport();

@@ -1,6 +1,6 @@
 # Database
 
-How to run Paperclip against PostgreSQL, change the schema, and write migrations.
+How to run Orqad against PostgreSQL, change the schema, and write migrations.
 
 This file holds database setup and the rules that apply to every schema change.
 It is not a record of individual tables or features. The schema in
@@ -30,7 +30,7 @@ If you need to apply pending migrations manually, run:
 pnpm db:migrate
 ```
 
-When `DATABASE_URL` is unset, this command targets the current embedded PostgreSQL instance for your active Paperclip config/instance.
+When `DATABASE_URL` is unset, this command targets the current embedded PostgreSQL instance for your active Orqad config/instance.
 
 This mode is ideal for local development and one-command installs.
 
@@ -99,7 +99,7 @@ For the application runtime, use a direct PostgreSQL connection unless the datab
 DATABASE_URL=postgres://postgres.[PROJECT-REF]:[PASSWORD]@aws-0-[REGION].pooler.supabase.com:5432/postgres
 ```
 
-If you later run the app with a pooled runtime URL, set `DATABASE_MIGRATION_URL` to the direct connection URL. Paperclip uses it for startup schema checks/migrations and plugin namespace migrations, while the app continues to use `DATABASE_URL` for runtime queries:
+If you later run the app with a pooled runtime URL, set `DATABASE_MIGRATION_URL` to the direct connection URL. Orqad uses it for startup schema checks/migrations and plugin namespace migrations, while the app continues to use `DATABASE_URL` for runtime queries:
 
 ```sh
 DATABASE_URL=postgres://postgres.[PROJECT-REF]:[PASSWORD]@aws-0-[REGION].pooler.supabase.com:6543/postgres
@@ -256,7 +256,7 @@ validators, `server` routes and services, and `ui` API clients and pages.
 
 ### Migration compatibility with the running release
 
-Paperclip Cloud starts a new release while the previous one is still serving
+Orqad Cloud starts a new release while the previous one is still serving
 against the same database. Every migration is therefore classified by
 `packages/db/src/migration-compatibility.ts` as one of:
 
@@ -367,7 +367,7 @@ pool. Callers may retry only when the complete operation is idempotent or has
 a durable receipt that prevents duplicate effects. Some transient statement
 failures therefore reach the caller instead of being retried automatically.
 
-When a database connection closes, its transaction fails. Paperclip does not
+When a database connection closes, its transaction fails. Orqad does not
 replay that transaction. New requests can use a fresh connection from the pool.
 Queries from the failed transaction must keep failing, even after the pool
 reconnects.
@@ -420,7 +420,7 @@ The plugin runtime tracks plugin-owned database namespaces and migrations in `pl
 
 ## Backups
 
-Paperclip supports automatic and manual logical database backups. These dumps include
+Orqad supports automatic and manual logical database backups. These dumps include
 non-system database schemas such as `public`, the Drizzle migration journal, and
 plugin-owned database schemas. See `doc/database-backups.md` for the current
 `paperclipai db:backup` / `pnpm db:backup` commands and backup retention

@@ -91,7 +91,7 @@ export interface RecordRunPlatformDiagnosticsInput {
  * Persist deduplicated `platform.diagnostic` rows into `heartbeat_run_events`
  * (idempotent per `(runId, code)` via the existing unique `sourceEventId` index)
  * and, when running in Cloud with a diagnostics stack capability, emit a
- * bounded, PII-free summary to Paperclip Cloud.
+ * bounded, PII-free summary to Orqad Cloud.
  */
 export async function recordRunPlatformDiagnostics(
   db: Db,
@@ -166,7 +166,7 @@ export interface CloudDiagnosticReportPayload {
 }
 
 /**
- * Fire-and-forget PII-free report to Paperclip Cloud's stack-authenticated
+ * Fire-and-forget PII-free report to Orqad Cloud's stack-authenticated
  * diagnostics endpoint. Never throws; no-ops outside Cloud.
  */
 export async function sendRunPlatformDiagnosticsToCloud(

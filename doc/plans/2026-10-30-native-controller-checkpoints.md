@@ -6,7 +6,7 @@ Source inspected: `0c70cedce9a803bdc201324528abb35e423e7cd0` in the current task
 
 ## Goal and finish line
 
-Make native controller state independent of the main Paperclip webserver's disk,
+Make native controller state independent of the main Orqad webserver's disk,
 as one prerequisite for zero-downtime webserver deployments. A person starts a
 task, the webserver is replaced, and the same remote execution continues. After
 completion, another replacement can continue the retained session without the
@@ -146,7 +146,7 @@ update; do not introduce a second snapshot writer. Compute stable compatibility
 inputs once per admission/attachment, preserve unrelated profile fields, and
 recheck durable ownership after lock waits with the established lock ordering.
 Keep legitimate post-result suspension/cleanup checkpoints permitted. The generic
-Runner persistence port must not learn Paperclip database fields. Remote local
+Runner persistence port must not learn Orqad database fields. Remote local
 files become projections; local-only consumers retain authoritative files.
 
 The recovery owner resolves, validates, materializes and attaches through existing
@@ -421,7 +421,7 @@ uses the existing admission snapshot rebinder, which its warm-only predecessor
 omitted. The first benchmark attempts lacked ES-module setup and the observer's
 pg_stat_statements extension; the isolated Linux pilot needed its native Sharp
 dependency. No database-load acceptance claim has been made from failed attempts.
-There is no Paperclip issue bound to this local chat; this versioned source plan
+There is no Orqad issue bound to this local chat; this versioned source plan
 is the handoff, rather than an upload to an unrelated company or issue.
 
 The remaining native qualification and compatibility cells require reproducible

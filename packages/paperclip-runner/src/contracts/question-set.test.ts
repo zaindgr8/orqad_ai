@@ -35,7 +35,7 @@ const questionSet: PaperclipQuestionSet = {
   ],
 };
 
-describe("Paperclip question-set contract", () => {
+describe("Orqad question-set contract", () => {
   it("round-trips the portable presentation model", () => {
     expect(parsePaperclipQuestionSet(questionSet)).toEqual(questionSet);
     expect(parsePaperclipQuestionResponse(questionSet, {

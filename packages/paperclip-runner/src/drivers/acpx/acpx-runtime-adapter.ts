@@ -201,7 +201,7 @@ export interface QualifiedAcpxRuntimeDependencies {
 }
 
 /**
- * Adapt the pinned ACPX library to Paperclip's admitted runtime port. The
+ * Adapt the pinned ACPX library to Orqad's admitted runtime port. The
  * executable, launch environment, and spawn cwd stay host-owned and are never
  * persisted in ACPX's session options.
  */
@@ -483,7 +483,7 @@ export async function openQualifiedAcpxRuntime(
         ? ["/paperclip-verified/grok", "agent", "stdio"]
         : [options.profile.agent === "claude" ? "/paperclip-verified/claude-agent-acp" : VERIFIED_COMMAND_SENTINEL] },
     }),
-    // ACPX does not know the Paperclip-specific mode. Exact SDK rules allow
+    // ACPX does not know the Orqad-specific mode. Exact SDK rules allow
     // admitted actions; all remaining requests keep its closed read policy.
     permissionMode: options.permissionMode === "approve-paperclip"
       ? "approve-reads"
@@ -555,7 +555,7 @@ export async function openQualifiedAcpxRuntime(
       if (options.profile.agent === "claude") {
         const plan = claudeExitPlanModeProposal(request);
         if (plan !== null) {
-          // Paperclip owns plan approval. Record the proposal for the issue's
+          // Orqad owns plan approval. Record the proposal for the issue's
           // Plan document and approval gate, then decline Claude's native
           // "Ready to code?" prompt so the turn ends without implementing.
           extensionBoundary.active?.onPlanProposal?.(plan);
@@ -2565,7 +2565,7 @@ function requireIdentity(handle: AcpRuntimeHandle): AcpxRuntimePortIdentity {
     backendSessionId,
     // ACPX agents do not all advertise a distinct native thread identity.
     // In that case the backend ID is the real ACP protocol session, so retain
-    // it explicitly rather than inventing a Paperclip-owned identifier.
+    // it explicitly rather than inventing a Orqad-owned identifier.
     agentSessionId:
       nonEmptyRuntimeIdentity(handle.agentSessionId) ?? backendSessionId,
   };
@@ -2608,7 +2608,7 @@ export function typedTerminalTurnResult(
 
 const GOAL_CAPABILITY_META_KEY = "paperclip.goalCapability";
 
-/** Store the agent's goal capability under a Paperclip key ACPX persists verbatim. */
+/** Store the agent's goal capability under a Orqad key ACPX persists verbatim. */
 function withPersistedGoalCapability(
   record: AcpSessionRecord,
   capability: AcpxRuntimeGoalCapability | null | undefined,
@@ -2626,7 +2626,7 @@ function withPersistedGoalCapability(
 }
 
 /**
- * ACPX 0.13.1 with Paperclip's patch saved an agent's goal support as the
+ * ACPX 0.13.1 with Orqad's patch saved an agent's goal support as the
  * record field `agent_goal_capability`. ACPX 0.22 drops unknown fields when it
  * parses a record, so read that field from the saved file itself.
  */

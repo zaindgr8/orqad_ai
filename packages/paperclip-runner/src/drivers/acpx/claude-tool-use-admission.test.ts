@@ -35,7 +35,7 @@ describe("Claude tool-use admission", () => {
     for (const id of ["toolu_update", "toolu_status"]) {
       const outcome = admission.admit("turn-1", id, live()).catch((error: Error) => error);
       await vi.advanceTimersByTimeAsync(TOOL_USE_ANNOUNCEMENT_WAIT_MS);
-      expect(await outcome).toMatchObject({ message: "Paperclip tool call was not announced in the active turn" });
+      expect(await outcome).toMatchObject({ message: "Orqad tool call was not announced in the active turn" });
     }
   });
 
@@ -57,7 +57,7 @@ describe("Claude tool-use admission", () => {
     await vi.advanceTimersByTimeAsync(TOOL_USE_ANNOUNCEMENT_WAIT_MS - 1);
     admission.announce("turn-1", "toolu_other");
     await vi.advanceTimersByTimeAsync(1);
-    expect(await outcome).toMatchObject({ message: "Paperclip tool call was not announced in the active turn" });
+    expect(await outcome).toMatchObject({ message: "Orqad tool call was not announced in the active turn" });
     admission.announce("turn-1", "toolu_ghost");
     await expect(admission.admit("turn-1", "toolu_ghost", live())).resolves.toBe("tool-use:toolu_ghost");
   });
@@ -70,7 +70,7 @@ describe("Claude tool-use admission", () => {
     await vi.advanceTimersByTimeAsync(10);
     admission.endTurn("turn-1");
     await vi.advanceTimersByTimeAsync(0);
-    expect(await outcome).toMatchObject({ message: "Paperclip tool call was not announced in the active turn" });
+    expect(await outcome).toMatchObject({ message: "Orqad tool call was not announced in the active turn" });
     expect(vi.getTimerCount()).toBe(0);
   });
 
@@ -93,7 +93,7 @@ describe("Claude tool-use admission", () => {
     admission.beginTurn("turn-2");
     const outcome = admission.admit("turn-2", "toolu_turn1", live()).catch((error: Error) => error);
     await vi.advanceTimersByTimeAsync(TOOL_USE_ANNOUNCEMENT_WAIT_MS);
-    expect(await outcome).toMatchObject({ message: "Paperclip tool call was not announced in the active turn" });
+    expect(await outcome).toMatchObject({ message: "Orqad tool call was not announced in the active turn" });
   });
 
   it("ignores announcements for a turn that is not active", async () => {
@@ -115,12 +115,12 @@ describe("Claude tool-use admission", () => {
     admission.announce("turn-1", "toolu_once");
     await admission.admit("turn-1", "toolu_once", live());
     await expect(admission.admit("turn-1", "toolu_once", live()))
-      .rejects.toThrow("Paperclip tool call reused a provider tool-use identity");
+      .rejects.toThrow("Orqad tool call reused a provider tool-use identity");
     admission.endTurn("turn-1");
     admission.beginTurn("turn-2");
     admission.announce("turn-2", "toolu_once");
     await expect(admission.admit("turn-2", "toolu_once", live()))
-      .rejects.toThrow("Paperclip tool call reused a provider tool-use identity");
+      .rejects.toThrow("Orqad tool call reused a provider tool-use identity");
   });
 
   it("admits only one of two concurrent calls waiting on the same tool use", async () => {
@@ -149,7 +149,7 @@ describe("Claude tool-use admission", () => {
     await expect(admission.admit("turn-2", "toolu_0002", live())).resolves.toBe("tool-use:toolu_0002");
     await expect(admission.admit("turn-2", "toolu_0001", live())).rejects.toThrow("reused");
     admission.endTurn("turn-2");
-    expect(await late).toMatchObject({ message: "Paperclip tool call was not announced in the active turn" });
+    expect(await late).toMatchObject({ message: "Orqad tool call was not announced in the active turn" });
   });
 
   it("admits a subagent's child tool use announced in the active turn", async () => {
@@ -165,7 +165,7 @@ describe("Claude tool-use admission", () => {
     admission.beginTurn("turn-1");
     admission.announce("turn-1", id);
     await expect(admission.admit("turn-1", id, live()))
-      .rejects.toThrow("Paperclip tool call has no provider tool-use identity");
+      .rejects.toThrow("Orqad tool call has no provider tool-use identity");
   });
 
   it("rejects a call for a turn that is not active without waiting", async () => {

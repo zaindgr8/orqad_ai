@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 #
-# Kill all local Paperclip workspace runtime service processes.
+# Kill all local Orqad workspace runtime service processes.
 #
 # This targets managed workspace services such as preview/dev commands started
-# from project or execution workspaces. Use scripts/kill-dev.sh for Paperclip
+# from project or execution workspaces. Use scripts/kill-dev.sh for Orqad
 # server processes.
 #
 # Usage:
@@ -219,12 +219,12 @@ for line in "${record_lines[@]}"; do
 done
 
 if [[ ${#active_files[@]} -eq 0 && ${#stale_files[@]} -eq 0 ]]; then
-  echo "No Paperclip workspace runtime services found."
+  echo "No Orqad workspace runtime services found."
   exit 0
 fi
 
 if [[ ${#active_files[@]} -gt 0 ]]; then
-  echo "Found ${#active_files[@]} Paperclip workspace runtime service record(s):"
+  echo "Found ${#active_files[@]} Orqad workspace runtime service record(s):"
   echo ""
   printf '%s\n' "${display_lines[@]}"
   echo ""

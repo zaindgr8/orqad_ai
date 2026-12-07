@@ -1165,7 +1165,7 @@ describe("OpenCodeServerDriver", () => {
       expect(forwarded.messages).toHaveLength(prefix.length);
       expect(forwarded.messages.at(-1)?.role).toBe("tool");
       const toolContent = String(forwarded.messages.at(-1)?.content);
-      expect(toolContent).toMatch(/^Image read successfully\n\n\[Paperclip runner: This tool result included an image attachment/);
+      expect(toolContent).toMatch(/^Image read successfully\n\n\[Orqad runner: This tool result included an image attachment/);
       expect(toolContent).toContain("not from the user");
       expect(JSON.stringify(forwarded)).not.toContain("Inform the user");
     } finally {
@@ -2818,7 +2818,7 @@ describe("OpenCodeServerDriver", () => {
       });
       expect(config.autoupdate).toBe(false);
       expect(config.provider.openrouter.options.headers).toMatchObject({
-        "HTTP-Referer": "https://paperclip.ing", "X-Title": "Paperclip", "X-OpenRouter-Title": "Paperclip",
+        "HTTP-Referer": "https://paperclip.ing", "X-Title": "Orqad", "X-OpenRouter-Title": "Orqad",
       });
       expect(config.provider.openrouter.models).toHaveProperty(
         "deepseek/deepseek-v4-flash-0731",
@@ -3532,7 +3532,7 @@ describe("OpenCodeServerDriver", () => {
   });
 
   it.each([
-    ["answer-before-finish-then-rewrite", "Work on [COM-1 Website task](/COM/issues/COM-1) stopped at 06:57 UTC, about 90 seconds after starting: its run's local runner process exited unexpectedly (`runnerd exited unexpectedly`), all 3 automatic recovery attempts were exhausted, and Paperclip marked the task **blocked** with cause `native_session_retry_exhausted`. The human-supplied website brief had also not arrived, so no brief was saved.\n\n[The assigned agent, Morgan,](https://example.invalid) is in an error state. To resume, open COM-1 and use **Retry** on that task; it rechecks gates and preserves the failed attempt's evidence. Agents cannot retry it for you."],
+    ["answer-before-finish-then-rewrite", "Work on [COM-1 Website task](/COM/issues/COM-1) stopped at 06:57 UTC, about 90 seconds after starting: its run's local runner process exited unexpectedly (`runnerd exited unexpectedly`), all 3 automatic recovery attempts were exhausted, and Orqad marked the task **blocked** with cause `native_session_retry_exhausted`. The human-supplied website brief had also not arrived, so no brief was saved.\n\n[The assigned agent, Morgan,](https://example.invalid) is in an error state. To resume, open COM-1 and use **Retry** on that task; it rechecks gates and preserves the failed attempt's evidence. Agents cannot retry it for you."],
     ["status-before-finish-then-answer", "Updated the [Launch blockers status card](/COM/status/status-card-launch) with current Synthetic Launch Notes verification.\n\n- **COM-1 \u2014 Mobile Safari checkout regression blocks launch** \u2014 `blocked`\n- Payment approval is now recorded as received; the mobile Safari checkout regression remains the blocker.\n- Only COM-1 appears in the bounded changed-issue set; no other Launch blockers were added."],
   ])("saves only the later message when %s writes its own answer after the completion call", async (prompt, expected) => {
     await chmod(fixture, 0o755);

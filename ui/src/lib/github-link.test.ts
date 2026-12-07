@@ -4,8 +4,8 @@ import { parseGitHubLink } from "./github-link";
 describe("GitHub inline link presentation", () => {
   it.each([
     ["https://github.com/github/docs", "repository", "github/docs"],
-    ["https://github.com/paperclipai/paperclip", "repository", "paperclipai/paperclip"],
-    ["https://github.com/paperclipai/paperclip/", "repository", "paperclipai/paperclip"],
+    ["https://github.com/zaindgr8/orqad_ai", "repository", "paperclipai/paperclip"],
+    ["https://github.com/zaindgr8/orqad_ai/", "repository", "paperclipai/paperclip"],
     ["https://github.com/acme/web/pull/241", "pull_request", "acme/web#241"],
     ["HTTPS://WWW.GITHUB.COM/Acme/Web/pull/241/files?diff=split#diff-a", "pull_request", "Acme/Web#241"],
     ["https://github.com/acme/web/issues/42#issuecomment-123", "issue", "acme/web#42"],

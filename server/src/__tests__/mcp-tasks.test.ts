@@ -43,7 +43,7 @@ const META_VERSION = "io.modelcontextprotocol/protocolVersion";
 const META_CAPABILITIES = "io.modelcontextprotocol/clientCapabilities";
 
 describe("MCP Tasks protocol", () => {
-  it("declares the tasks extension only where Paperclip can wait on a task", () => {
+  it("declares the tasks extension only where Orqad can wait on a task", () => {
     const headers = { "MCP-Protocol-Version": MCP_MODERN_PROTOCOL_VERSION };
     const call = JSON.parse(mcpHttpRequestInit(headers, { id: 1, method: "tools/call", params: { name: "x" } }, { declareTasks: true }).body);
     expect(call.params._meta[META_CAPABILITIES].extensions[MCP_TASKS_EXTENSION_ID]).toEqual({});
@@ -81,7 +81,7 @@ describe("MCP Tasks protocol", () => {
     const now = Date.parse("2026-11-12T00:00:00Z");
     expect(mcpTaskExpiresAt({ createdAt: new Date(now - 1_000), ttlMs: 10_000 }, now).getTime()).toBe(now + 9_000);
     expect(mcpTaskExpiresAt({ createdAt: null, ttlMs: null }, now).getTime()).toBe(now + 7 * 24 * 60 * 60_000);
-    // A TTL extended days later never moves the cap past seven days from when Paperclip first saw the task.
+    // A TTL extended days later never moves the cap past seven days from when Orqad first saw the task.
     const firstSeen = new Date(now - 6 * 24 * 60 * 60_000);
     expect(mcpTaskExpiresAt({ createdAt: firstSeen, ttlMs: 30 * 24 * 60 * 60_000 }, now, firstSeen).getTime()).toBe(firstSeen.getTime() + 7 * 24 * 60 * 60_000);
   });
@@ -166,7 +166,7 @@ function taskServer() {
         if (name === "authorize") Object.assign(task, { status: "input_required", awaiting: [], inputRequests: { consent: { method: "elicitation/create", params: { mode: "url", message: "Approve access", url: "https://auth.example.com/consent?flow=7" } } } });
         if (name === "ask_name") Object.assign(task, { status: "input_required", awaiting: ["who"], inputRequests: { who: { method: "elicitation/create", params: { mode: "form", message: "Who is deploying?", requestedSchema: { type: "object", required: ["name"], properties: { name: { type: "string", title: "Your name" } } } } } } });
         if (name === "explode") Object.assign(task, { completeAfter: 1, failInstead: true });
-        // A result Paperclip cannot record, standing in for a crash before the result is saved.
+        // A result Orqad cannot record, standing in for a crash before the result is saved.
         if (name === "garbled") Object.assign(task, { completeAfter: 1, result: { content: "not a content list" } });
         tasks.set(taskId, task);
         return ok(body.id, { resultType: "task", ...view(taskId, task), status: task.status === "input_required" ? "working" : task.status });

@@ -7,7 +7,7 @@
  *   - finish with that agent creates the install, and only that agent's
  *     gateway discovery lists the tools;
  *   - organization-grant methods keep their default organization grant;
- *   - a Paperclip Runner session (the run-scoped assigned-tool gateway) lists
+ *   - an Orqad Runner session (the run-scoped assigned-tool gateway) lists
  *     installed plugin-transport tools, like it does for MCP connections.
  */
 import { randomUUID } from "node:crypto";
@@ -121,7 +121,7 @@ const support = await getEmbeddedPostgresTestSupport();
       (await gateway.listToolsForSession(token)).filter((tool) => tool.providerType === "paperclip_plugin_connection");
     const tokenA = await session(agentA!.id);
     const tokenB = await session(agentB!.id);
-    /** The tools a Paperclip Runner run sees: the run-scoped assigned-tool gateway built at run start. */
+    /** The tools an Orqad Runner run sees: the run-scoped assigned-tool gateway built at run start. */
     const runnerTools = async (agent: typeof agentA) => {
       const runId = runIds.get(agent!.id)!;
       const snapshot = await resolveNativeRuntimeMcpSnapshot({ db, agent: agent!, runId });
@@ -277,7 +277,7 @@ const support = await getEmbeddedPostgresTestSupport();
     expect((await f.tools(f.tokenB)).map((tool) => tool.upstreamToolName).sort()).toEqual(["lookup", "update_record"]);
   });
 
-  it("lists installed plugin-transport tools in a Paperclip Runner session", async () => {
+  it("lists installed plugin-transport tools in an Orqad Runner session", async () => {
     const f = await setup();
     expect((await f.runnerTools(f.agentA)).definitions).toEqual([]);
     await connectAndFinish(f, { galleryKey: SHARED, connectionMethodKey: "none" }, { agentIds: [f.agentA.id] });
@@ -288,7 +288,7 @@ const support = await getEmbeddedPostgresTestSupport();
     expect((await f.runnerTools(f.agentB)).definitions).toEqual([]);
   });
 
-  it("keeps plugin-transport tools in a Paperclip Runner session after a stale health error", async () => {
+  it("keeps plugin-transport tools in an Orqad Runner session after a stale health error", async () => {
     const f = await setup();
     const { connectionId } = await connectAndFinish(f, { galleryKey: SHARED, connectionMethodKey: "none" }, { agentIds: [f.agentA.id] });
     // A health check that ran while the worker was down saved an error; the

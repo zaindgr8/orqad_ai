@@ -58,7 +58,7 @@ suite("fresh-continuation fallback", () => {
     companyId = randomUUID(); agentId = randomUUID(); userId = randomUUID();
     await db.insert(authUsers).values({ id: userId, name: "Board", email: `${userId}@example.test`,
       emailVerified: true, createdAt: new Date(), updatedAt: new Date() });
-    await db.insert(companies).values({ id: companyId, name: "Paperclip", issuePrefix: "FCF",
+    await db.insert(companies).values({ id: companyId, name: "Orqad", issuePrefix: "FCF",
       requireBoardApprovalForNewAgents: false, defaultResponsibleUserId: userId });
     await db.insert(agents).values({ id: agentId, companyId, name: "Coder", role: "engineer", status: "idle",
       adapterType: "paperclip_runner", adapterConfig: {}, runtimeConfig: { heartbeat: { maxConcurrentRuns: 1 } }, permissions: {} });
@@ -560,7 +560,7 @@ suite("fresh-continuation fallback", () => {
     }, { timeout: 20_000, interval: 100 });
   }, 60_000);
 
-  // The Retry banner never shows while Paperclip is continuing the task itself.
+  // The Retry banner never shows while Orqad is continuing the task itself.
   it("presents a task whose continuation is recorded or scheduled as continuing, with no Retry", async () => {
     const f = await unfinishedRun({ runtime: "native", errorCode: "native_restart_recovery_blocked" });
     const presentation = async () => {

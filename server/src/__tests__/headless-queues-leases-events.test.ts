@@ -574,7 +574,7 @@ describeEmbeddedPostgres("headless queues, fenced leases, events & interactions"
           claimEpoch: claim.claimEpoch,
           message: "Audit passed cleanly",
           data: { passed: true, score: 98 },
-          prUrl: "https://github.com/paperclipai/paperclip/pull/999",
+          prUrl: "https://github.com/zaindgr8/orqad_ai/pull/999",
         }),
       },
     );
@@ -588,7 +588,7 @@ describeEmbeddedPostgres("headless queues, fenced leases, events & interactions"
       .where(eq(issueWorkProducts.issueId, upstream.id));
     expect(workProducts).toHaveLength(1);
     expect(workProducts[0]!.url).toBe(
-      "https://github.com/paperclipai/paperclip/pull/999",
+      "https://github.com/zaindgr8/orqad_ai/pull/999",
     );
 
     const waitRes = await waitReadyPromise;

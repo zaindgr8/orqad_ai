@@ -1,7 +1,7 @@
 /**
  * Cloud managed-config bootstrap (harness → app contract).
  *
- * Instances managed by the Paperclip Cloud harness receive one environment
+ * Instances managed by the Orqad Cloud harness receive one environment
  * variable, `PAPERCLIP_MANAGED_CONFIG`, holding a single JSON document:
  *
  *   {
@@ -68,7 +68,7 @@ export interface ManagedInstanceConfig {
   };
   /**
    * The sandbox entry of the `environments` section: zero or one, since it
-   * provisions the single Paperclip-managed sandbox slot (empty when the
+   * provisions the single Orqad-managed sandbox slot (empty when the
    * section is absent or declares only plugin entries).
    */
   environments: readonly ManagedEnvironmentSpec[];
@@ -322,13 +322,13 @@ function parseManagedEnvironmentsSection(
     const description = readOptionalDescription(entry.description, `${at}.description`);
 
     if (driver === "sandbox") {
-      // The DB enforces at most ONE Paperclip-managed sandbox row per instance
+      // The DB enforces at most ONE Orqad-managed sandbox row per instance
       // (partial unique index `environments_managed_sandbox_idx`); every
       // sandbox entry provisions that row, so a second one can never be
       // satisfied.
       if (sandbox.length > 0) {
         fail(
-          `"environments" supports at most one sandbox entry: each sandbox entry provisions the single Paperclip-managed sandbox environment (DB invariant environments_managed_sandbox_idx)`,
+          `"environments" supports at most one sandbox entry: each sandbox entry provisions the single Orqad-managed sandbox environment (DB invariant environments_managed_sandbox_idx)`,
         );
       }
       const provider = requireTrimmedString(entry.provider, `${at}.provider`);

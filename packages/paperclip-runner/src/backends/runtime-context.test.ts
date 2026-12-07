@@ -36,7 +36,7 @@ function runtimeInput(
   return {
     provider: { kind: "codex" },
     runtimeContext: {
-      prompt: { text: "Paperclip runtime." },
+      prompt: { text: "Orqad runtime." },
       instructions: { bundle: { rootPath }, entryPath },
     },
   } as unknown as NativeExecutionInput;
@@ -77,15 +77,15 @@ describe("native runtime context files", () => {
     }) as unknown as NativeExecutionInput;
     const ordinary = nativeSystemInstructions(execution());
     expect(ordinary).toContain("Agent-written: write tests before code.");
-    expect(ordinary).not.toContain("Paperclip hand-in");
+    expect(ordinary).not.toContain("Orqad hand-in");
     const swarm = nativeSystemInstructions(execution("swarm"));
-    const handIn = `## Paperclip hand-in\nWhen you call paperclip_finish or paperclip_block, set completionClaim.contractRevision to "2" and list each of these criterion IDs exactly once in completionClaim.criteria: ["objective"].`;
+    const handIn = `## Orqad hand-in\nWhen you call paperclip_finish or paperclip_block, set completionClaim.contractRevision to "2" and list each of these criterion IDs exactly once in completionClaim.criteria: ["objective"].`;
     const entry = `Agent-written: write tests before code. Notes live in ${bundleRoot}/notes.md.`;
     expect(swarm).toBe(ordinary.replace(entry, `${entry}\n\n${handIn}`));
     expect(swarm).not.toContain("Quoted comment text");
 
-    const prior = { prompt: { text: "Paperclip runtime." }, instructions: { bundle: { rootPath: bundleRoot } } };
-    const current = { prompt: { text: "Paperclip runtime." }, instructions: { bundle: { rootPath: "/remote/bundle" } } };
+    const prior = { prompt: { text: "Orqad runtime." }, instructions: { bundle: { rootPath: bundleRoot } } };
+    const current = { prompt: { text: "Orqad runtime." }, instructions: { bundle: { rootPath: "/remote/bundle" } } };
     const retargeted = retargetNativeSystemInstructions(swarm, prior as never, current as never);
     expect(retargeted).toBe(retargetNativeSystemInstructions(ordinary, prior as never, current as never).replace(entry, `${entry}\n\n${handIn}`));
     expect(retargeted.endsWith("/remote/bundle")).toBe(true);
@@ -117,9 +117,9 @@ describe("native runtime context files", () => {
     );
   });
 
-  it("distinguishes durable Paperclip documents from requested file deliverables", () => {
+  it("distinguishes durable Orqad documents from requested file deliverables", () => {
     const constraints = nativeTaskConstraints(runtimeInput("/bundle", "AGENTS.md")).join("\n");
-    expect(constraints).toContain("Paperclip documents directly with write_document");
+    expect(constraints).toContain("Orqad documents directly with write_document");
     expect(constraints).toContain("unless the user also requests a downloadable file");
     expect(constraints).toContain("register_deliverable");
     expect(constraints).toContain("deliverable:");
@@ -356,7 +356,7 @@ describe("native runtime context files", () => {
       },
       provider: { kind: "codex", model: "gpt-test", approvalPolicy: "never" },
       runtimeContext: {
-        prompt: { text: "Paperclip runtime." },
+        prompt: { text: "Orqad runtime." },
         instructions: {
           bundle: { rootPath: "/workspace" },
           entryPath: "AGENTS.md",
@@ -468,7 +468,7 @@ describe("run attachment reserve", () => {
       provider: { kind: "codex" },
       completionContract: { contract: { revision: 1, criteria } },
       runtimeContext: {
-        prompt: { text: "Paperclip runtime." },
+        prompt: { text: "Orqad runtime." },
         instructions: { bundle: { rootPath: root }, entryPath: "AGENTS.md" },
         skills: Array.from({ length: 150 }, (_, index) => ({ runtimeName: `skill-${index}`, description: "Skill summary" })),
       },

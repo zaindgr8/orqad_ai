@@ -11,7 +11,7 @@ Parent effort: near-zero-downtime Railway deployment of the main web/API server.
 
 ## Goal and boundary
 
-After the main Paperclip web server and its local filesystem disappear, a
+After the main Orqad web server and its local filesystem disappear, a
 replacement connected to the same Postgres, object storage, and secrets can
 read all acknowledged run-log output and retained provider traces, then continue
 recording the same remote execution without gaps or duplicate records.
@@ -563,5 +563,5 @@ claim live-provider or fleet evidence from deterministic fixtures.
   environment or volume was changed.
 - Next gate: finish fresh-source checks and PR review; retain actual-provider,
   live remote capture, and parent cutover gates before any volume-free rollout.
-- No Paperclip issue/run context was supplied. This repository plan is the state
+- No Orqad issue/run context was supplied. This repository plan is the state
   record; no issue work product or production migration is claimed.

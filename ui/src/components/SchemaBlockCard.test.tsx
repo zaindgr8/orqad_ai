@@ -117,7 +117,7 @@ describe("SchemaBlockCard and MarkdownBody schema fences", () => {
         title: "Enforce CSRF origin check",
         head: "fix/csrf",
         base: "master",
-        url: "https://github.com/paperclipai/paperclip/pull/901",
+        url: "https://github.com/zaindgr8/orqad_ai/pull/901",
       }),
       "```",
       "",
@@ -146,7 +146,7 @@ describe("SchemaBlockCard and MarkdownBody schema fences", () => {
 
     expect(dom.textContent).toContain("pull-request@1");
     expect(dom.textContent).toContain("fix/csrf -> master");
-    const prLink = dom.querySelector('a[href="https://github.com/paperclipai/paperclip/pull/901"]');
+    const prLink = dom.querySelector('a[href="https://github.com/zaindgr8/orqad_ai/pull/901"]');
     expect(prLink).not.toBeNull();
 
     expect(dom.textContent).toContain("deploy-receipt@2");

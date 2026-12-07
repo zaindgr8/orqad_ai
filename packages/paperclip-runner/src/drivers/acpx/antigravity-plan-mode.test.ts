@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { antigravityPlanModeAllows } from "./antigravity-plan-mode.js";
 
-// The runner-owned Paperclip bridge and the tools it registered for this run.
+// The runner-owned Orqad bridge and the tools it registered for this run.
 const policy = { paperclipServerOwned: true, paperclipTools: new Set(["read_agent_instructions", "write_document", "paperclip_finish"]) };
 // The 1.5.2 server's session/request_permission toolCall shapes (server.py
 // _permission_handler; tools.py infer_tool_kind / unwrap_mcp_tool_call).
@@ -22,8 +22,8 @@ describe("Antigravity plan mode permissions", () => {
     ["a tool without a kind", { toolCallId: "n", title: "Run view_file?", rawInput: {} }],
     ["another MCP server's tool", mcp("github", "create_issue")],
     ["another MCP server's tool that claims to read", mcp("github", "read", "read")],
-    ["a non-Paperclip server's tool with a Paperclip tool name", mcp("runner_extra", "write_document")],
-    ["a Paperclip-server tool the bridge did not register", mcp("paperclip", "delete_company")],
+    ["a non-Paperclip server's tool with a Orqad tool name", mcp("runner_extra", "write_document")],
+    ["a Orqad-server tool the bridge did not register", mcp("paperclip", "delete_company")],
     ["an MCP tool that names no server", { toolCallId: "m2", title: "create_issue", kind: "other", rawInput: {}, _meta: { mcp: { tool: "create_issue" }, is_mcp_tool_call: true } }],
     ["a read title on an MCP call", { ...mcp("github", "view_file", "read"), title: "Run view_file?" }],
   ])("refuses %s", (_name, toolCall) => {
@@ -35,14 +35,14 @@ describe("Antigravity plan mode permissions", () => {
     ["a search", { toolCallId: "s", title: "Run grep_search?", kind: "search", rawInput: { Query: "x" } }],
     ["a directory listing", { toolCallId: "l", title: "Run list_dir?", kind: "search", rawInput: {} }],
     ["a page read", { toolCallId: "f", title: "Run read_url_content?", kind: "fetch", rawInput: { Url: "https://example.com" } }],
-    ["a registered Paperclip tool", mcp("paperclip", "write_document")],
-    ["a registered Paperclip tool with a prefixed name", mcp("paperclip", "paperclip_read_agent_instructions")],
-    ["Paperclip's finish tool", mcp("paperclip", "paperclip_finish")],
+    ["a registered Orqad tool", mcp("paperclip", "write_document")],
+    ["a registered Orqad tool with a prefixed name", mcp("paperclip", "paperclip_read_agent_instructions")],
+    ["Orqad's finish tool", mcp("paperclip", "paperclip_finish")],
   ])("keeps %s available", (_name, toolCall) => {
     expect(antigravityPlanModeAllows(request(toolCall), policy)).toBe(true);
   });
 
-  it("refuses Paperclip tools when the run's paperclip server is not runner-owned", () => {
+  it("refuses Orqad tools when the run's paperclip server is not runner-owned", () => {
     expect(antigravityPlanModeAllows(request(mcp("paperclip", "write_document")), { ...policy, paperclipServerOwned: false })).toBe(false);
   });
 

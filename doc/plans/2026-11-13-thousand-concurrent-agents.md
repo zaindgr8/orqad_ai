@@ -365,7 +365,7 @@ the product API only. It ramps concurrency in steps, holds each step, stops at
 the first failed criterion, and always cleans up. A run on a real instance
 needs the owner's go-ahead. Its first real run, on 2026-11-15, held a
 20-minute step with nothing running: it bound the agents to a plugin
-Runner-task environment (Paperclip Sandbox (Daytona)), which needs a managed
+Runner-task environment (Orqad Sandbox (Daytona)), which needs a managed
 AI connection, so every agent stayed in setup with that reason and every run
 stayed queued. The harness now checks this before it creates the rest.
 
@@ -384,16 +384,16 @@ and `ls`, write `scale-<nonce>.txt` in the workspace, read it back, post a
 (`lifecycleState` `ready`). Before each step the harness waits for its agents
 to finish setup, at most `--agent-ready-minutes` (default 10). It stops when
 an agent reports a setup error for 60 s, and prints the agent's state and
-Paperclip's reason. Before the first step it creates one agent and one task,
+Orqad's reason. Before the first step it creates one agent and one task,
 and creates the rest only after that task's run starts. If no run starts
 within `--start-timeout-minutes` (default 5) of the first task, it stops and
 prints the task status, the run status and error, and the agent's state.
 Every stop cleans up.
 
-**Environment.** Use a `sandbox`-driver environment (Paperclip Sandbox),
+**Environment.** Use a `sandbox`-driver environment (Orqad Sandbox),
 which takes the provider key the harness stores. A plugin environment that
-runs Runner tasks (Paperclip Sandbox (Daytona), Paperclip Computer,
-Paperclip Sandbox (Unikraft)) runs only agents with a managed AI connection.
+runs Runner tasks (Orqad Sandbox (Daytona), Orqad Computer,
+Orqad Sandbox (Unikraft)) runs only agents with a managed AI connection.
 The harness does not set one up, so its agents never finish setup there.
 
 **Run it.**
@@ -432,7 +432,7 @@ the one origin.
 above `--spend-threshold-usd` (default $5) unless `--confirm-spend <max USD>`
 is at least the estimate. It never creates more tasks than the printed cap,
 and it stops when the model spend the runs record passes the confirmed
-amount. It reads recorded spend from Paperclip's cost records for the run's
+amount. It reads recorded spend from Orqad's cost records for the run's
 agents (`/api/companies/<id>/costs/by-agent?period=all`); run rows carry no
 cost. When some cost events have no known price, it prints a warning, grades
 the run incomplete, and checks the cap against tasks created times the
@@ -470,7 +470,7 @@ A missing source is reported as "not measured", never as zero.
 | Lease renewals that miss their deadline | finish line | 0 | metrics endpoint |
 | Kill one server process | finish line | runs resume, no Retry | not measured by this harness |
 
-**Failed runs.** Paperclip retries many failed runs by itself (a same-run
+**Failed runs.** Orqad retries many failed runs by itself (a same-run
 bootstrap retry, a continuation run). A failed run does not stop the ramp
 while its task can still finish: the harness keeps going and counts the run as
 recovered when its task reaches `done`, and as unrecovered when the task comes
@@ -480,8 +480,8 @@ stops the ramp at once. The share of failed runs, recovered ones included, is
 graded at the end of each step.
 
 **Cleanup.** The harness reads each agent by id (a terminated agent leaves the
-company's agent list) and deletes it only after Paperclip reports its
-termination complete (`lifecycleState` `terminated`). An agent Paperclip keeps
+company's agent list) and deletes it only after Orqad reports its
+termination complete (`lifecycleState` `terminated`). An agent Orqad keeps
 for its cost history stays terminated. The result names the agents still
 terminating and the sandbox leases still active after the waits, and counts the
 leases that released while it waited; `--cleanup-only <run id>` finishes them

@@ -4,9 +4,9 @@ The release scope is Cursor CLI `2026.09.26-dd393fe` on macOS ARM64, macOS x64,
 and Linux x64 (including Daytona). Qualification uses the explicitly selected
 `gpt-5.6-luna[context=272k,reasoning=medium,fast=false]`. Native AskQuestion and
 authoritative per-run USD accounting are excluded from certification. Semantic
-Paperclip questions remain the supported question path. Unknown usage is unknown.
+Orqad questions remain the supported question path. Unknown usage is unknown.
 
-The proposed release supports authenticated Paperclip tools, semantic questions,
+The proposed release supports authenticated Orqad tools, semantic questions,
 native plan decisions, permission control, rich activity, file delivery, durable
 responses, cancellation and warm continuation. The matrix below records the
 completed local and fresh Daytona proof for those capabilities.
@@ -282,7 +282,7 @@ and finished the task through authenticated tools. The task and run reached
 `done` and `succeeded`. Independent download matched the workspace bytes and
 SHA-256 `0db0ddc7bcd33aed5fe7e74b2551f1c13403d3a6175239f544cab9a45ad0891e`.
 The page rendered in the browser and incremented from 0 to 1 to 2 without console
-errors. Native approval requests were approved through Paperclip. The reviewer
+errors. Native approval requests were approved through Orqad. The reviewer
 did not create or edit the page. This trial uses the previously qualified public
 package; it is additional live proof, not a new certification identity.
 
@@ -633,7 +633,7 @@ The `cursor-v11-ae24f0-local-native-write-deny-reconnect-01` attempt delivered
 the exact Reject once, observed no target mutation, and retired the owned process
 tree. Its original result remains failed: the fixture incorrectly required a
 failed native tool and a subsequent Stop. Cursor reported transport completion
-and ended the turn; Paperclip correctly failed missing semantic finalization and
+and ended the turn; Orqad correctly failed missing semantic finalization and
 kept the task unfinished. The repaired oracle preserves exact request/tool/turn/
 command identity, delivered rejection, all six independent samples, a complete
 continuous watcher, and actual process retirement. It additionally requires the
@@ -887,7 +887,7 @@ artifacts still require matching source and qualification.
 ## Model selection and activity adapters (2026-10-06)
 
 The bundled ACPX dependency still checked model discovery catalogs after the
-Paperclip allowlists were removed. The package now forwards an explicit model ID
+Orqad allowlists were removed. The package now forwards an explicit model ID
 unchanged, including IDs absent from the catalog. It does not expand Cursor IDs
 into advertised variants. A native selection response must acknowledge the exact
 ID. New connections recheck the selected model after session load; rejection,
@@ -921,7 +921,7 @@ with two release-path findings. Explicit setup now installs the pinned runtime
 under the OS account's cache, independently of npm package ownership. Setup and
 execution resolve the same closure-keyed path even when the provider has an
 isolated HOME. Image-owned assets remain authoritative. Setup must run as the
-Paperclip service account; it does not make root-owned private assets public.
+Orqad service account; it does not make root-owned private assets public.
 
 Release assembly requires the Linux image manifest and verifies its canonical
 payload digest, source revision, ACPX profiles and Cursor version/profile/closure

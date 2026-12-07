@@ -215,7 +215,7 @@ export const pluginEnvironmentDriverDeclarationSchema = z.object({
     if (signIns.length > 0 && ((driver.supportsLoginPty ?? driver.supportsSetupTokenLogin) !== true || driver.creationOperationVersion !== 1)) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
-        message: `Supported adapters with a Paperclip sign-in (${signIns.join(", ")}) require supportsLoginPty and creationOperationVersion 1`,
+        message: `Supported adapters with an Orqad sign-in (${signIns.join(", ")}) require supportsLoginPty and creationOperationVersion 1`,
         path: ["supportedAdapters"],
       });
     }
@@ -944,7 +944,7 @@ export const pluginManifestV1Schema = z.object({
       if ((method.purpose && method.purpose !== "tool") || method.provider || method.ai) {
         ctx.addIssue({ code: z.ZodIssueCode.custom, message: "Plugin app methods provide agent tools only", path: ["apps", index, "methods", methodIndex] });
       }
-      // Host-managed credentials (a Paperclip-brokered OAuth token or Vercel
+      // Host-managed credentials (an Orqad-brokered OAuth token or Vercel
       // Connect) must only reach the provider they were issued for. A plugin
       // method may reuse a managed profile only with the exact endpoint of the
       // built-in method that declares that profile.

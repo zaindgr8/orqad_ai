@@ -7,7 +7,7 @@ The invariants and rules below record what has been decided so far. If you think
 
 ## 1. Purpose
 
-Paperclip is a control plane for AI-agent companies.
+Orqad is a control plane for AI-agent companies.
 The code and its tests are the source of truth for current behavior.
 The focused docs under `doc/` are background. They can be out of date, so do not treat them as requirements when they disagree with the code or with the task.
 
@@ -61,9 +61,9 @@ Greptile setup.
 - `packages/skills-catalog/`: app-shipped skills catalog (`@paperclipai/skills-catalog`)
 - `packages/teams-catalog/`: app-shipped teams catalog (`@paperclipai/teams-catalog`)
 - `cli/`: `paperclipai` CLI package (published bin, agent-facing commands)
-- `skills/`: Paperclip runtime/operational skills (not part of the app catalog)
+- `skills/`: Orqad runtime/operational skills (not part of the app catalog)
 - `doc/`: operational and product docs
-- `doc/plans/`: dated repo plan docs, named `YYYY-MM-DD-slug.md`. A plan for a Paperclip issue goes in the issue's `plan` document instead.
+- `doc/plans/`: dated repo plan docs, named `YYYY-MM-DD-slug.md`. A plan for an Orqad issue goes in the issue's `plan` document instead.
 - `rules/`: scoped repository rules (see section 2)
 
 ## 4. Dev Setup
@@ -151,7 +151,7 @@ Follow these rules:
   interrupted attempts are never passes.
 - **Report gaps.** If anything cannot be run, explicitly report what was not run
   and why.
-- **Attach deliverables.** When you work a Paperclip issue and produce a file for
+- **Attach deliverables.** When you work an Orqad issue and produce a file for
   the user to inspect, attach it as the `paperclip` skill and
   `doc/AGENT-ARTIFACTS.md` describe. A local filesystem path is not enough.
 

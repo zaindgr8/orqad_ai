@@ -269,7 +269,7 @@ describeEmbeddedPostgres("chat channels: discord setup and commands", () => {
             providerThreadCreated: false,
           },
         }),
-        redactedError: "Destination is not enabled in Paperclip",
+        redactedError: "Destination is not enabled in Orqad",
         state: "filtered",
       },
     ]);
@@ -353,7 +353,7 @@ describeEmbeddedPostgres("chat channels: discord setup and commands", () => {
       {
         action: "reconnect",
         // Rotation accepts the one changed secret and merges the immutable
-        // Application/Server identity from Paperclip's existing vault refs.
+        // Application/Server identity from Orqad's existing vault refs.
         credentials: { botToken: "discord-secret-rotated" },
       },
       "owner-user",
@@ -1002,7 +1002,7 @@ describeEmbeddedPostgres("chat channels: discord setup and commands", () => {
           if (legacyCopy) {
             const prior = structuredClone(remoteCommands[0]!);
             (prior.options as Array<{ description: string }>)[2]!.description =
-              "Close the current Paperclip task";
+              "Close the current Orqad task";
             remoteCommands[0] = prior;
             const {
               id: _id,

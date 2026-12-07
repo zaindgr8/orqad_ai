@@ -20,7 +20,7 @@ const { reconcilePaperclipCloudConnectorEnrollmentStatus } = await import("../se
 describe("reconcilePaperclipCloudConnectorEnrollmentStatus", () => {
   beforeEach(() => mocks.status.mockReset());
 
-  it("ends Google access when Paperclip Cloud reports the instance removed", async () => {
+  it("ends Google access when Orqad Cloud reports the instance removed", async () => {
     mocks.status.mockResolvedValue("removed");
     const onRemoved = vi.fn(async () => 1);
 

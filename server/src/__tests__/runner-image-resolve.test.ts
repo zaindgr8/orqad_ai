@@ -258,7 +258,7 @@ describe("the wait for the Runner image of a master push", () => {
   const run = (overrides: Run = {}): Run => ({
     id: 7, head_sha: SHA, event: "push", head_branch: "master", path: ".github/workflows/runner-image.yml",
     repository: CANONICAL, head_repository: CANONICAL, status: "in_progress", conclusion: null,
-    created_at: new Date(0).toISOString(), html_url: "https://github.com/paperclipai/paperclip/actions/runs/7", ...overrides,
+    created_at: new Date(0).toISOString(), html_url: "https://github.com/zaindgr8/orqad_ai/actions/runs/7", ...overrides,
   });
   const completed = (conclusion: string, overrides: Run = {}) => run({ status: "completed", conclusion, ...overrides });
   const absent = { mode: "inline", reason: "absent", detail: "the tag does not exist" };
@@ -332,7 +332,7 @@ describe("the wait for the Runner image of a master push", () => {
   });
 
   it("waits for every run of the commit, not for the first one that completes", async () => {
-    const second = { id: 9, html_url: "https://github.com/paperclipai/paperclip/actions/runs/9" };
+    const second = { id: 9, html_url: "https://github.com/zaindgr8/orqad_ai/actions/runs/9" };
     const wait = scenario({ lists: [[completed("failure"), run(second)], [completed("failure"), run(second)], [completed("failure"), completed("success", second)]] });
     const result = await waitForRunnerImage(wait.options);
     expect(result.outcome).toBe("completed");

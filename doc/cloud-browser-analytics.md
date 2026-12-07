@@ -1,6 +1,6 @@
 # Cloud Browser Product Analytics
 
-On Paperclip Cloud, the board UI can send page views, sessions, autocapture
+On Orqad Cloud, the board UI can send page views, sessions, autocapture
 clicks, heatmaps, Web Vitals and session replays to PostHog. Self-hosted
 installs never do this: they do not download `posthog-js` and do not serve the
 PostHog proxy.
@@ -369,7 +369,7 @@ and attribute values are always masked.
   redacted (`redactAnalyticsUrl`). Other strings only have secret
   `key=value` pairs redacted.
 - Events never carry the page title (`before_send` drops `title`), because
-  Paperclip page titles name the task and the organization.
+  Orqad page titles name the task and the organization.
 - Autocapture never records element text or attribute values
   (`mask_all_text`, `mask_all_element_attributes`). It keeps the click, the
   element tree and the page.
@@ -436,7 +436,7 @@ and attribute values are always masked.
 - Residual risk: text that the owner accepted as visible can still hold
   customer words. Task titles, agent names, project names, company names,
   routine names, artifact and document titles, and activity rows (which name
-  the task or entity) are recorded as they are. Paperclip member names and
+  the task or entity) are recorded as they are. Orqad member names and
   email addresses on member, access and profile pages are recorded too. An
   agent can copy email or Slack text into a task title. Masking is opt-in per
   surface, so a new surface that renders connected-account content without

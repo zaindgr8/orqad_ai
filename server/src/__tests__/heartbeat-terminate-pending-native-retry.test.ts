@@ -52,11 +52,11 @@ describeEmbeddedPostgres("terminating an agent whose failed run has a scheduled 
     await db.insert(plugins).values({ id: pluginId, pluginKey, packageName: "@paperclipai/plugin-fake-sandbox", version: "1.0.0",
       apiVersion: 1, categories: ["automation"], status: "ready", installOrder: 1, updatedAt: new Date(),
       manifestJson: { id: pluginKey, apiVersion: 1, version: "1.0.0", displayName: "Fake sandbox", description: "Test provider",
-        author: "Paperclip", categories: ["automation"], capabilities: ["environment.drivers.register"],
+        author: "Orqad", categories: ["automation"], capabilities: ["environment.drivers.register"],
         entrypoints: { worker: "dist/worker.js" },
         environmentDrivers: [{ driverKey: "fake-plugin", kind: "sandbox_provider", displayName: "Fake Plugin",
           configSchema: { type: "object" } }] } } as never);
-    await db.insert(companies).values({ id: companyId, name: "Paperclip",
+    await db.insert(companies).values({ id: companyId, name: "Orqad",
       issuePrefix: `T${companyId.replace(/-/g, "").slice(0, 6).toUpperCase()}`, requireBoardApprovalForNewAgents: false });
     await db.insert(agents).values({ id: agentId, companyId, name: "OpenCoder", role: "engineer", status: "idle",
       adapterType: "paperclip_runner", adapterConfig: { provider: "opencode" }, runtimeConfig: {}, permissions: {} });

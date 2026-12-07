@@ -192,7 +192,7 @@ async function applyModelSelection(
 
 /**
  * Unified direct ACP runtime port for Google Antigravity (`agy acp` 1.5.19)
- * handling ordinary (non-swarm) turns on both local and Paperclip Cloud hosts.
+ * handling ordinary (non-swarm) turns on both local and Orqad Cloud hosts.
  */
 export async function openAntigravityAcpRuntime(
   options: AcpxRuntimePortOpenOptions,
@@ -310,7 +310,7 @@ export async function openAntigravityAcpRuntime(
     }
     const appendCap = jsonRecord(jsonRecord(jsonRecord(jsonRecord(initialized.agentCapabilities)._meta).antigravity).systemPrompt).append;
     if (appendCap !== true) {
-      throw new AntigravityAcpError("ANTIGRAVITY_CAPABILITY_MISMATCH", "Antigravity runtime does not support Paperclip system instructions.");
+      throw new AntigravityAcpError("ANTIGRAVITY_CAPABILITY_MISMATCH", "Antigravity runtime does not support Orqad system instructions.");
     }
     if (hasApiKey) {
       await connection.request("authenticate", { methodId: "gemini-api-key" }, requestTimeoutMs);

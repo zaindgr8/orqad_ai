@@ -651,7 +651,7 @@ describe("MarkdownBody", () => {
   });
 
   it("opens GitHub links in a new tab", () => {
-    const html = renderMarkdown("[pr](https://github.com/paperclipai/paperclip/pull/4099)");
+    const html = renderMarkdown("[pr](https://github.com/zaindgr8/orqad_ai/pull/4099)");
 
     expect(html).toContain('target="_blank"');
     expect(html).toContain('rel="noopener noreferrer"');
@@ -666,7 +666,7 @@ describe("MarkdownBody", () => {
   });
 
   it("gives pull request URLs a compact label and a distinct icon", () => {
-    const href = "https://github.com/paperclipai/paperclip/pull/4099";
+    const href = "https://github.com/zaindgr8/orqad_ai/pull/4099";
     const html = renderMarkdown(`[${href}](${href})`);
 
     expect(html).toContain(`<a href="${href}"`);
@@ -679,9 +679,9 @@ describe("MarkdownBody", () => {
   });
 
   it("gives issue autolinks their own icon and keeps the exact destination", () => {
-    const html = renderMarkdown("See https://github.com/paperclipai/paperclip/issues/1778?source=chat#issuecomment-123");
+    const html = renderMarkdown("See https://github.com/zaindgr8/orqad_ai/issues/1778?source=chat#issuecomment-123");
 
-    expect(html).toContain('href="https://github.com/paperclipai/paperclip/issues/1778?source=chat#issuecomment-123"');
+    expect(html).toContain('href="https://github.com/zaindgr8/orqad_ai/issues/1778?source=chat#issuecomment-123"');
     expect(html).toContain('data-github-link="issue"');
     expect(html).toContain("lucide-circle-dot");
     expect(html).toContain("GitHub issue:");

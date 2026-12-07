@@ -19,7 +19,7 @@ change in fix 2, the deploy order is app first, then broker (see fix 10).
 | --- | --- | --- | --- | --- |
 | 1 | Data-use disclosure in the picker | Small | Yes | Done, [#21998](https://github.com/paperclipai/paperclip/pull/21998); removed Nov 24 by owner decision |
 | 2 | Lock the managed scope set to 14 | Small to medium | Yes | Done in the app, [#22001](https://github.com/paperclipai/paperclip/pull/22001) |
-| 3 | Take `gmail.modify` off the Paperclip-managed client | Small | Yes | Done, [#22001](https://github.com/paperclipai/paperclip/pull/22001) |
+| 3 | Take `gmail.modify` off the Orqad-managed client | Small | Yes | Done, [#22001](https://github.com/paperclipai/paperclip/pull/22001) |
 | 4 | Confirm injection screening on Google results | Check, then small | Yes | Done, [#21999](https://github.com/paperclipai/paperclip/pull/21999) |
 | 5 | Revoke at Google on last disconnect | Medium | Likely | Not started |
 | 6 | Retention and deletion of Google content | Audit, then unknown | Yes | Done with limits, [#22010](https://github.com/paperclipai/paperclip/pull/22010) |
@@ -33,7 +33,7 @@ change in fix 2, the deploy order is app first, then broker (see fix 10).
 **Done** (Nov 17, [#21998](https://github.com/paperclipai/paperclip/pull/21998)).
 Every Google Workspace sign-in start now goes through the picker, including
 four sign-in paths on the app page. The Gmail read & write line says Google's
-screen also mentions sending and that Paperclip does not send. The plan below
+screen also mentions sending and that Orqad does not send. The plan below
 is kept for reference.
 
 **Removed** (Nov 24) by owner decision. The picker keeps only the privacy
@@ -47,7 +47,7 @@ what data is accessed and how it is used and shared; a privacy-policy link
 alone does not count.
 
 - Add a short visible block above the footer, built from the current selection:
-  what Paperclip will be able to read and change for the chosen services, that
+  what Orqad will be able to read and change for the chosen services, that
   agents send this content to the model provider configured for the workspace
   to do the tasks they are given, that it is not used to train general models,
   and where results are stored.
@@ -96,7 +96,7 @@ and `isGoogleWorkspaceScopeGrant` accepts any subset of those 21.
 - Companion change in the Cloud broker registry so the production client
   cannot be asked for the other 7. App first, then broker (fix 10).
 
-## 3. Take `gmail.modify` off the Paperclip-managed client
+## 3. Take `gmail.modify` off the Orqad-managed client
 
 **Done** (Nov 17, [#22001](https://github.com/paperclipai/paperclip/pull/22001)).
 Gmail archive, Chat, People and Workspace Search managed methods are no longer
@@ -105,19 +105,19 @@ running. The broker has no `gmail.archive` profile. The plan below is kept for
 reference.
 
 **Confirmed.** `packages/shared/src/app-definitions/gmail.json` has a
-`paperclip-archive` method ("Connect with Paperclip", profile `gmail.archive`)
+`paperclip-archive` method ("Connect with Orqad", profile `gmail.archive`)
 that requests `gmail.modify`, a restricted scope that is not in the
 submission. If the production broker ever enables that profile, the verified
 client requests an undeclared restricted scope.
 
 - Remove the `paperclip-archive` method, or gate it so it can never use the
-  Paperclip-managed client. Keep `customer-archive-oauth` (the customer's own
+  Orqad-managed client. Keep `customer-archive-oauth` (the customer's own
   Google client is outside our verification).
 - Keep `server/src/services/gmail-archive-tool-policy.ts` working for saved
   connections.
 - **To check:** whether any saved connection uses `paperclip-archive`, and
   whether the production or staging broker has `gmail.archive` enabled.
-- Do the same inventory for every other "Connect with Paperclip" Google method
+- Do the same inventory for every other "Connect with Orqad" Google method
   in `packages/shared/src/app-definitions/google-*.json` and `gmail.json`
   (Chat, People, Workspace Search and the per-service cards): each one that can
   reach the managed client either stays within the 14 scopes or loses its
@@ -154,7 +154,7 @@ client and would break their other Google connections
 (`doc/connections/GOOGLE-WORKSPACE.md`). With one unified connection that
 reasoning mostly goes away, and reviewers expect disconnect to end access.
 
-- When a user removes their last grant on the Paperclip-managed Google client,
+- When a user removes their last grant on the Orqad-managed Google client,
   call Google's revoke endpoint through the broker.
 - If other grants for the same Google account remain, stay local and say so in
   the confirmation text.
@@ -292,7 +292,7 @@ server/src/google-workspace-rest-tools/
 - **No REST types leave the folder.** Its public surface is MCP tool
   definitions and MCP results. A boundary test limits its imports to its own
   files, Node built-ins, the MCP SDK and `zod`.
-- **Nothing in the folder knows about Paperclip.** No company, connection,
+- **Nothing in the folder knows about Orqad.** No company, connection,
   grant, policy or audit code. It receives a tool name, arguments and an
   access token, and returns a result. Authorization, scope checks, approval,
   audit and injection screening stay with their current owners in the gateway.

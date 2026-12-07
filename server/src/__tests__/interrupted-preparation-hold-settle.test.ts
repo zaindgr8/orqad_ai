@@ -59,7 +59,7 @@ suite("held interrupted preparations on the shared ownership path", () => {
     temporary = await startEmbeddedPostgresTestDatabase("paperclip-interrupted-preparation-");
     db = createDb(temporary.connectionString);
     companyId = randomUUID(); agentId = randomUUID(); environmentId = randomUUID();
-    await db.insert(companies).values({ id: companyId, name: "Paperclip", issuePrefix: "IPH",
+    await db.insert(companies).values({ id: companyId, name: "Orqad", issuePrefix: "IPH",
       requireBoardApprovalForNewAgents: false });
     await db.insert(agents).values({ id: agentId, companyId, name: "Coder", role: "engineer", status: "idle",
       adapterType: "paperclip_runner", adapterConfig: {}, runtimeConfig: {}, permissions: {} });
@@ -168,7 +168,7 @@ suite("held interrupted preparations on the shared ownership path", () => {
     const released = options.released !== false;
     const f = await interruptedPreparation({ run: { scheduledRetryAttempt: 1, scheduledRetryReason: "transient_failure" } });
     const workspaceId = randomUUID(), leaseId = randomUUID(), snapshotId = randomUUID();
-    const source = { kind: "git", repoUrl: "https://github.com/paperclipai/paperclip.git", ref: "a".repeat(40),
+    const source = { kind: "git", repoUrl: "https://github.com/zaindgr8/orqad_ai.git", ref: "a".repeat(40),
       branchMode: "create", branchName: "IPH-1-change" };
     await db.insert(executionWorkspaces).values({ id: workspaceId, companyId, sourceIssueId: f.issueId, mode: "isolated_workspace",
       strategyType: "git_worktree", name: "Remote workspace", status: "active", providerType: "git_worktree",
@@ -269,7 +269,7 @@ suite("held interrupted preparations on the shared ownership path", () => {
     const workspaceId = randomUUID(), leaseId = randomUUID(), providerLeaseId = `sandbox-${leaseId}`;
     const remoteCwd = `/home/daytona/paperclip-workspace/.paperclip-workspaces/${workspaceId}-1-${leaseId}`;
     const location = { environmentId, leaseId, providerLeaseId, remoteCwd };
-    const source = { kind: "git", repoUrl: "https://github.com/paperclipai/paperclip.git", ref: "a".repeat(40),
+    const source = { kind: "git", repoUrl: "https://github.com/zaindgr8/orqad_ai.git", ref: "a".repeat(40),
       branchMode: "create", branchName: "IPH-1-change" };
     const authority = { schema: "paperclip.remote-workspace.v1", epoch: 2, source, location: null, dirty: false, writerRunId: null,
       snapshotId: options.savedSnapshotId ?? null, ...options.authority };

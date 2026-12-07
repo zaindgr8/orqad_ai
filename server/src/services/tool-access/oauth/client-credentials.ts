@@ -4,7 +4,7 @@ import { asRecord, normalizeOauthScopes, oauthConfig } from "./metadata.js";
 
 /**
  * MCP OAuth Client Credentials extension (2026-07-28): machine-to-machine sign-in
- * for organization-owned connections. No person signs in; Paperclip presents a
+ * for organization-owned connections. No person signs in; Orqad presents a
  * client it was registered as, either with a signed assertion (RFC 7523,
  * `private_key_jwt`, recommended) or a client secret.
  *
@@ -23,7 +23,7 @@ export const CLIENT_SECRET_PATH = "oauth.client_secret";
 export type ClientCredentialsAuthMethod = "private_key_jwt" | "client_secret_basic" | "client_secret_post";
 export type ClientAssertionAlgorithm = "RS256" | "ES256";
 
-/** Public half of a Paperclip-held key, safe to show and to store in config. */
+/** Public half of an Orqad-held key, safe to show and to store in config. */
 export type ClientPublicKey = {
   keyId: string;
   algorithm: ClientAssertionAlgorithm;

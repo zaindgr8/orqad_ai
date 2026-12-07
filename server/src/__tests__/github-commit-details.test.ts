@@ -7,7 +7,7 @@ import {
 describe("GitHub commit details", () => {
   it("extracts commit references from URLs and metadata shorthand", () => {
     expect(extractGitHubCommitReference([
-      "https://github.com/paperclipai/paperclip/commit/9c12ae7b41e5",
+      "https://github.com/zaindgr8/orqad_ai/commit/9c12ae7b41e5",
     ])).toEqual({
       host: "github.com",
       owner: "paperclipai",

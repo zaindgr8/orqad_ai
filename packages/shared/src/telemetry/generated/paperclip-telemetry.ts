@@ -330,13 +330,13 @@ export const PAPERCLIP_ENUM_DESCRIPTIONS = {
       "openclaw_gateway": "Agent runtime uses the OpenClaw gateway adapter.",
       "grok_local": "Agent runtime uses the local Grok adapter.",
       "kimi_local": "Agent runtime uses the local Kimi adapter.",
-      "antigravity_runtime": "Agent runs Google Antigravity through the Paperclip runner.",
-      "copilot_runtime": "Agent runs GitHub Copilot through the Paperclip runner.",
-      "aws_agentcore": "Agent runs on AWS Bedrock AgentCore through the Paperclip runner.",
-      "claude_managed": "Agent runs on Claude Managed Agents through the Paperclip runner.",
-      "grok_bot": "Agent runs as Grok Bot through the Paperclip runner.",
-      "muse": "Agent runs Muse through the Paperclip runner.",
-      "openai_dot": "Agent runs OpenAI Dot through the Paperclip runner.",
+      "antigravity_runtime": "Agent runs Google Antigravity through the Orqad runner.",
+      "copilot_runtime": "Agent runs GitHub Copilot through the Orqad runner.",
+      "aws_agentcore": "Agent runs on AWS Bedrock AgentCore through the Orqad runner.",
+      "claude_managed": "Agent runs on Claude Managed Agents through the Orqad runner.",
+      "grok_bot": "Agent runs as Grok Bot through the Orqad runner.",
+      "muse": "Agent runs Muse through the Orqad runner.",
+      "openai_dot": "Agent runs OpenAI Dot through the Orqad runner.",
       "other": "Fallback when the adapter type is unknown or not represented by the tracked enum."
     },
     "agent_role": {
@@ -372,13 +372,13 @@ export const PAPERCLIP_ENUM_DESCRIPTIONS = {
       "openclaw_gateway": "Agent runtime uses the OpenClaw gateway adapter.",
       "grok_local": "Agent runtime uses the local Grok adapter.",
       "kimi_local": "Agent runtime uses the local Kimi adapter.",
-      "antigravity_runtime": "Agent runs Google Antigravity through the Paperclip runner.",
-      "copilot_runtime": "Agent runs GitHub Copilot through the Paperclip runner.",
-      "aws_agentcore": "Agent runs on AWS Bedrock AgentCore through the Paperclip runner.",
-      "claude_managed": "Agent runs on Claude Managed Agents through the Paperclip runner.",
-      "grok_bot": "Agent runs as Grok Bot through the Paperclip runner.",
-      "muse": "Agent runs Muse through the Paperclip runner.",
-      "openai_dot": "Agent runs OpenAI Dot through the Paperclip runner.",
+      "antigravity_runtime": "Agent runs Google Antigravity through the Orqad runner.",
+      "copilot_runtime": "Agent runs GitHub Copilot through the Orqad runner.",
+      "aws_agentcore": "Agent runs on AWS Bedrock AgentCore through the Orqad runner.",
+      "claude_managed": "Agent runs on Claude Managed Agents through the Orqad runner.",
+      "grok_bot": "Agent runs as Grok Bot through the Orqad runner.",
+      "muse": "Agent runs Muse through the Orqad runner.",
+      "openai_dot": "Agent runs OpenAI Dot through the Orqad runner.",
       "other": "Fallback when the adapter type is unknown or not represented by the tracked enum."
     },
     "agent_role": {
@@ -409,7 +409,7 @@ export const PAPERCLIP_ENUM_DESCRIPTIONS = {
       "provider_error": "The model provider rejected the request or failed for another reason.",
       "waiting_for_person": "The run stopped because a person must review or reconcile its result.",
       "task_changed": "The task was reassigned, paused, closed, blocked, or stopped by a person while the run was active.",
-      "platform_error": "Paperclip infrastructure, the workspace, or the sandbox failed or restarted.",
+      "platform_error": "Orqad infrastructure, the workspace, or the sandbox failed or restarted.",
       "agent_error": "The agent's own output, tool use, or time limit ended the run.",
       "unknown": "The stored failure did not match a tracked code."
     }
@@ -426,7 +426,7 @@ export const PAPERCLIP_ENUM_DESCRIPTIONS = {
       "other": "Fallback when the value is unknown or not represented by the tracked enum."
     },
     "provider": {
-      "paperclip": "Paperclip stores the artifact.",
+      "paperclip": "Orqad stores the artifact.",
       "github": "GitHub hosts the artifact.",
       "vercel": "Vercel hosts the artifact.",
       "s3": "An S3-compatible store hosts the artifact.",
@@ -445,7 +445,7 @@ export const PAPERCLIP_ENUM_DESCRIPTIONS = {
       "local_path": "Import source came from a filesystem path on the operator's machine.",
       "github": "Import source came from a GitHub repository or GitHub-backed reference.",
       "url": "Import source came from a direct URL.",
-      "catalog": "Import source came from a Paperclip catalog entry.",
+      "catalog": "Import source came from an Orqad catalog entry.",
       "skills_sh": "Import source came from a Skills.sh-compatible source.",
       "unknown": "Source type could not be classified."
     }
@@ -527,7 +527,7 @@ export const PAPERCLIP_ENUM_DESCRIPTIONS = {
     "change_source": {
       "api": "A connections API update changed the persisted lifecycle state.",
       "gallery": "An app-gallery setup step (finish, OAuth access finalization, or reconnect; Apps gallery and inline task cards) changed the persisted lifecycle state.",
-      "oauth_callback": "An OAuth callback completion (provider OAuth, Paperclip Cloud connector, or Vercel Connect) changed the persisted lifecycle state.",
+      "oauth_callback": "An OAuth callback completion (provider OAuth, Orqad Cloud connector, or Vercel Connect) changed the persisted lifecycle state.",
       "credential_refresh": "A credential refresh changed the persisted lifecycle state.",
       "archive": "An archive operation changed the persisted lifecycle state.",
       "example": "An example-connection upsert changed the persisted lifecycle state."
@@ -621,7 +621,7 @@ export const PAPERCLIP_ENUM_DESCRIPTIONS = {
     "resolved_by_kind": {
       "user": "A board or human user resolved the interaction.",
       "agent": "An agent resolved the interaction.",
-      "system": "Paperclip resolved the interaction automatically.",
+      "system": "Orqad resolved the interaction automatically.",
       "other": "Fallback when the resolver kind is unknown or not represented by the tracked enum."
     },
     "created_by_kind": {
@@ -689,7 +689,7 @@ export const PAPERCLIP_ENUM_DESCRIPTIONS = {
     "approved_by_kind": {
       "user": "A board member or other person accepted the plan confirmation.",
       "agent": "An agent accepted the plan confirmation.",
-      "system": "Paperclip accepted the plan confirmation automatically, with no acting person or agent.",
+      "system": "Orqad accepted the plan confirmation automatically, with no acting person or agent.",
       "other": "Fallback when the value is unknown or not represented by the tracked enum."
     }
   },
@@ -697,7 +697,7 @@ export const PAPERCLIP_ENUM_DESCRIPTIONS = {
     "created_by_kind": {
       "user": "A board member or other person wrote the first plan revision.",
       "agent": "An agent wrote the first plan revision.",
-      "system": "Paperclip wrote the first plan revision automatically, with no acting person or agent.",
+      "system": "Orqad wrote the first plan revision automatically, with no acting person or agent.",
       "other": "Fallback when the value is unknown or not represented by the tracked enum."
     }
   },
@@ -740,7 +740,7 @@ export const PAPERCLIP_ENUM_DESCRIPTIONS = {
       "local_path": "Import source came from a filesystem path on the operator's machine.",
       "github": "Import source came from a GitHub repository or GitHub-backed reference.",
       "url": "Import source came from a direct URL.",
-      "catalog": "Import source came from a Paperclip catalog entry.",
+      "catalog": "Import source came from an Orqad catalog entry.",
       "skills_sh": "Import source came from a Skills.sh-compatible source.",
       "unknown": "Source type could not be classified."
     }
@@ -750,14 +750,14 @@ export const PAPERCLIP_ENUM_DESCRIPTIONS = {
       "waiting_on_task": "The task waits on one or more unfinished blocking tasks.",
       "waiting_for_person": "The task names a person or the board as the owner of the next action.",
       "waiting_for_agent": "The task names an agent as the owner of the next action.",
-      "needs_recovery": "Paperclip blocked the task automatically for recovery, with no blocking task or unblock owner.",
+      "needs_recovery": "Orqad blocked the task automatically for recovery, with no blocking task or unblock owner.",
       "unspecified": "A person or agent blocked the task without a blocking task or unblock owner.",
       "other": "Fallback when the value is unknown or not represented by the tracked enum."
     },
     "blocked_by_kind": {
       "user": "A board member or other person moved the task to blocked.",
       "agent": "An agent moved the task to blocked.",
-      "system": "Paperclip moved the task to blocked automatically, with no acting person or agent.",
+      "system": "Orqad moved the task to blocked automatically, with no acting person or agent.",
       "other": "Fallback when the value is unknown or not represented by the tracked enum."
     }
   },
@@ -765,7 +765,7 @@ export const PAPERCLIP_ENUM_DESCRIPTIONS = {
     "completed_by_kind": {
       "user": "A board member or other person moved the task to done.",
       "agent": "An agent moved the task to done.",
-      "system": "Paperclip moved the task to done automatically, with no acting person or agent.",
+      "system": "Orqad moved the task to done automatically, with no acting person or agent.",
       "other": "Fallback when the value is unknown or not represented by the tracked enum."
     }
   },
@@ -775,7 +775,7 @@ export const PAPERCLIP_ENUM_DESCRIPTIONS = {
       "agent": "An agent created the task.",
       "routine": "A routine run created the task.",
       "onboarding": "The onboarding wizard created the workspace's first task when a person launched it.",
-      "system": "Paperclip created the task automatically, with no acting person or agent.",
+      "system": "Orqad created the task automatically, with no acting person or agent.",
       "other": "Fallback when the value is unknown or not represented by the tracked enum."
     }
   }
@@ -798,7 +798,7 @@ app: "paperclip"
 schemaVersion: typeof SCHEMA_VERSION
 installId: string
 /**
- * Optional client application build version. Paperclip clients report PEP 440
+ * Optional client application build version. Orqad clients report PEP 440
  * local versions such as <nearest-tag>+<commits-since-tag>.git.<abbrev-sha>;
  * nearest tags are usually CalVer, but legacy SemVer tags such as 0.3.1 can
  * appear. Ingest documents this shape but does not strictly enforce PEP 440.
@@ -819,7 +819,7 @@ export function makeBatch(
   installId: string,
   events: readonly AnyPaperclipTelemetryEvent[],
   /**
-   * Optional client application build version. Paperclip clients report PEP 440
+   * Optional client application build version. Orqad clients report PEP 440
    * local versions such as <nearest-tag>+<commits-since-tag>.git.<abbrev-sha>;
    * nearest tags are usually CalVer, but legacy SemVer tags such as 0.3.1 can
    * appear. Ingest documents this shape but does not strictly enforce PEP 440.

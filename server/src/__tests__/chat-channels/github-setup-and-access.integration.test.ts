@@ -208,7 +208,7 @@ describeEmbeddedPostgres("chat channels: github setup and access", () => {
             JSON.stringify({
               id: appRegistrationId,
               slug: "shared-paperclip-app",
-              name: "Shared Paperclip App",
+              name: "Shared Orqad App",
               owner: { login: owner },
               permissions: {
                 issues: "write",
@@ -380,7 +380,7 @@ describeEmbeddedPostgres("chat channels: github setup and access", () => {
             JSON.stringify({
               id: appRegistrationId,
               slug: "maya-paperclip",
-              name: "Maya Paperclip",
+              name: "Maya Orqad",
               owner: { login: "paperclipai" },
               permissions: {
                 issues: "write",
@@ -437,7 +437,7 @@ describeEmbeddedPostgres("chat channels: github setup and access", () => {
                 {
                   id: 97531,
                   full_name: "paperclipai/paperclip",
-                  html_url: "https://github.com/paperclipai/paperclip",
+                  html_url: "https://github.com/zaindgr8/orqad_ai",
                   owner: { id: 1357, login: "paperclipai" },
                   private: false,
                 },
@@ -634,7 +634,7 @@ describeEmbeddedPostgres("chat channels: github setup and access", () => {
             {
               id: 97531,
               full_name: "paperclipai/paperclip",
-              html_url: "https://github.com/paperclipai/paperclip",
+              html_url: "https://github.com/zaindgr8/orqad_ai",
               owner: { id: 1357, login: "paperclipai" },
             },
           ],
@@ -1046,7 +1046,7 @@ describeEmbeddedPostgres("chat channels: github setup and access", () => {
               {
                 id: 97531,
                 full_name: "paperclipai/paperclip",
-                html_url: "https://github.com/paperclipai/paperclip",
+                html_url: "https://github.com/zaindgr8/orqad_ai",
                 owner: { id: 1357, login: "paperclipai" },
                 private: false,
               },
@@ -1505,7 +1505,7 @@ describeEmbeddedPostgres("chat channels: github setup and access", () => {
 
     const [reply] = await db.select().from(chatActions).where(and(eq(chatActions.endpointId, endpoint.id), eq(chatActions.kind, "github_review_publication")));
     await db.update(chatActions).set({ status: "processing" }).where(eq(chatActions.id, reply.id));
-    await expect(service.test(endpoint.id)).rejects.toThrow("Wait for the Paperclip agent to reply");
+    await expect(service.test(endpoint.id)).rejects.toThrow("Wait for the Orqad agent to reply");
     await db.update(chatActions).set({ status: "processed" }).where(eq(chatActions.id, reply.id));
     const activated = await service.test(endpoint.id);
     expect(activated).toMatchObject({
@@ -2125,7 +2125,7 @@ describeEmbeddedPostgres("chat channels: github setup and access", () => {
     const [filtered] = await readChatDeliveriesByEndpointId(endpoint.id);
     expect(filtered).toMatchObject({
       state: "filtered",
-      redactedError: "External identity must be linked to a Paperclip account",
+      redactedError: "External identity must be linked to an Orqad account",
       normalizedEvent: { deduplication: { duplicateCount: 1 } },
     });
 
@@ -2208,7 +2208,7 @@ describeEmbeddedPostgres("chat channels: github setup and access", () => {
       .then((rows) => rows[0]);
     expect(suspendedDelivery).toMatchObject({
       state: "filtered",
-      redactedError: "Linked Paperclip account is not currently permitted",
+      redactedError: "Linked Orqad account is not currently permitted",
     });
   });
 
@@ -2775,7 +2775,7 @@ describeEmbeddedPostgres("chat channels: github setup and access", () => {
     const repository = {
       id: 97531,
       full_name: "paperclipai/paperclip",
-      html_url: "https://github.com/paperclipai/paperclip",
+      html_url: "https://github.com/zaindgr8/orqad_ai",
       owner: { id: 1357, login: "paperclipai" },
       private: false,
     };

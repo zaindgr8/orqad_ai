@@ -34,7 +34,7 @@ function projectedView(): CapabilityIssueThreadSnapshot {
       agentLabel: "Real Codex",
       runnerLabel: "Real runnerd",
       runnerAttached: true,
-      controlPlaneLabel: "Mock Paperclip",
+      controlPlaneLabel: "Mock Orqad",
       controlPlaneTooltip: "All issue records are mock.",
       replaySource: null,
     },

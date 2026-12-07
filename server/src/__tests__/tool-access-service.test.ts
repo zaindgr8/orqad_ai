@@ -676,7 +676,7 @@ async function createBrokerConnection(
     .values({
       companyId,
       applicationKey: "paperclip-pages",
-      name: `Paperclip Pages ${randomUUID()}`,
+      name: `Orqad Pages ${randomUUID()}`,
       type: "mcp_http",
       status: "active",
     })
@@ -6615,7 +6615,7 @@ describeEmbeddedPostgres("tool access service", () => {
       getConnectorMetadata: vi.fn(async () => ({
         id: "scl_posthog",
         uid: "posthog-paperclip",
-        name: "Paperclip PostHog",
+        name: "Orqad PostHog",
         type: "api-key",
         service: "mcp.posthog.com/mcp",
         createdAt: Date.now(),
@@ -6800,7 +6800,7 @@ describeEmbeddedPostgres("tool access service", () => {
         getConnectorMetadata: vi.fn(async () => ({
           id: "scl_notion",
           uid: "notion-paperclip",
-          name: "Paperclip Notion",
+          name: "Orqad Notion",
           type: "oauth",
           service: "notion",
           createdAt: Date.now(),
@@ -7354,7 +7354,7 @@ describeEmbeddedPostgres("tool access service", () => {
     expect(reconnected.connection.config!.headerPolicy).toEqual({ metadata: { forward: [] } });
   });
 
-  it("forwards Paperclip context headers by default for a Telem.AI connection", async () => {
+  it("forwards Orqad context headers by default for a Telem.AI connection", async () => {
     const company = await createCompany(db);
     const service = createTestToolAccessService(db);
     mockToolsList([{ name: "telem_search" }]);
@@ -8160,7 +8160,7 @@ describeEmbeddedPostgres("tool access service", () => {
     },
   );
 
-  it("keeps a saved Paperclip-managed Gmail archive connection refreshing but never asks Google to consent again", async () => {
+  it("keeps a saved Orqad-managed Gmail archive connection refreshing but never asks Google to consent again", async () => {
     const company = await createCompany(db);
     const userId = `gmail-archive-${randomUUID()}`;
     await grantBoardUser(db, company.id, userId, [], "owner");
@@ -8192,7 +8192,7 @@ describeEmbeddedPostgres("tool access service", () => {
     expect(connector.startAuthorization).not.toHaveBeenCalled();
   });
 
-  it("keeps a saved Paperclip Google connection working on a self-hosted instance and guides a reconnect with its own client", async () => {
+  it("keeps a saved Orqad Google connection working on a self-hosted instance and guides a reconnect with its own client", async () => {
     const company = await createCompany(db);
     const userId = `google-self-hosted-${randomUUID()}`;
     await grantBoardUser(db, company.id, userId, [], "owner");
@@ -8226,7 +8226,7 @@ describeEmbeddedPostgres("tool access service", () => {
       for (const status of [409, 403]) {
         await db.update(connectionGrants).set({ status: "active" }).where(eq(connectionGrants.id, grant.id));
         vi.mocked(connector.refresh).mockRejectedValueOnce(new PaperclipCloudConnectorError(
-          `Paperclip Cloud connector rejected the request (operation=refresh, status=${status}, reason=PROVIDER_CLOUD_ONLY)`,
+          `Orqad Cloud connector rejected the request (operation=refresh, status=${status}, reason=PROVIDER_CLOUD_ONLY)`,
           status === 409 ? "REAUTHORIZATION_REQUIRED" : "CONNECTOR_REQUEST_FAILED", status, undefined, "PROVIDER_CLOUD_ONLY",
         ));
         await expect(service.refreshOAuthGrantCredentials({ companyId: company.id, connectionId: connected.connectionId, grantId: grant.id, forceRefresh: true, actor }))
@@ -8254,7 +8254,7 @@ describeEmbeddedPostgres("tool access service", () => {
       galleryKey: "gmail", connectionMethodKey: "paperclip-draft", grantKind: "user", name: "Refused Gmail",
     }, actor);
     vi.mocked(connector.startAuthorization).mockRejectedValueOnce(new PaperclipCloudConnectorError(
-      "Paperclip Cloud connector rejected the request (operation=session, status=403, reason=PROVIDER_CLOUD_ONLY)",
+      "Orqad Cloud connector rejected the request (operation=session, status=403, reason=PROVIDER_CLOUD_ONLY)",
       "CONNECTOR_REQUEST_FAILED", 403, undefined, "PROVIDER_CLOUD_ONLY",
     ));
     await expect(service.startOAuth(company.id, connected.connectionId, {
@@ -8881,7 +8881,7 @@ describeEmbeddedPostgres("tool access service", () => {
     const connector = fakeGitHubConnector(company.id, userId);
     connector.startAuthorization = vi.fn(async () => {
       throw new PaperclipCloudConnectorError(
-        "Paperclip Cloud connector rejected the request (operation=session, status=429, reason=RATE_LIMITED)",
+        "Orqad Cloud connector rejected the request (operation=session, status=429, reason=RATE_LIMITED)",
         "CONNECTOR_REQUEST_FAILED",
         429,
         Date.now() + 30_000,
@@ -8932,7 +8932,7 @@ describeEmbeddedPostgres("tool access service", () => {
     const connector = fakeGitHubConnector(company.id, userId);
     connector.startAuthorization = vi.fn(async () => {
       throw new PaperclipCloudConnectorError(
-        "Paperclip Cloud connector rejected the request (operation=session, status=403, reason=PROVIDER_CLOUD_ONLY)",
+        "Orqad Cloud connector rejected the request (operation=session, status=403, reason=PROVIDER_CLOUD_ONLY)",
         "CONNECTOR_REQUEST_FAILED", 403, undefined, "PROVIDER_CLOUD_ONLY",
       );
     });
@@ -10266,7 +10266,7 @@ describeEmbeddedPostgres("tool access service", () => {
       await service.completePaperclipCloudConnectorCallback({ state: new URL(started.authorizationUrl).searchParams.get("state")!, claimId: "initial", actor });
       const [grant] = await db.select().from(connectionGrants).where(and(eq(connectionGrants.connectionId, connected.connectionId), eq(connectionGrants.subjectUserId, userId)));
       vi.mocked(connector.refresh).mockRejectedValueOnce(new PaperclipCloudConnectorError(
-        "Paperclip Cloud connector rejected the request (operation=refresh, status=409, reason=PROVIDER_REAUTHORIZATION_REQUIRED)",
+        "Orqad Cloud connector rejected the request (operation=refresh, status=409, reason=PROVIDER_REAUTHORIZATION_REQUIRED)",
         "REAUTHORIZATION_REQUIRED",
         409,
       ));
@@ -12164,7 +12164,7 @@ describeEmbeddedPostgres("tool access service", () => {
           json: async () => ({
             authorization_endpoint: "https://narrow.example.test/oauth/authorize",
             token_endpoint: "https://narrow.example.test/oauth/token",
-            // Discovery advertises both; Paperclip will ask for only one.
+            // Discovery advertises both; Orqad will ask for only one.
             scopes_supported: ["tools.read", "tools.write"],
           }),
         } as Response;
@@ -12809,7 +12809,7 @@ describeEmbeddedPostgres("tool access service", () => {
     });
 
     expect(registrationBody).toMatchObject({
-      client_name: "Paperclip localhost-3105",
+      client_name: "Orqad localhost-3105",
       redirect_uris: [redirectUri],
       grant_types: ["authorization_code", "refresh_token"],
       response_types: ["code"],
@@ -12893,7 +12893,7 @@ describeEmbeddedPostgres("tool access service", () => {
     );
     expect(state).toBeTruthy();
 
-    // The provider's redirect is a cross-site navigation: Paperclip commits a
+    // The provider's redirect is a cross-site navigation: Orqad commits a
     // page at once (Railway's consent page otherwise replaces itself after ~2s)
     // and leaves the state unconsumed for the same-origin repeat.
     const interstitialRes = await request(app)
@@ -13347,7 +13347,7 @@ describeEmbeddedPostgres("tool access service", () => {
     expect(connectRes.body).toMatchObject({
       code: "oauth_redirect_origin_unsupported",
       error:
-        "This Paperclip needs a browser-reachable HTTPS address (or loopback HTTP) before browser sign-in can start.",
+        "This Orqad needs a browser-reachable HTTPS address (or loopback HTTP) before browser sign-in can start.",
     });
   });
 
@@ -13793,12 +13793,12 @@ describeEmbeddedPostgres("tool access service", () => {
     ).toBe("notion-dcr-client");
     expect(registrationBodies).toEqual([
       {
-        client_name: "Paperclip paperclip-dev-tail29c1aa-ts-net",
+        client_name: "Orqad paperclip-dev-tail29c1aa-ts-net",
         redirect_uris: [redirectUri],
         grant_types: ["authorization_code", "refresh_token"],
         response_types: ["code"],
         token_endpoint_auth_method: "none",
-        // PAP-17087: Paperclip's callback is a server-side HTTPS endpoint, so
+        // PAP-17087: Orqad's callback is a server-side HTTPS endpoint, so
         // registration must declare a `web` client rather than let the
         // authorization server apply native-client redirect rules.
         application_type: "web",
@@ -20856,7 +20856,7 @@ describeEmbeddedPostgres("tool access service", () => {
           transport: "mcp_remote",
           status: "draft",
           config: { url: "https://mcp.example/github" },
-          warnings: [expect.stringContaining("Paperclip secret")],
+          warnings: [expect.stringContaining("Orqad secret")],
         }),
         expect.objectContaining({
           name: "local",
@@ -20866,7 +20866,7 @@ describeEmbeddedPostgres("tool access service", () => {
             importedCommand: "npx",
             importedArgs: ["-y", "@example/local-mcp"],
           },
-          warnings: [expect.stringContaining("approved Paperclip template")],
+          warnings: [expect.stringContaining("approved Orqad template")],
         }),
       ]),
     );

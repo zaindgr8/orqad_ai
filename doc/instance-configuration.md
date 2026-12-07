@@ -4,7 +4,7 @@ Environment switches and startup configuration that are not part of everyday loc
 
 ## Internal Connection Token Brokers
 
-Paperclip Cloud connector identities support `development`, `test`, `staging`,
+Orqad Cloud connector identities support `development`, `test`, `staging`,
 and `production`. To enroll a self-hosted instance against the test broker, set
 `PAPERCLIP_CLOUD_CONNECTOR_BASE_URL=https://test.paperclip.app`; its environment
 is inferred as `test`. Managed instances also receive

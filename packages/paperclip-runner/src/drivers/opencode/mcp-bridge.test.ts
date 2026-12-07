@@ -80,7 +80,7 @@ describe("OpenCode MCP bridge", () => {
     const pending = rpc(bridge, { id: "close-durable", method: "tools/call", params: { name: "documents.write", arguments: {} } });
     await begun;
     await bridge.close();
-    expect(await (await pending).json()).toMatchObject({ result: { isError: true, content: [{ text: "Paperclip tool call cancelled" }] } });
+    expect(await (await pending).json()).toMatchObject({ result: { isError: true, content: [{ text: "Orqad tool call cancelled" }] } });
     expect(aborted).toHaveBeenCalledOnce();
     expect(handler).toHaveBeenCalledOnce();
   });
@@ -311,7 +311,7 @@ describe("OpenCode MCP bridge", () => {
       method: "tools/call",
       params: { name: "documents.read", arguments: {} },
     });
-    expect(await response.json()).toMatchObject({ result: { isError: true, content: [{ text: "Paperclip tool call timed out" }] } });
+    expect(await response.json()).toMatchObject({ result: { isError: true, content: [{ text: "Orqad tool call timed out" }] } });
     expect(observed).toHaveBeenCalledOnce();
   });
 
@@ -359,7 +359,7 @@ describe("OpenCode MCP bridge", () => {
       params: { requestId: "cancel-me", reason: "turn stopped" },
     })).status).toBe(202);
     expect(await (await pending).json()).toMatchObject({
-      result: { isError: true, content: [{ text: "Paperclip tool call cancelled" }] },
+      result: { isError: true, content: [{ text: "Orqad tool call cancelled" }] },
     });
   });
 });

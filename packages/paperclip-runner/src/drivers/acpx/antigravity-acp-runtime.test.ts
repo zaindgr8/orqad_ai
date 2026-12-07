@@ -221,7 +221,7 @@ rl.on('line', line => {
     launchEnvironment: { PATH: process.env.PATH ?? "/usr/bin:/bin" },
     mcpServers: [{ name: "paperclip", url: "http://127.0.0.1:41234/mcp", bearerToken: "tok-123", runnerOwned: true }],
     paperclipTools: ["get_task_context"],
-    systemInstructions: "Follow Paperclip instructions.",
+    systemInstructions: "Follow Orqad instructions.",
     command: {
       spawn: (_args, opts) => spawn(process.execPath, [peer, scenario, logFile], { cwd: opts?.cwd, env: opts?.env, stdio: "pipe", detached: true }),
       close: async () => undefined,
@@ -274,7 +274,7 @@ describe("openAntigravityAcpRuntime (unified agy acp 1.5.19 ordinary turns)", ()
         "session/set_model",
         "session/prompt",
       ]);
-      expect(rpc[1].params._meta).toEqual({ antigravity: { systemPrompt: { append: "Follow Paperclip instructions." } } });
+      expect(rpc[1].params._meta).toEqual({ antigravity: { systemPrompt: { append: "Follow Orqad instructions." } } });
       expect(rpc[1].params.mcpServers).toEqual([{
         type: "http",
         name: "paperclip",

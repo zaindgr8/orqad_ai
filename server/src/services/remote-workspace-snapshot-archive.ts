@@ -70,7 +70,7 @@ export async function workspaceArchive(input: {
       env: { ...process.env, GIT_CONFIG_NOSYSTEM: "1", GIT_CONFIG_GLOBAL: os.devNull, GIT_TERMINAL_PROMPT: "0", GIT_OPTIONAL_LOCKS: "0",
         GIT_DIR: undefined, GIT_COMMON_DIR: undefined, GIT_WORK_TREE: undefined, GIT_INDEX_FILE: undefined,
         GIT_OBJECT_DIRECTORY: undefined, GIT_ALTERNATE_OBJECT_DIRECTORIES: undefined, GIT_CONFIG_PARAMETERS: undefined, GIT_CONFIG_COUNT: "0", GIT_TEMPLATE_DIR: undefined,
-        GIT_AUTHOR_NAME: "Paperclip", GIT_COMMITTER_NAME: "Paperclip", GIT_AUTHOR_EMAIL: "workspace@paperclip.invalid", GIT_COMMITTER_EMAIL: "workspace@paperclip.invalid",
+        GIT_AUTHOR_NAME: "Orqad", GIT_COMMITTER_NAME: "Orqad", GIT_AUTHOR_EMAIL: "workspace@paperclip.invalid", GIT_COMMITTER_EMAIL: "workspace@paperclip.invalid",
         GIT_AUTHOR_DATE: "@0 +0000", GIT_COMMITTER_DATE: "@0 +0000", GIT_NO_LAZY_FETCH: "1" },
     }, (error, stdout) => error ? reject(error) : inputError ? reject(inputError) : resolve(stdout));
     // Git can exit before it reads all of its input, for example when it
@@ -357,7 +357,7 @@ export async function workspaceArchive(input: {
   };
   const gitStatePath = async (repo: string, name: string) => (await git(repo, ["rev-parse", "--path-format=absolute", "--git-path", name])).trim();
   // The checks of `git fsck --full --no-dangling` without its single-threaded
-  // re-hash of every packed object, which took ~20 s for a Paperclip-sized
+  // re-hash of every packed object, which took ~20 s for an Orqad-sized
   // history on every save. Connectivity proves every reachable object (refs,
   // index, saved Git state) is present; each loose object must hash to its
   // name; index-pack --verify hashes every packed object on several threads.

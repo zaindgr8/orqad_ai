@@ -419,7 +419,7 @@ rl.on('line', line => {
     const login = startAntigravityBrowserLogin(home, { onFailure });
     await vi.waitFor(() => expect(login.outcome).toBe("failure"), { timeout: 5_000 });
     expect(onFailure).toHaveBeenCalledExactlyOnceWith("runtime_unavailable");
-    expect(login.error).toBe("This server does not have the current Google Antigravity runtime, so Google sign-in cannot start. Use a Google API key instead, or update Paperclip on this server.");
+    expect(login.error).toBe("This server does not have the current Google Antigravity runtime, so Google sign-in cannot start. Use a Google API key instead, or update Orqad on this server.");
     expect(login.authorizationUrl).toBeUndefined();
     expect(setup.spawn).not.toHaveBeenCalled();
     expect(fetch).not.toHaveBeenCalled();

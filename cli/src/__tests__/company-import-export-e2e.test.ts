@@ -252,7 +252,7 @@ async function runCliJson<T>(
 // `paperclipai run` loads the CLI and the whole server graph from source
 // through tsx. The test runner gives every run a fresh TMPDIR, so tsx's
 // transform cache is always cold: startup then costs about twice a warm start
-// (11.5 s against 5.2 s from "Starting Paperclip server..." to the first server
+// (11.5 s against 5.2 s from "Starting Orqad server..." to the first server
 // log on an idle 16-core machine). On contended 4-vCPU CI runners the hooks of
 // passing runs took 15-25 s, and the old 30 s budget failed in the tail. This budget
 // matches the 90 s test-body timeout; a child that exits early still fails at

@@ -1,4 +1,4 @@
-# Paperclip Cloud sends analytics directly to PostHog
+# Orqad Cloud sends analytics directly to PostHog
 
 Status: live on staging 2026-11-18; production rollout planned (see Phase 5)
 PostHog project: 483530 (US), kept as the only project so history is preserved.
@@ -63,7 +63,7 @@ reverted (paperclip-cloud#1604); it never ran.
 1. Self-hosted (OSS) installs keep sending telemetry through the existing
    collector (`telemetry.paperclip.ing/ingest` → S3 → loader → PostHog), with
    all of the collector's anonymization. Nothing about the OSS path changes.
-2. Paperclip Cloud sends its events straight to PostHog using **real
+2. Orqad Cloud sends its events straight to PostHog using **real
    identifiers**: workspace (stack) ID, user ID, agent ID, task ID. Anyone
    debugging can go from a PostHog event or session replay to the exact
    workspace, user and task.
@@ -112,7 +112,7 @@ and needs real IDs instead.
 | --- | --- | --- |
 | Workspace | group `workspace`, key | Raw stack ID (`PAPERCLIP_CLOUD_STACK_ID`), the same key on server and browser |
 | Workspace properties | `$groupidentify` | stack slug, primary host, plan, created_at |
-| Person (browser) | `distinct_id` via `identify()` | Paperclip user ID |
+| Person (browser) | `distinct_id` via `identify()` | Orqad user ID |
 | Person properties | `$set` | email, name (decided 2026-11-17). Set only on the person profile, never on event properties, so deleting the person removes them |
 | Server events | `distinct_id` | Acting user ID when a person triggered it; otherwise `workspace:<stackId>` |
 | Server events | properties | `stack_id`, `environment` (from `PAPERCLIP_POSTHOG_ENVIRONMENT`, required), `user_id` (when known), raw `agent_id`, raw `task_id`, `company_id` |
@@ -294,7 +294,7 @@ the collector or directly to PostHog, never both.
    - Server events triggered from the UI show up in that user's session replay.
    - No duplicate uuids.
    - Per-hour counts are within normal variance.
-2. Production, by turning on direct sending through fleet config. No Paperclip
+2. Production, by turning on direct sending through fleet config. No Orqad
    release is needed to switch back.
 3. In PostHog, set the project's internal/test filter to exclude
    `environment = staging`.

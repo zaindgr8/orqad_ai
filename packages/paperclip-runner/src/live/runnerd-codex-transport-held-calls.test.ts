@@ -51,14 +51,14 @@ it.each([false, true])("refuses a terminal call decided before earlier results w
     };
     const write = { executionId: "exec-write", transport: "dynamic", name: "write_document" };
     commit("tool.execution.started", { ...write, status: "running" });
-    // Paperclip's result, recorded as the controller records it for the Runner.
+    // Orqad's result, recorded as the controller records it for the Runner.
     core.queueCommand("semantic_tool.result", { callId: "exec-write", operationId: "write_document",
       inputDigest: "sha256:write", result: { created: true }, isError: false }, "command_tool_stale_terminal_write", true);
     if (seen) commit("tool.execution.completed", { ...write, status: "completed" });
     // The terminal call's own event bounds the history (in production its
     // semantic_tool.input event; any later event works the same way).
     const sourceEventId = commit("tool.execution.started", { executionId: "exec-block", transport: "dynamic", name: "paperclip_block", status: "running" });
-    const blockInput = { summary: "Paperclip has not returned the save" };
+    const blockInput = { summary: "Orqad has not returned the save" };
     const outcome = await callbacks.onSemanticToolInput!({ callId: "block-call", operationId: "paperclip_block",
       input: blockInput, sourceEventId, sourceEventType: "semantic_tool.input", correlation: identity });
     if (seen) {
@@ -111,7 +111,7 @@ it("refuses a terminal call that arrives before a held call's result (restart ch
     setTimeout(() => core.queueCommand("semantic_tool.result", { callId: "exec-held-write", operationId: "write_document",
       inputDigest: "sha256:write", result: { created: false }, isError: false }, "command_tool_held_terminal_write", true), 100);
     const outcome = await callbacks.onSemanticToolInput!({ callId: "held-block-call", operationId: "paperclip_block",
-      input: { summary: "Paperclip has not confirmed the save" }, sourceEventId, sourceEventType: "semantic_tool.input", correlation: identity });
+      input: { summary: "Orqad has not confirmed the save" }, sourceEventId, sourceEventType: "semantic_tool.input", correlation: identity });
     expect(handler).not.toHaveBeenCalled();
     expect(outcome).toMatchObject({ isError: true, result: { error: { code: "terminal_call_before_results", retryable: true } } });
     expect(JSON.stringify(outcome.result)).toContain("Those calls have now returned");

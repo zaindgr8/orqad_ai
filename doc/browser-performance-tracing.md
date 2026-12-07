@@ -11,7 +11,7 @@ first-party Telemetry system and adds no Telemetry events.
 
 ## Who gets it
 
-Browser tracing runs **only on hosted Paperclip Cloud instances** that an
+Browser tracing runs **only on hosted Orqad Cloud instances** that an
 operator explicitly configures. It is off by default.
 
 The server decides, in `server/src/browser-tracing-config.ts`. It sends a

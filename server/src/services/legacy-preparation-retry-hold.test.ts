@@ -110,7 +110,7 @@ describe("Retry of a legacy preparation that automatic recovery stopped", () => 
     await db.insert(executionWorkspaces).values({ id: workspaceId, companyId: f.companyId, sourceIssueId: f.issueId,
       mode: "isolated_workspace", strategyType: "git_worktree", name: "Remote workspace", providerType: "git_worktree",
       metadata: { remoteWorkspace: { schema: "paperclip.remote-workspace.v1", epoch: 4, location: null, dirty: false,
-        writerRunId: null, snapshotId, source: { kind: "git", repoUrl: "https://github.com/paperclipai/paperclip.git",
+        writerRunId: null, snapshotId, source: { kind: "git", repoUrl: "https://github.com/zaindgr8/orqad_ai.git",
           ref: "a".repeat(40), branchMode: "create", branchName: "L-1-change" } },
       remoteWorkspaceUnchangedBaseline: { schema: "paperclip.remote-workspace-unchanged-baseline.v1", epoch: 4,
         runId: f.source.id, snapshotId, releasedAt: new Date().toISOString() } } });
@@ -138,7 +138,7 @@ describe("Retry of a legacy preparation that automatic recovery stopped", () => 
         metadata: { remoteWorkspace: { schema: "paperclip.remote-workspace.v1", epoch: 4, dirty: false, writerRunId: null, snapshotId,
           location: all || variant === "held_location" ? { environmentId: randomUUID(), leaseId: f.leaseId,
             providerLeaseId: lease!.providerLeaseId!, remoteCwd: "/fixture" } : null,
-          source: { kind: "git", repoUrl: "https://github.com/paperclipai/paperclip.git",
+          source: { kind: "git", repoUrl: "https://github.com/zaindgr8/orqad_ai.git",
             ref: "a".repeat(40), branchMode: "create", branchName: "L-1-change" } },
         remoteWorkspaceUnchangedBaseline: { schema: "paperclip.remote-workspace-unchanged-baseline.v1", epoch: 4,
           runId: f.source.id, snapshotId, releasedAt: new Date().toISOString() } } });

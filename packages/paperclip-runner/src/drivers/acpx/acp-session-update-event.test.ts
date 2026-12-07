@@ -64,7 +64,7 @@ createInterface({ input: process.stdin }).on("line", (line) => {
 });
 `;
 
-describe("Paperclip's copy of the ACPX session update converter", () => {
+describe("Orqad's copy of the ACPX session update converter", () => {
   let root = "";
   const raw: unknown[] = [];
   const acpxEvents: AcpRuntimeEvent[] = [];

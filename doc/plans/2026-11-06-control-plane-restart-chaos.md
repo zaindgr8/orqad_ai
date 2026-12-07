@@ -1,7 +1,7 @@
 # Control-plane restart chaos loop: make tasks survive server restarts
 
 Date: 2026-11-06
-Target: a local, isolated Paperclip control plane with agent runs in Daytona sandboxes
+Target: a local, isolated Orqad control plane with agent runs in Daytona sandboxes
 Fix workflow: `fix-failed-paperclip-run` (one session per failure signature)
 Predecessor: `2026-11-04-staging-soak-loop.md` (staging soak campaign, PR worktree `paperclip-staging-test-plan-24ca37`)
 

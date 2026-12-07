@@ -64,7 +64,7 @@ describe("Antigravity swarm route selection", () => {
     expect(antigravitySwarmBinding({})).toEqual({ channel: "provider_default", accountDigest: null });
   });
 
-  it("keeps every Paperclip operation that creates or hands off work out of a swarm turn, as the production catalog names them", () => {
+  it("keeps every Orqad operation that creates or hands off work out of a swarm turn, as the production catalog names them", () => {
     const delegating = ["create_task", "reassign_task", "set_dependencies", "hire_agent", "call_api", "create_project", "create_case", "update_case",
       "handoff_case", "create_workflow", "update_workflow", "update_routine", "create_area", "create_responsibility"];
     const kept = [PRP_COMPLETION_TOOL_NAME, PRP_BLOCK_TOOL_NAME, "get_task_context", "read_document", "write_document", "report_progress", "search_tasks", "list_agents"];
@@ -121,7 +121,7 @@ describe("Antigravity swarm route selection", () => {
 describe("swarm hand-in instructions", () => {
   it("render only the server-written revision and criterion IDs", () => {
     expect(antigravitySwarmHandInInstructions({ revision: "3", criteria: [{ id: "pending_comment_1" }, { id: "human_response" }] }))
-      .toBe("## Paperclip hand-in\nWhen you call paperclip_finish or paperclip_block, set completionClaim.contractRevision to \"3\" and list each of these criterion IDs exactly once in completionClaim.criteria: [\"pending_comment_1\",\"human_response\"].");
+      .toBe("## Orqad hand-in\nWhen you call paperclip_finish or paperclip_block, set completionClaim.contractRevision to \"3\" and list each of these criterion IDs exactly once in completionClaim.criteria: [\"pending_comment_1\",\"human_response\"].");
   });
 
   it.each([

@@ -10,7 +10,7 @@ import { ToolGatewayHttpError, type ToolGatewayService } from "../services/tool-
  * A tool error carries the call's execution record (request IDs, timings, and
  * the server-side stack of the error) so the audit can store it. Agents get
  * the message and reason, never that record: they paste errors into task
- * comments, where a person would read Paperclip's internals.
+ * comments, where a person would read Orqad's internals.
  */
 function failingGateway() {
   const error = new ToolGatewayHttpError(410,

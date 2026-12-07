@@ -5,8 +5,8 @@ import { appDefinitionForDeployment, isCloudOnlyConnectionMethod } from "./googl
 const googleApps = CONNECTABLE_APP_DEFINITIONS.filter((app) =>
   app.methods.some((method) => method.connectorProfile && isCloudOnlyConnectionMethod(method)));
 
-describe("Paperclip's Google sign-in by deployment", () => {
-  it("finds every Google app that offers Paperclip's Google sign-in", () => {
+describe("Orqad's Google sign-in by deployment", () => {
+  it("finds every Google app that offers Orqad's Google sign-in", () => {
     expect(googleApps.map((app) => app.slug).sort()).toEqual([
       "gmail", "google-calendar", "google-chat", "google-docs", "google-drive", "google-people",
       "google-sheets", "google-slides", "google-workspace", "google-workspace-search",
@@ -24,13 +24,13 @@ describe("Paperclip's Google sign-in by deployment", () => {
       .map((method) => method.key)).toEqual(["customer-workspace-oauth"]);
   });
 
-  it("leaves every app unchanged on Paperclip Cloud", () => {
+  it("leaves every app unchanged on Orqad Cloud", () => {
     for (const app of CONNECTABLE_APP_DEFINITIONS) {
       expect(appDefinitionForDeployment(app, { cloudHosted: true })).toBe(app);
     }
   });
 
-  it("leaves other providers' Paperclip sign-in on a self-hosted instance", () => {
+  it("leaves other providers' Orqad sign-in on a self-hosted instance", () => {
     for (const app of CONNECTABLE_APP_DEFINITIONS.filter((candidate) => !googleApps.includes(candidate))) {
       expect(appDefinitionForDeployment(app, { cloudHosted: false }), app.slug).toBe(app);
     }

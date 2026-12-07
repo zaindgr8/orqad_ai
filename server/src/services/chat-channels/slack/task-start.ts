@@ -412,7 +412,7 @@ export function createSlackTaskStart(db: Db, options: SlackTaskStartOptions) {
         );
       } else {
         // The provider-visible send is already confirmed. Wait for an
-        // operator to repair/resume the endpoint, then continue Paperclip-only
+        // operator to repair/resume the endpoint, then continue Orqad-only
         // admission without sending another Slack message.
         await db.transaction(async (tx) => {
           await notifyChatActionWork(tx, "slash_task_start");
@@ -499,7 +499,7 @@ export function createSlackTaskStart(db: Db, options: SlackTaskStartOptions) {
       return true;
     } catch (error) {
       // The provider post is already confirmed, so this retry is strictly a
-      // Paperclip admission retry. Preserve the root tuple and let the durable
+      // Orqad admission retry. Preserve the root tuple and let the durable
       // reconciler resume without ever posting to Slack again.
       await db.transaction(async (tx) => {
         await notifyChatActionWork(tx, "slash_task_start");
@@ -1008,7 +1008,7 @@ export function createSlackTaskStart(db: Db, options: SlackTaskStartOptions) {
             );
           }
           // Provider transport and its durable confirmation remain fenced by
-          // the credential lease. Paperclip-only task admission happens after
+          // the credential lease. Orqad-only task admission happens after
           // this callback returns and releases that lease: normal admission
           // stages a receipt reaction, whose independently fenced worker must
           // acquire the same lease and would otherwise self-deadlock here.

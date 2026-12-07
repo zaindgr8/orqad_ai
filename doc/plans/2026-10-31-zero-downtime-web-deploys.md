@@ -334,7 +334,7 @@ probe directories; no credential or live target identity belongs here.
 
 ## Outcome and endpoint
 
-Keep the main Paperclip web/API usable through an app-only Railway deployment.
+Keep the main Orqad web/API usable through an app-only Railway deployment.
 A person saves or answers while an agent works, sees that execution finish once,
 and continues with its saved result after both webserver replacements. Finish at
 reviewed/merged changes and a verified forward deploy and compatible rollback on

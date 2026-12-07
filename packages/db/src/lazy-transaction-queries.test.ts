@@ -35,7 +35,7 @@ const publicationIds = async (connection: Pick<Db, "select">) =>
 const backendPid = async (connection: Pick<Db, "execute">) =>
   (await connection.execute<{ pid: number }>(sql`select pg_backend_pid() as pid`))[0]!.pid;
 
-describeEmbeddedPostgres("transactions on the Paperclip database client", () => {
+describeEmbeddedPostgres("transactions on the Orqad database client", () => {
   let database: Awaited<ReturnType<typeof startEmbeddedPostgresTestDatabase>>;
   let db: Db;
 

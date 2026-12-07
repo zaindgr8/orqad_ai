@@ -15,6 +15,7 @@ const requestSchema = z.object({
   scale: z.enum(["1", "2"]).default("1"),
   view: z.enum(["front", "portrait"]).default("front"),
   background: z.enum(["transparent", "paperclip-dark"]).default("transparent"),
+  style: z.literal("orqad-v1").optional(),
 }).strict();
 
 /**
@@ -31,7 +32,7 @@ export function agentAvatarRoutes(injected?: ReturnType<typeof createAgentAvatar
   router.get("/agent-avatars/:version/:palette/:file", async (req, res) => {
     const file = String(req.params.file);
     const parsed = requestSchema.safeParse({ ...req.query, version: req.params.version, palette: req.params.palette, pose: file.endsWith(".png") ? file.slice(0, -4) : file });
-    if (!file.endsWith(".png") || !parsed.success || Object.keys(req.query).some(key => !["size", "scale", "background", "view"].includes(key))) {
+    if (!file.endsWith(".png") || !parsed.success || Object.keys(req.query).some(key => !["size", "scale", "background", "view", "style"].includes(key))) {
       res.setHeader("Cache-Control", "no-store");
       res.status(400).json({ error: "Unsupported avatar version, palette, pose, size, or scale" }); return;
     }

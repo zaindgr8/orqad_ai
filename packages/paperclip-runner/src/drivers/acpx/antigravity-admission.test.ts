@@ -166,7 +166,7 @@ describe("Antigravity exact native admission", () => {
     ["mismatched instruction bytes", (sent: ReturnType<typeof request>) => response(sent, { digest: `sha256:${"0".repeat(64)}` })],
     ["no receipt", (sent: ReturnType<typeof request>) => ({ id: sent.id, result: { sessionId: "native-session" } })],
     ["a managed-reload refusal", (sent: ReturnType<typeof request>) => ({ id: sent.id, error: { code: -32602,
-      message: "Paperclip admission: managed reload requires a fresh exact content acknowledgment", data: { paperclipAdmission: "refused" } } })],
+      message: "Orqad admission: managed reload requires a fresh exact content acknowledgment", data: { paperclipAdmission: "refused" } } })],
   ])("names %s on session/load as incompatible saved state", (_label, reply) => {
     for (const method of ["session/load", "session/resume"]) {
       const f = fixture(); const sent = request(f, method);

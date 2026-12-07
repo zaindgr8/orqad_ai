@@ -199,7 +199,7 @@ export async function receiveRetainedProviderPack(input: {
   const configBytes = await metadata(await request(signal, `/v2/${applicationRepository}/blobs/${source.config.digest}`, source.token, true), signal, source.config);
   const config = JSON.parse(configBytes.toString()) as { architecture: string; os: string; config?: { Labels?: Record<string, string> }; history: Array<{ empty_layer?: boolean; created_by?: string }> };
   if (config.architecture !== architecture || config.os !== "linux" || config.config?.Labels?.["org.opencontainers.image.revision"] !== revision
-    || config.config.Labels["org.opencontainers.image.source"] !== "https://github.com/paperclipai/paperclip"
+    || config.config.Labels["org.opencontainers.image.source"] !== "https://github.com/zaindgr8/orqad_ai"
     || !Array.isArray(config.history) || config.history.length > 1024) fail();
   const history = config.history.filter(row => !row.empty_layer);
   if (history.length !== source.image.layers.length) fail();

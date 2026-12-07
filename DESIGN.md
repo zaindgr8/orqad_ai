@@ -1,4 +1,4 @@
-# Paperclip Design Principles
+# Orqad Design Principles
 
 **Status:** v0.3 — anchor document for design-language simplification. Governs structure, not brand. Brand values (color, type, iconography) are intentionally unspecified: they are being redesigned and will land as token values only. Nothing in `ui/` may hardcode them. Spacing/radius scales are likewise TBD pending the token audit (see Principle 3).
 
@@ -10,7 +10,7 @@ Agents and humans modifying `ui/` treat this file as the source of truth for des
 
 ## Product stance
 
-Paperclip is an operational control plane: org charts, tasks, heartbeat runs, budgets, approvals, audit logs. The user is an operator scanning state and making decisions. Every screen should answer, in order: *what is happening, does it need me, what do I do about it.* Density in service of scanning beats whitespace in service of aesthetics — but density comes from information, never from chrome.
+Orqad is an operational control plane: org charts, tasks, heartbeat runs, budgets, approvals, audit logs. The user is an operator scanning state and making decisions. Every screen should answer, in order: *what is happening, does it need me, what do I do about it.* Density in service of scanning beats whitespace in service of aesthetics — but density comes from information, never from chrome.
 
 ## The token layer (where visual values live)
 
@@ -532,7 +532,7 @@ width tokens and configurable column order. Review the complete composition in
 - Created by is the recorded creator (human or agent) and shows a name. Assignee
   shows the current agent's avatar or human's profile photo beside their name,
   with the shared avatar fallback when an image is unavailable. Human photos load
-  only from Paperclip asset URLs; external profile URLs use initials. The avatar stays
+  only from Orqad asset URLs; external profile URLs use initials. The avatar stays
   visible while a long name reveals on hover or focus. Do not infer either
   identity from tree depth or task status.
 - Task combines the status icon and title under one header and one Columns-menu
@@ -1122,13 +1122,13 @@ Further consolidation proposals, pending visual review:
 ### Collection empty states and roster selection
 
 Center the empty-state artwork, labels and actions together in the space below
-the page controls. The default artwork is the 200px square Paperclip mark in
+the page controls. The default artwork is the 200px square Orqad mark in
 the muted surface color. Collections with dedicated illustrations use their
 own artwork in the same position. In Goals, Routines, Secrets and Inbox, center
 the group horizontally and place its midpoint 35% down the available space.
 On short screens, keep the full group and its action accessible.
 
-Projects uses the large artifact stack with a dark grey Paperclip mark on an off-white
+Projects uses the large artifact stack with a dark grey Orqad mark on an off-white
 image front. The empty-state action is “Create project”. Artwork, message and
 primary action have 20px gaps (`gap-5`). Hovering or keyboard-focusing the action
 fans the artwork; hovering the empty-state graphic itself does not animate it. Single-type empty illustrations use only their icon, without lettering. Actual artifact hover behavior is unchanged. Artifacts uses that stack for
@@ -1211,7 +1211,7 @@ Agent headers lead with the 24px agent name and crown on one line, followed by �
 The character renders in a 102px square (20% smaller than 128px, rounded to a whole pixel) with an 8px gap before the title, without CSS transform scaling. Reporting relationships live in Profile; its creation date shares the
 header metadata position with the Skills count. Empty Direct reports sections
 are hidden. The overview character tracks the page cursor, including paused
-agents, while respecting reduced-motion and custom-avatar fallbacks. The outlined Chat action shows its icon and label beside the primary New task action, which leads with a Paperclip icon. Recent tasks applies its raised surface to
+agents, while respecting reduced-motion and custom-avatar fallbacks. The outlined Chat action shows its icon and label beside the primary New task action, which leads with an Orqad icon. Recent tasks applies its raised surface to
 the table, leaving the section heading on the page background. When no tasks exist, three clearly labelled suggestions open the task composer with their text and the current agent preselected; clicking a suggestion does not create or run a task. Suggested rows use dashed dividers.
 
 Identity panels share 24px insets and gutters from the token layer. Advanced

@@ -811,9 +811,9 @@ const STDIO_DISCOVER_PROBE_TIMEOUT_MS = 2_000;
 const MCP_CACHEABLE_CONTEXT_METHODS = new Set(["resources/list", "resources/read", "resources/templates/list", "prompts/list"]);
 
 /**
- * Turn a multi round-trip `input_required` result into what Paperclip can do
+ * Turn a multi round-trip `input_required` result into what Orqad can do
  * with it today. URL requests become the provider link the person opens, as
- * for older servers. Paperclip never answers them on the person's behalf: no
+ * for older servers. Orqad never answers them on the person's behalf: no
  * person action is recorded, so claiming "accept" would assert consent nobody
  * gave. The next call goes out fresh and the server, which tracks out-of-band
  * steps itself, decides. A bare `requestState` (try again) is kept for the
@@ -1185,7 +1185,7 @@ export function shortStableId(id: string): string {
  * The `transport.namespace-id` part of a connected tool's gateway name. Every
  * place that rebuilds a gateway tool name (listing, icons) must use this.
  *
- * Another Paperclip's tools share names with the agent's own, so they carry
+ * Another Orqad's tools share names with the agent's own, so they carry
  * that instance's label. Setup records it when the connection is created; it
  * never follows the editable name. Connections without it, including peers
  * created before it existed, keep their original names so saved tool-name
@@ -1369,9 +1369,9 @@ const BUILTIN_TOOLS: ToolGatewayDescriptor[] = [
   },
   {
     name: "paperclip-self:list_my_issues",
-    displayName: "List my Paperclip issues",
+    displayName: "List my Orqad issues",
     description:
-      "Paperclip self-MCP read fixture that lists the authenticated agent's current issues.",
+      "Orqad self-MCP read fixture that lists the authenticated agent's current issues.",
     parametersSchema: {
       type: "object",
       properties: { limit: { type: "number" } },
@@ -1385,7 +1385,7 @@ const BUILTIN_TOOLS: ToolGatewayDescriptor[] = [
     name: "paperclip-self:get_issue_context",
     displayName: "Get issue context",
     description:
-      "Paperclip self-MCP read fixture that returns scoped issue context and plan document metadata.",
+      "Orqad self-MCP read fixture that returns scoped issue context and plan document metadata.",
     parametersSchema: {
       type: "object",
       properties: { issueId: { type: "string" } },
@@ -1429,7 +1429,7 @@ const VIRTUAL_SEARCH_TOOLS: ToolGatewayDescriptor = {
   name: "search_tools",
   displayName: "Search available tools",
   description:
-    "Search the tools available through this Paperclip gateway without loading every target tool into the tool list.",
+    "Search the tools available through this Orqad gateway without loading every target tool into the tool list.",
   parametersSchema: {
     type: "object",
     properties: {
@@ -1447,7 +1447,7 @@ const VIRTUAL_RUN_TOOL: ToolGatewayDescriptor = {
   name: "run_tool",
   displayName: "Run a selected tool",
   description:
-    "Run a target tool by name after Paperclip applies the target tool's profile, policy, approval, and rate-limit checks.",
+    "Run a target tool by name after Orqad applies the target tool's profile, policy, approval, and rate-limit checks.",
   parametersSchema: {
     type: "object",
     properties: {
@@ -3984,7 +3984,7 @@ export function createToolGatewayService(
       if (!session.agentId) {
         throw new ToolGatewayHttpError(
           403,
-          "Paperclip self tools require an agent-scoped gateway session",
+          "Orqad self tools require an agent-scoped gateway session",
           "agent_context_required",
         );
       }
@@ -4017,7 +4017,7 @@ export function createToolGatewayService(
       if (!session.agentId) {
         throw new ToolGatewayHttpError(
           403,
-          "Paperclip self tools require an agent-scoped gateway session",
+          "Orqad self tools require an agent-scoped gateway session",
           "agent_context_required",
         );
       }
@@ -4587,9 +4587,9 @@ export function createToolGatewayService(
     )
       return grant;
     if (oauth.strategy === "paperclip_id_connector") {
-      // Paperclip ID used different endpoints, signing metadata, envelope
+      // Orqad ID used different endpoints, signing metadata, envelope
       // purposes, and a different Google client. Its refresh token cannot be
-      // exchanged through Paperclip Cloud. Let an unexpired access token finish
+      // exchanged through Orqad Cloud. Let an unexpired access token finish
       // its useful life, then require an explicit managed-connector enrollment
       // and provider reconnect instead of sending it to the wrong client.
       await db
@@ -4601,7 +4601,7 @@ export function createToolGatewayService(
         .where(eq(connectionGrants.id, grant.id));
       throw new ToolGatewayHttpError(
         409,
-        "Legacy authorization must be reconnected through Paperclip Cloud",
+        "Legacy authorization must be reconnected through Orqad Cloud",
         "connector_reauthorization_required",
         {
           connectionId: connection.id,
@@ -5220,7 +5220,7 @@ export function createToolGatewayService(
       detailsMarkdown:
         grantKind === "organization"
           ? "Vercel Connect reports that the shared organization identity needs authorization."
-          : "This run needs your personal authorization. Paperclip will not use another user's identity.",
+          : "This run needs your personal authorization. Orqad will not use another user's identity.",
       target: {
         type: "custom" as const,
         key: `connection-authorization:${createHash("sha256").update(idempotencyKey).digest("hex")}`,
@@ -6268,7 +6268,7 @@ export function createToolGatewayService(
         const versions = asRecord(outcome)?.supportedVersions;
         if (!Array.isArray(versions)) return MCP_PROTOCOL_VERSION;
         const selected = selectMcpProtocolVersion(versions);
-        if (!selected) throw stdioProtocolError("This app uses an MCP version Paperclip does not support yet.", { connectionId: input.connection.id });
+        if (!selected) throw stdioProtocolError("This app uses an MCP version Orqad does not support yet.", { connectionId: input.connection.id });
         return selected;
       } catch (error) {
         if (!(error instanceof ToolGatewayHttpError) || error.reasonCode !== "local_stdio_protocol_error") throw error;
@@ -6276,7 +6276,7 @@ export function createToolGatewayService(
         if (!modernError) return MCP_PROTOCOL_VERSION;
         if (modernError.code !== MCP_ERROR_UNSUPPORTED_PROTOCOL_VERSION || !modernError.supported) return MCP_MODERN_PROTOCOL_VERSION;
         const selected = selectMcpProtocolVersion(modernError.supported);
-        if (!selected) throw stdioProtocolError("This app uses an MCP version Paperclip does not support yet.", { connectionId: input.connection.id });
+        if (!selected) throw stdioProtocolError("This app uses an MCP version Orqad does not support yet.", { connectionId: input.connection.id });
         return selected;
       } finally {
         clearTimeout(probeTimer);
@@ -6361,7 +6361,7 @@ export function createToolGatewayService(
     if (mcpInputRequired(result)) {
       throw new ToolGatewayHttpError(
         409,
-        "This app needs information Paperclip can't collect yet. Complete the step in the app, then try again.",
+        "This app needs information Orqad can't collect yet. Complete the step in the app, then try again.",
         "provider_input_required",
         { connectionId: input.connection.id, catalogEntryId: input.entry?.id ?? null },
       );
@@ -6579,7 +6579,7 @@ export function createToolGatewayService(
     if (mcpInputRequired(record.result)) {
       throw new ToolGatewayHttpError(
         409,
-        "This app needs information Paperclip can't collect yet. Complete the step in the app, then try again.",
+        "This app needs information Orqad can't collect yet. Complete the step in the app, then try again.",
         "provider_input_required",
         { connectionId: input.connection.id, method: input.method },
       );
@@ -7144,10 +7144,10 @@ export function createToolGatewayService(
   function elicitationRefusedError(appName: string, built: { reason: "sensitive" | "unsupported" }, invocationId?: string) {
     return built.reason === "sensitive"
       ? new ToolGatewayHttpError(409,
-        `${appName} asked for a password, key, or other secret in a form. Paperclip doesn't collect secrets that way, so nothing was shown. The app must ask for it through a secure link instead.`,
+        `${appName} asked for a password, key, or other secret in a form. Orqad doesn't collect secrets that way, so nothing was shown. The app must ask for it through a secure link instead.`,
         "elicitation_sensitive_refused", invocationId ? { invocationId } : undefined)
       : new ToolGatewayHttpError(409,
-        `${appName} asked a question Paperclip can't show in the task chat. Complete this step in ${appName}, then try again.`,
+        `${appName} asked a question Orqad can't show in the task chat. Complete this step in ${appName}, then try again.`,
         "elicitation_unsupported", invocationId ? { invocationId } : undefined);
   }
 
@@ -7184,7 +7184,7 @@ export function createToolGatewayService(
   function elicitationWaitError(appName: string, details: Record<string, unknown>) {
     return new ToolGatewayHttpError(
       409,
-      `${appName} asked a question, and it is waiting for a person in the task chat. Paperclip wakes you when it is answered; then call this tool again with the same arguments to continue. Don't ask the question yourself.`,
+      `${appName} asked a question, and it is waiting for a person in the task chat. Orqad wakes you when it is answered; then call this tool again with the same arguments to continue. Don't ask the question yourself.`,
       "elicitation_required",
       details,
     );
@@ -7194,7 +7194,7 @@ export function createToolGatewayService(
     await db.update(toolInvocations).set({
       status: "awaiting_approval",
       errorCode: "elicitation_required",
-      errorMessage: "The app asked a question; Paperclip put it in the task chat for a person to answer.",
+      errorMessage: "The app asked a question; Orqad put it in the task chat for a person to answer.",
       updatedAt: new Date(),
     }).where(eq(toolInvocations.id, invocationId));
   }
@@ -7670,7 +7670,7 @@ export function createToolGatewayService(
 
   function mcpTaskPendingError() {
     return new ToolGatewayHttpError(504,
-      "The app is still working on this. Paperclip keeps track of it: call this tool again with the same arguments to get the result. Changing the arguments starts the work over.",
+      "The app is still working on this. Orqad keeps track of it: call this tool again with the same arguments to get the result. Changing the arguments starts the work over.",
       "provider_task_pending");
   }
   function mcpTaskExpiredError() {
@@ -7680,7 +7680,7 @@ export function createToolGatewayService(
   }
   function mcpTaskCancelledError(byRun = false) {
     return new ToolGatewayHttpError(409, byRun
-      ? "The run was stopped, so Paperclip asked the app to cancel this action."
+      ? "The run was stopped, so Orqad asked the app to cancel this action."
       : "This action was cancelled before it finished. Run it again if it is still needed.",
     "provider_task_cancelled");
   }
@@ -7691,7 +7691,7 @@ export function createToolGatewayService(
   }
   function mcpTaskNeedsInputError() {
     return new ToolGatewayHttpError(409,
-      "This app needs information Paperclip can't collect yet. Complete the step in the app, then call this tool again with the same arguments.",
+      "This app needs information Orqad can't collect yet. Complete the step in the app, then call this tool again with the same arguments.",
       "provider_input_required");
   }
 
@@ -7746,7 +7746,7 @@ export function createToolGatewayService(
       pollFailures: 0,
       ...(state.pollIntervalMs !== null ? { pollIntervalMs: state.pollIntervalMs } : {}),
       // The TTL may change over a task's life; it counts from creation, and
-      // the seven-day cap counts from when Paperclip first saw the task.
+      // the seven-day cap counts from when Orqad first saw the task.
       ...(state.ttlMs !== null && state.ttlMs !== row.ttlMs
         ? { ttlMs: state.ttlMs, expiresAt: mcpTaskExpiresAt({ createdAt: state.createdAt ?? row.createdAt, ttlMs: state.ttlMs }, Date.now(), row.createdAt) }
         : {}),
@@ -7847,7 +7847,7 @@ export function createToolGatewayService(
       });
       return inserted;
     }
-    // A server that hands out a task it already gave Paperclip must have given
+    // A server that hands out a task it already gave Orqad must have given
     // it for the same request and credentials; anything else is refused.
     const [existing] = await db.select().from(toolMcpTasks).where(and(
       eq(toolMcpTasks.companyId, input.connection.companyId), eq(toolMcpTasks.connectionId, input.connection.id),
@@ -7972,8 +7972,8 @@ export function createToolGatewayService(
   };
 
   /**
-   * Decide what Paperclip can do with a task's input requests. URL requests
-   * become the provider link a person opens; Paperclip never answers them, as
+   * Decide what Orqad can do with a task's input requests. URL requests
+   * become the provider link a person opens; Orqad never answers them, as
    * for a direct request. Form requests become a question card, and only a
    * person's answer on that card is sent back. Anything else needs the app.
    */
@@ -8076,8 +8076,8 @@ export function createToolGatewayService(
       throw mcpTaskCancelledError(true);
     };
     try {
-      // Paperclip's own outcomes are reported as they are: an expired task is
-      // gone, and a task Paperclip cancelled is never revived by a later poll.
+      // Orqad's own outcomes are reported as they are: an expired task is
+      // gone, and a task Orqad cancelled is never revived by a later poll.
       if (row.status === "expired") { await settle("expired", row.errorCode ?? "ttl_expired"); throw mcpTaskExpiredError(); }
       if (row.status === "cancelled") { await settle("cancelled", row.errorCode); throw mcpTaskCancelledError(row.errorCode === "run_cancelled"); }
       let delay = wait.initial?.status === "working" ? inlinePollDelayMs(row.pollIntervalMs) : 0;
@@ -8522,7 +8522,7 @@ export function createToolGatewayService(
         throw new ToolGatewayHttpError(
           409,
           minted
-            ? "AWS refused the saved credentials, and Paperclip has made new ones. Retry the action explicitly; the original call was not replayed."
+            ? "AWS refused the saved credentials, and Orqad has made new ones. Retry the action explicitly; the original call was not replayed."
             : "The provider rejected the saved OAuth token, which has now been refreshed. Retry the action explicitly; the original call was not replayed.",
           minted ? "credentials_refreshed_retry_required" : "oauth_refreshed_retry_required",
           { connectionId: connection.id, catalogEntryId: entry.id, execution },
@@ -8742,7 +8742,7 @@ export function createToolGatewayService(
       const toolCallInit = (): RequestInit => ({
         ...mcpHttpRequestInit(requestHeaders, { id: callRequestId, method: "tools/call", params: callParams }, {
           toolInputSchema: entry.inputSchema ?? undefined,
-          // Paperclip can wait on a task here, durably (see waitForMcpTask).
+          // Orqad can wait on a task here, durably (see waitForMcpTask).
           declareTasks: tasksOn,
           progressToken: progressReporter?.token,
           // A person can answer the app's form questions in the task chat.
@@ -9117,7 +9117,7 @@ export function createToolGatewayService(
       }
       if (asRecord(payloadRecord.result)?.resultType === "task") {
         // Only a stateless call declared tasks, and the server must send a
-        // well-formed task; anything else is not a result Paperclip can use.
+        // well-formed task; anything else is not a result Orqad can use.
         const created = mcpCreatedTask(payloadRecord.result);
         const usedIdentity = taskIdentityFor(requestHeaders);
         if (!created || !usedIdentity) throw malformedRemoteMcpResponse();
@@ -9149,7 +9149,7 @@ export function createToolGatewayService(
         if (!pending.answerable) {
           throw new ToolGatewayHttpError(
             409,
-            "This app needs information Paperclip can't collect yet. Complete the step in the app, then try again.",
+            "This app needs information Orqad can't collect yet. Complete the step in the app, then try again.",
             "provider_input_required",
             { connectionId: connection.id, catalogEntryId: entry.id, execution },
           );
@@ -9415,7 +9415,7 @@ export function createToolGatewayService(
             },
           },
         },
-        notes: ["Use the full Paperclip origin before the endpoint path."],
+        notes: ["Use the full Orqad origin before the endpoint path."],
       },
       {
         client: "claude_desktop",
@@ -9475,7 +9475,7 @@ export function createToolGatewayService(
             },
           },
         },
-        notes: ["Use the full Paperclip origin before the endpoint path."],
+        notes: ["Use the full Orqad origin before the endpoint path."],
       },
     ];
   }

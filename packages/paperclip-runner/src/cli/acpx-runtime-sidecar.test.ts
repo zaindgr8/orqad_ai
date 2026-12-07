@@ -541,7 +541,7 @@ describe("qualified ACPX runtime sidecar", () => {
       .then(response => response.json() as Promise<ToolCallResponseBody>);
     try {
       const missing = await finish(1);
-      expect(missing.result).toMatchObject({ isError: true, content: [{ text: "Paperclip tool call has no provider tool-use identity" }] });
+      expect(missing.result).toMatchObject({ isError: true, content: [{ text: "Orqad tool call has no provider tool-use identity" }] });
       expect(emitted).toEqual([]);
       admission.announce("test-turn", "toolu_01Finish");
       const response = finish(2, "toolu_01Finish");
@@ -1359,10 +1359,10 @@ describe("qualified ACPX runtime sidecar", () => {
       if (agent === "claude") {
         expect(outcomes()).toEqual({
           announced: "resolved", early: "resolved", subagent: "resolved",
-          missing: "Paperclip tool call has no provider tool-use identity",
-          unannounced: "Paperclip tool call was not announced in the active turn",
-          "previous-turn": "Paperclip tool call was not announced in the active turn",
-          reused: "Paperclip tool call reused a provider tool-use identity",
+          missing: "Orqad tool call has no provider tool-use identity",
+          unannounced: "Orqad tool call was not announced in the active turn",
+          "previous-turn": "Orqad tool call was not announced in the active turn",
+          reused: "Orqad tool call reused a provider tool-use identity",
         });
         expect(sidecar.pending(frame => frame.eventType === "runtime.tool_called")).toBe(0);
       } else {
@@ -2147,7 +2147,7 @@ describe("qualified ACPX runtime sidecar", () => {
       for (const directory of ["runtime-2", "workspace"]) mkdirSync(join(root, directory), { mode: 0o700 });
       const open = (sidecar: SidecarProcess, id: number, mode: string) => sidecar.write({ protocolVersion: ACPX_SIDECAR_PROTOCOL_VERSION, id, command: "session.open", params: {
         runtimeDirectory: join(root, `runtime-${id}`), workingDirectory: join(root, "workspace"), normalizedSessionId: sessionId, agent: "antigravity", model, mode,
-        permissionMode: "approve-all", permissionModePinned: false, providerPolicy: { readOnly: false }, systemInstructions: "Paperclip instructions", tools: [] } });
+        permissionMode: "approve-all", permissionModePinned: false, providerPolicy: { readOnly: false }, systemInstructions: "Orqad instructions", tools: [] } });
       try {
         // A Gemini API key run (no Google sign-in binding): the swarm route itself refuses, typed, with a plain message.
         const sidecar = startSidecar();

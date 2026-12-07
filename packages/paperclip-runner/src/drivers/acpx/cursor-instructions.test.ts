@@ -12,7 +12,7 @@ import { acpxInternals } from "../../../test/support/acpx-bundle-internals.mjs";
 
 const root = dirname(createRequire(import.meta.url).resolve("acpx/package.json"));
 const { AcpClient } = await acpxInternals(["AcpClient"], root);
-const content = "Paperclip governance\nCustom entry: résumé\nAGENT_HOME=/registered/agent";
+const content = "Orqad governance\nCustom entry: résumé\nAGENT_HOME=/registered/agent";
 const binding = cursorInstructionBinding(content);
 const ack = { schema: "paperclip.cursor.instructions.v1", digest: binding.digest, byteLength: binding.byteLength };
 

@@ -15,6 +15,6 @@ export function BoardDialogs() {
     <DeferredOverlay requested={newProjectOpen} title="New project" onClose={closeNewProject}><NewProjectDialog /></DeferredOverlay>
     <DeferredOverlay requested={newGoalOpen} title="New goal" onClose={closeNewGoal}><NewGoalDialog /></DeferredOverlay>
     <DeferredOverlay requested={newAgentOpen} title="New agent" onClose={closeNewAgent}><NewAgentDialog /></DeferredOverlay>
-    {/* Orqad: the upstream "star Paperclip on GitHub" prompt is not shown in the rebranded product. */}
+    {/* Orqad: the upstream "star Orqad on GitHub" prompt is not shown in the rebranded product. */}
   </>;
 }

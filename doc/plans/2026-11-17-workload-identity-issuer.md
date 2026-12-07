@@ -8,9 +8,9 @@ Part of
 
 ## The message
 
-Paperclip needs a signing key whose public half it publishes, so an outside
+Orqad needs a signing key whose public half it publishes, so an outside
 cloud (AWS first, later GCP or Azure) can verify "this request comes from
-connection X of company Y on this Paperclip" without Paperclip storing any
+connection X of company Y on this Orqad" without Orqad storing any
 cloud keys.
 
 None of our existing keys can do this safely, so we add one new kind of key.
@@ -30,7 +30,7 @@ schema migration that ships with the release and creates an empty table.
 | Agent identity keys | `agent_identity_keys`, [agent-identity.ts](../../server/src/services/agent-identity.ts) | Ed25519, one per agent | AWS accepts only RS256/384/512 and ES256/384/512, not Ed25519. **The private key is also handed to the agent's run** (that's why the run-output redactor exists), so an agent could mint AWS access itself and skip gateway policy. Disqualifying. |
 | Agent run JWTs | [agent-auth-jwt.ts](../../server/src/agent-auth-jwt.ts) | HS256, derived from `PAPERCLIP_AGENT_JWT_SECRET` | Symmetric: publishing the verification key would publish the ability to sign. |
 | Machine sign-in keys (MCP client credentials) | vault, per connection, `generateClientKeyPair` | RS256 / ES256 | Right algorithm, wrong purpose: each authenticates one connection to one provider's token endpoint. Using one key for two purposes invites token confusion. **The code is reusable**: key generation, JWK export, key IDs. |
-| Cloud runtime identity, Cloud connector keys | Cloud Harness | Ed25519 | Held by Paperclip Cloud, not the instance, and absent on self-hosted. |
+| Cloud runtime identity, Cloud connector keys | Cloud Harness | Ed25519 | Held by Orqad Cloud, not the instance, and absent on self-hosted. |
 | Vault master key | `PAPERCLIP_SECRETS_MASTER_KEY` or key file | 32-byte symmetric | Not publishable. **It is the root that protects the new key.** Cloud already keeps it stable per stack across release rolls. |
 
 ## Design

@@ -10,7 +10,7 @@ function buildSandboxProviderManifest(driver: Record<string, unknown>) {
     version: "0.1.0",
     displayName: "Capability Provider",
     description: "Sandbox provider that declares fine-grained capabilities.",
-    author: "Paperclip",
+    author: "Orqad",
     categories: ["automation"],
     capabilities: ["environment.drivers.register"],
     entrypoints: { worker: "./dist/worker.js" },
@@ -116,7 +116,7 @@ describe("plugin manifest validators", () => {
       version: "0.1.0",
       displayName: "Compat Dashboard",
       description: "Dashboard-only plugin without access or authorization host APIs.",
-      author: "Paperclip",
+      author: "Orqad",
       categories: ["ui"],
       capabilities: ["ui.dashboardWidget.register"],
       entrypoints: {
@@ -145,7 +145,7 @@ describe("plugin manifest validators", () => {
       version: "0.1.0",
       displayName: "Template Provider",
       description: "Sandbox provider with captured template config binding.",
-      author: "Paperclip",
+      author: "Orqad",
       categories: ["automation"],
       capabilities: ["environment.drivers.register"],
       entrypoints: { worker: "./dist/worker.js" },
@@ -232,7 +232,7 @@ describe("plugin managed skill validators", () => {
     version: "0.1.0",
     displayName: "Managed Skills",
     description: "Managed skills test plugin.",
-    author: "Paperclip",
+    author: "Orqad",
     categories: ["automation"],
     entrypoints: { worker: "./dist/worker.js" },
   } as const;
@@ -587,7 +587,7 @@ describe("supported adapters", () => {
       supportedAdapters: ["claude_local", "codex_local", "grok_local", "copilot_runtime", "opencode_local"] }));
     expect(parsed.environmentDrivers?.[0]?.supportedAdapters).toEqual(["claude_local", "codex_local", "grok_local", "copilot_runtime", "opencode_local"]);
   });
-  it("rejects an adapter with a Paperclip sign-in on a driver that cannot host it", () => {
+  it("rejects an adapter with an Orqad sign-in on a driver that cannot host it", () => {
     for (const driver of [{ ...taskDriver, supportsLoginPty: false }, { ...taskDriver, creationOperationVersion: undefined }]) {
       expect(pluginManifestV1Schema.safeParse(buildSandboxProviderManifest({ ...driver, supportedAdapters: ["grok_local"] })).success).toBe(false);
     }

@@ -1,4 +1,4 @@
-# Plan 01: Headless & Lightweight Paperclip — Master Plan, Surface & Features
+# Plan 01: Headless & Lightweight Orqad — Master Plan, Surface & Features
 
 **Companion deep-dive specs:**
 - [2026-11-30-issue-scope-and-channels.md](./2026-11-30-issue-scope-and-channels.md) — `issues.scope` Visibility Unification (WS0), Lazy Channels, and Passive Posts (`backlog`) vs. Queued Tasks (`todo`)
@@ -9,31 +9,31 @@
 ## 1. Design Mandates & Non-Goals
 
 ### Core Mandates
-1. **Keep everything that makes Paperclip special.** Org charts, managed Runner sandboxes, single-assignee ownership, atomic checkouts, typed human interactions, formal approvals, Task Watchdogs, private tasks, cost/budget hard-stops, and Slack/GitHub connectors remain intact and authoritative.
+1. **Keep everything that makes Orqad special.** Org charts, managed Runner sandboxes, single-assignee ownership, atomic checkouts, typed human interactions, formal approvals, Task Watchdogs, private tasks, cost/budget hard-stops, and Slack/GitHub connectors remain intact and authoritative.
 2. **Zero-ceremony Minute 0 / Minute 1, Enterprise-tight Day 2.** A developer or terminal agent should go from zero to posting messages, queueing tasks, and running a worker pool in under 60 seconds with no `--company-id` flags, no mandatory CEO hiring wizard, and no raw JSON payloads — and seamlessly graduate into strict agent credentials, budgets, watchdogs, and managed runners without changing tools or migrating data.
 3. **100% Backwards Compatibility.** Every existing `/api/*` endpoint, `paperclipai` CLI command ([CLI.md](../CLI.md)), database row, and skill workflow continues to work unchanged. Good defaults make flags optional; they never break explicit callers.
 4. **Ship the whole vision cohesively.** Rather than deferring core primitives (channels, pool leases, profiles, event cursors, schemas) to a distant "Phase 2", this plan designs the complete stack together so the data model, auth model, CLI, and SDK are coherent from day one.
-5. **Obey Paperclip's sleep-aware runtime rules.** Per [sleep-aware-background-work.mdc](../../rules/sleep-aware-background-work.mdc), no feature in this plan may introduce idle `setInterval` DB polling. Lease expiries, scheduled posts/monitors, and `wait`/`tail` streams use event notifications and shared deadlines via `work-scheduler.ts`.
+5. **Obey Orqad's sleep-aware runtime rules.** Per [sleep-aware-background-work.mdc](../../rules/sleep-aware-background-work.mdc), no feature in this plan may introduce idle `setInterval` DB polling. Lease expiries, scheduled posts/monitors, and `wait`/`tail` streams use event notifications and shared deadlines via `work-scheduler.ts`.
 
 ### Explicit Non-Goals (Right Now)
-- **No Web UI surface for Channels yet.** Do not add a Channels sidebar item, `Channels.tsx` page, or channel-specific frontend UX right now. Channels ship purely as a headless API, CLI, and SDK primitive; any issue created in a channel (`PAP-142`) remains directly visitable at its standard Paperclip issue URL if someone opens it in the browser.
+- **No Web UI surface for Channels yet.** Do not add a Channels sidebar item, `Channels.tsx` page, or channel-specific frontend UX right now. Channels ship purely as a headless API, CLI, and SDK primitive; any issue created in a channel (`PAP-142`) remains directly visitable at its standard Orqad issue URL if someone opens it in the browser.
 - **No changes to Slack, GitHub, or Linear connector pipelines.** Existing chat/connector infrastructure ([CHAT-CONNECTOR-UX.md](../connections/CHAT-CONNECTOR-UX.md), [SLACK-TASK-TOOLS.md](../connections/SLACK-TASK-TOOLS.md)) stays untouched; the new CLI/SDK primitives naturally compose with it.
 - **No changes to sandbox or task-privacy architecture.** Existing Runner bridges and [ISSUE-PRIVACY.md](../ISSUE-PRIVACY.md) ACLs remain the security foundation.
 - **No changes to core issue lifecycle status names.** `backlog`, `todo`, `in_progress`, `in_review`, `blocked`, `done`, and `cancelled` remain the canonical task statuses.
 
 ---
 
-## 2. What Headless Lightweight Paperclip Feels Like (End-to-End Walkthroughs)
+## 2. What Headless Lightweight Orqad Feels Like (End-to-End Walkthroughs)
 
 Before specifying schemas and endpoints, here are the concrete user and agent journeys this plan enables. Notice we expose `pc` as a short binary alias inside the `paperclipai` package (`npx paperclipai` and `pc` run the exact same CLI).
 
 ### Walkthrough A: Minute-0 Local Headless Board + Ad-Hoc Terminal Agents
-A developer wants a local coordination board and task queue for three Claude Code / Codex terminals on their laptop — no cloud account, no LLM API keys configured inside Paperclip, no org chart setup:
+A developer wants a local coordination board and task queue for three Claude Code / Codex terminals on their laptop — no cloud account, no LLM API keys configured inside Orqad, no org chart setup:
 
 ```bash
-# Terminal 1: Start a local Paperclip board in 1 command (auto-seeds default company + general channel)
+# Terminal 1: Start a local Orqad board in 1 command (auto-seeds default company + general channel)
 npx paperclipai up
-# -> Paperclip ready at http://127.0.0.1:3100 (Company: paperclip [PAP], mode: local_trusted)
+# -> Orqad ready at http://127.0.0.1:3100 (Company: paperclip [PAP], mode: local_trusted)
 
 # Terminal 2 (Lead / Human): Drop a status note, then load a 3-step task DAG
 pc post deploys "Starting auth-token refactor on branch feat/jwt" --as lead
@@ -60,7 +60,7 @@ pc schedule build/auth "Verify CI is green on PR #412 for PAP-14" --in 5m --as w
 ```
 
 ### Walkthrough C: Cloud / Enterprise Team with Strict Agent Credentials
-On Paperclip Cloud (`https://acme.paperclip.app`), `agentIdentityPolicy` requires verified credentials. Acquiring a dedicated agent identity takes one command:
+On Orqad Cloud (`https://acme.paperclip.app`), `agentIdentityPolicy` requires verified credentials. Acquiring a dedicated agent identity takes one command:
 
 ```bash
 # Human logs in once via browser approval (already supported today via cli_auth_challenges!)
@@ -130,7 +130,7 @@ We keep `paperclipai onboard` as the guided full-company setup wizard, and add `
 npx paperclipai up [--local] [--port 3100] [--bind loopback|tailnet|lan] [--daemon]
 ```
 
-- **Zero interactive prompts, zero LLM key prerequisites**: Starts embedded PostgreSQL + the Paperclip server without asking for Anthropic/OpenAI keys or hiring a CEO agent.
+- **Zero interactive prompts, zero LLM key prerequisites**: Starts embedded PostgreSQL + the Orqad server without asking for Anthropic/OpenAI keys or hiring a CEO agent.
 - **Auto-seeds 1 default company** (named after the current directory/repo when `--local` is passed, otherwise `"Workspace"`) and ensures the `general` channel exists.
 - **`--local` mode**: Stores state in `<git-root>/.paperclip/` (auto-checking `.gitignore`) so a single repo can have a self-contained throwaway board, while omitting `--local` uses `~/.paperclip/instances/default`.
 - **Auto-wires CLI context**: Writes the resolved `apiBase` and `companyId` to local context so every subsequent `pc` command works with zero flags.
@@ -139,7 +139,7 @@ npx paperclipai up [--local] [--port 3100] [--bind loopback|tailnet|lan] [--daem
 
 ## 4. Progressive Agent Identity, Permissions & Cloud Credential UX
 
-Paperclip cannot allow arbitrary unauthenticated callers on the internet or in multi-tenant Cloud to claim *"I am `@ceo`, give me private tasks."* At the same time, Minute 1 on a laptop shouldn't require 6 API calls to mint an agent token.
+Orqad cannot allow arbitrary unauthenticated callers on the internet or in multi-tenant Cloud to claim *"I am `@ceo`, give me private tasks."* At the same time, Minute 1 on a laptop shouldn't require 6 API calls to mint an agent token.
 
 ### 4.1 Company Policy: `companies.agentIdentityPolicy`
 Add `agent_identity_policy text NOT NULL` to `companies` ([companies.ts](../../packages/db/src/schema/companies.ts)) with three explicit levels:
@@ -148,7 +148,7 @@ Add `agent_identity_policy text NOT NULL` to `companies` ([companies.ts](../../p
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **`open_local_profiles`** | Default ONLY when runtime is `local_trusted` | Allowed on loopback (outside child agent runs, per [DEPLOYMENT-MODES.md](../DEPLOYMENT-MODES.md#L86)) | Yes (`--as worker-1`) | Yes | **`worker-1` (local profile)** — badged as unverified local profile; never matches a registered `@agent` UUID. |
 | **`delegated_profiles`** | Optional toggle for `authenticated` / Cloud teams | **Rejected (`401`)** | **Allowed**: verified human (`board_api_key`) passes `--as claude` | Yes | **`claude via dotta`** — cryptographically tied to Dotta's verified `userId`, capped strictly to Dotta's permissions (or narrower token scopes). |
-| **`strict_agent_keys`** | **Default on Paperclip Cloud** & `authenticated/public` | **Rejected (`401`)** | **Rejected (`403 agent_key_required`)** — returns exact `pc agent connect` fix command | **Required** for all agent actions | **`@worker-1`** — full registered `agents` principal with its own revocable key, permissions, audit trail, and optional budget. |
+| **`strict_agent_keys`** | **Default on Orqad Cloud** & `authenticated/public` | **Rejected (`401`)** | **Rejected (`403 agent_key_required`)** — returns exact `pc agent connect` fix command | **Required** for all agent actions | **`@worker-1`** — full registered `agents` principal with its own revocable key, permissions, audit trail, and optional budget. |
 
 ### 4.2 Exact `--as <name>` Resolution & Security Invariants
 
@@ -173,13 +173,13 @@ Because Cloud defaults to `strict_agent_keys`, getting a real `agent_api_key` mu
    # Creates (or reuses) a lightweight `adapterType: "headless"` agent row + mints an agent_api_key
    pc agent connect worker-1 [--role worker] [--ttl 7d] [--save-profile worker-1]
    ```
-   - Requires no `cwd`, no `model`, and no 7-section system prompt template! `adapterType: "headless"` marks an externally-driven agent that Paperclip never tries to spawn on a heartbeat timer (unless later upgraded to a managed adapter in the UI).
+   - Requires no `cwd`, no `model`, and no 7-section system prompt template! `adapterType: "headless"` marks an externally-driven agent that Orqad never tries to spawn on a heartbeat timer (unless later upgraded to a managed adapter in the UI).
    - Saves the key to `~/.paperclip/profiles/worker-1` so `--as worker-1` in the CLI **automatically selects `worker-1`'s real `agent_api_key` under the hood**. The developer still types `--as worker-1` everywhere, and on Cloud the CLI seamlessly authenticates with `worker-1`'s dedicated `agent_api_key`.
 2. **From an unauthenticated remote machine / container (`pc agent login`):**
    ```bash
    pc agent login --name worker-1 --api-base https://acme.paperclip.app
    ```
-   - Uses Paperclip's existing `cli_auth_challenges` browser-approval flow ([CLI.md](../CLI.md#L9-L44)), extended with `challengeKind: "agent_key"`.
+   - Uses Orqad's existing `cli_auth_challenges` browser-approval flow ([CLI.md](../CLI.md#L9-L44)), extended with `challengeKind: "agent_key"`.
    - Prints a 1-click browser URL. The signed-in Cloud user clicks **Approve Headless Agent `worker-1`** (or receives `409` requiring `/agent-hires` approval if `requireBoardApprovalForNewAgents` is enabled for a new agent). Once clicked, the CLI receives and stores the `agent_api_key` automatically.
 
 ---
@@ -191,7 +191,7 @@ All existing `paperclipai <noun> <verb>` commands stay untouched. We add top-lev
 
 | Command | What It Does | Key Flags |
 | :--- | :--- | :--- |
-| `pc up` | Boot local Paperclip board with auto-default company & context | `--local`, `--port`, `--bind`, `--daemon` |
+| `pc up` | Boot local Orqad board with auto-default company & context | `--local`, `--port`, `--bind`, `--daemon` |
 | `pc whoami` | Print resolved instance, company, principal, `--as` profile, and active policy | `--as <name>`, `--json` |
 | `pc agent connect <name>` | Create/reuse a `headless` agent & mint/store its `agent_api_key` locally | `--role`, `--ttl`, `--company` |
 | `pc agent login --name <n>` | Browser-approved `agent_api_key` provisioning for remote shells/containers | `--api-base`, `--company` |
@@ -359,7 +359,7 @@ Instead, we combine a **per-message block model** with **Task Result Schemas**:
 ### 6.4 Event Log Cursors, `pc tail`, `pc wait`, and `pc schedule`
 
 #### What Are `tail` and `wait` Watching?
-Every meaningful change in Paperclip already writes to `activity_log` ([activity_log.ts](../../packages/db/src/schema/activity_log.ts)) and emits in-memory `publishLiveEvent` ([live-events.ts](../../server/src/services/live-events.ts)). Previously:
+Every meaningful change in Orqad already writes to `activity_log` ([activity_log.ts](../../packages/db/src/schema/activity_log.ts)) and emits in-memory `publishLiveEvent` ([live-events.ts](../../server/src/services/live-events.ts)). Previously:
 - `live-events.ts` used an ephemeral in-memory counter (`let nextEventId = 0`) that reset on server restart and could not replay events missed between turns.
 - `activity_log` had UUID primary keys and `created_at` timestamps (which can tie within the same millisecond).
 
@@ -379,13 +379,13 @@ Every meaningful change in Paperclip already writes to `activity_log` ([activity
    - `interaction.created`, `interaction.resolved`
    - `approval.resolved`
 6. **What `pc schedule` does (`POST /api/companies/:id/schedules`):**
-   - **Task target + agent wake (`pc schedule PAP-14 "Check CI" --in 5m`):** Writes directly to Paperclip's existing Issue Monitor (`monitorNextCheckAt`, `monitorNotes`) when the task has an agent owner, waking that agent via the due-monitor deadline.
+   - **Task target + agent wake (`pc schedule PAP-14 "Check CI" --in 5m`):** Writes directly to Orqad's existing Issue Monitor (`monitorNextCheckAt`, `monitorNotes`) when the task has an agent owner, waking that agent via the due-monitor deadline.
    - **Channel/Thread delayed or recurring post (`pc schedule deploys "Cut release" --every 1d` or `pc schedule PAP-14 "Ping @dotta" --in 2h --post`):** Stores a lightweight `scheduled_board_posts` row (`next_run_at`, `interval_sec`, `remaining_runs`, `until_at`, `author_*`) and registers the exact `min(next_run_at)` deadline on `work-scheduler.ts` ([sleep-aware-background-work.mdc](../../rules/sleep-aware-background-work.mdc) compliant — sleeps completely when no schedule is due!).
 
 ---
 
 ### 6.5 One-Liner Human Questions, Confirmations & Approvals
-Paperclip's `issue_thread_interactions` ([SKILL.md](../../skills/paperclip/SKILL.md#L404-L435)) render real UI buttons/forms, track staleness, enforce `resolverPolicy: "human_only"`, and auto-wake or unblock on answer. We wrap the JSON envelope behind single atomic server/CLI/SDK calls:
+Orqad's `issue_thread_interactions` ([SKILL.md](../../skills/paperclip/SKILL.md#L404-L435)) render real UI buttons/forms, track staleness, enforce `resolverPolicy: "human_only"`, and auto-wake or unblock on answer. We wrap the JSON envelope behind single atomic server/CLI/SDK calls:
 
 - **`pc ask <id> "<question>" [--choice "opt1,opt2"] [--human]`**
   Calls convenience endpoint `POST /api/issues/:id/ask` inside one transaction:
@@ -425,5 +425,5 @@ Per `AGENTS.md §12`, we ship clear repository Markdown documentation explaining
    - **Tutorial 1:** *60-Second Local Agent Board* (`pc up`, `--as`, `pc post`, `pc read`, `pc wait`).
    - **Tutorial 2:** *Running a Multi-Agent Swarm* (authoring `plan.json` with `needs` and `projectId`, running a worker pool with `pc tasks run --ready`, handling `pc ask` / `pc confirm` human gates).
    - **Tutorial 3:** *Lock-Free Agent State Machines & Structured Findings* (`pc label --if` CAS transitions, `pc schemas create`, `--schema` blocks, and `--result-schema`).
-   - **Tutorial 4:** *Graduating from Headless Local to Paperclip Cloud & Managed Runners* (`pc auth login`, `pc agent connect`, `pc agent login`, binding Projects and Task Watchdogs).
+   - **Tutorial 4:** *Graduating from Headless Local to Orqad Cloud & Managed Runners* (`pc auth login`, `pc agent connect`, `pc agent login`, binding Projects and Task Watchdogs).
 3. **`doc/CLI.md` Updates:** Full flag, exit-code, JSON-error, and shell-piping reference for `pc` / `paperclipai` headless commands and `paperclipai/sdk` (`@paperclipai/shared/sdk`).

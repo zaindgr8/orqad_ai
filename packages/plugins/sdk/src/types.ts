@@ -1,5 +1,5 @@
 /**
- * Core types for the Paperclip plugin worker-side SDK.
+ * Core types for the Orqad plugin worker-side SDK.
  *
  * These types define the stable public API surface that plugin workers import
  * from `@paperclipai/plugin-sdk`.  The host provides a concrete implementation
@@ -176,7 +176,7 @@ export type {
  * @see PLUGIN_SPEC.md §21.3 `plugin_state`
  */
 export interface ScopeKey {
-  /** What kind of Paperclip object this state is scoped to. */
+  /** What kind of Orqad object this state is scoped to. */
   scopeKind: PluginStateScopeKind;
   /** UUID or text identifier for the scoped object. Omit for `instance` scope. */
   scopeId?: string;
@@ -359,7 +359,7 @@ export interface PluginEntityUpsert {
   scopeId?: string;
   /** External identifier in the remote system (e.g. Linear issue ID). */
   externalId?: string;
-  /** Human-readable title for display in the Paperclip UI. */
+  /** Human-readable title for display in the Orqad UI. */
   title?: string;
   /** Optional status string. */
   status?: string;
@@ -572,7 +572,7 @@ export interface PluginLocalFoldersClient {
 }
 
 /**
- * `ctx.events` — subscribe to and emit Paperclip domain events.
+ * `ctx.events` — subscribe to and emit Orqad domain events.
  *
  * Requires `events.subscribe` capability for `on()`.
  * Requires `events.emit` capability for `emit()`.
@@ -590,7 +590,7 @@ export interface PluginEventsClient {
   /** Acknowledge only after the provider operation succeeds. */
   acknowledgeLifecycle(companyId: string, eventId: string): Promise<void>;
   /**
-   * Subscribe to a core Paperclip domain event or a plugin-namespaced event.
+   * Subscribe to a core Orqad domain event or a plugin-namespaced event.
    *
    * @param name - Event type, e.g. `"issue.created"` or `"plugin.@acme/linear.sync-done"`
    * @param fn - Async event handler
@@ -731,7 +731,7 @@ export interface PluginHttpClient {
  *
  * Plugins store shared `{ type: "secret_ref", secretId, version? }` bindings in
  * company-scoped config. This client resolves a bound ref through the
- * Paperclip secret provider system at execution time.
+ * Orqad secret provider system at execution time.
  *
  * @see PLUGIN_SPEC.md §22 — Secrets
  */
@@ -1017,7 +1017,7 @@ export interface PluginExecutionWorkspacesClient {
 }
 
 /**
- * `ctx.routines` — resolve and reconcile plugin-managed Paperclip routines.
+ * `ctx.routines` — resolve and reconcile plugin-managed Orqad routines.
  *
  * Requires `routines.managed` capability.
  */

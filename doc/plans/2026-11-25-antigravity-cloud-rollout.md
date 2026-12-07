@@ -1,4 +1,4 @@
-# Google Antigravity in Paperclip Cloud: rollout plan — 2026-11-25
+# Google Antigravity in Orqad Cloud: rollout plan — 2026-11-25
 
 Continues the [qualification ledger](2026-11-22-antigravity-qualification.md).
 That ledger stays the record of what is proven. This document says what Cloud
@@ -49,7 +49,7 @@ Copied from the kickoff success criteria. Re-read before saying "done".
    campaign: staging first and verified, production after.
 5. Credentials: a person's Google token placed in a sandbox is scoped to that
    connection and agent, never logged, never visible to other tasks, and
-   disconnect deletes Paperclip's saved copy (no revoke at Google, see G10).
+   disconnect deletes Orqad's saved copy (no revoke at Google, see G10).
 6. Every PR: green checks, Greptile 5/5, merged; deploys watched; staging
    verified.
 7. The ledger records what is and is not proven.
@@ -65,8 +65,8 @@ Cloud gives each stack two kinds of managed environment
 
 | Environment | Core driver | How the run starts |
 | --- | --- | --- |
-| "Paperclip Computer" (`tasks`), "Paperclip Sandbox (Daytona)" (`daytona-tasks`), "Paperclip Sandbox (Unikraft)" (`unikraft-tasks`, experimental) | `plugin` (the Agent Computer plugin) | Core's native session executor sends a **plugin Runner task**. The plugin's Launcher starts `paperclip-runnerd` and the provider driver on the computer or sandbox. |
-| Platform-managed sandbox from fleet environment defaults (also named "Paperclip Sandbox") | `sandbox` (Core's sandbox driver with a provider plugin) | Core's own remote sandbox path. Core ships the Runner and provider pack from its image. |
+| "Orqad Computer" (`tasks`), "Orqad Sandbox (Daytona)" (`daytona-tasks`), "Orqad Sandbox (Unikraft)" (`unikraft-tasks`, experimental) | `plugin` (the Agent Computer plugin) | Core's native session executor sends a **plugin Runner task**. The plugin's Launcher starts `paperclip-runnerd` and the provider driver on the computer or sandbox. |
+| Platform-managed sandbox from fleet environment defaults (also named "Orqad Sandbox") | `sandbox` (Core's sandbox driver with a provider plugin) | Core's own remote sandbox path. Core ships the Runner and provider pack from its image. |
 
 All three plugin drivers declare `supportsTasks: true`
 (Cloud `extensions/plugin-agent-computer/src/manifest.ts:26-48`). Core turns
@@ -74,7 +74,7 @@ that declaration into a Runner target with `runnerTasks: true`
 (Core `server/src/services/agent-runner-selection.ts:420-424`,
 `server/src/services/plugin-runner-ai-connection.ts:27-40`).
 
-New stacks get the Paperclip Computer as the instance default only when the
+New stacks get the Orqad Computer as the instance default only when the
 fleet environment defaults set `paperclipComputerDefault`; otherwise and on
 existing stacks the managed sandbox stays the default (Cloud
 `docs/cloud-harness-app-paperclip-cloud-runbook.md:4269-4277`). Which one
@@ -83,7 +83,7 @@ covers both.
 
 ### (A) Claude, Codex, Grok and OpenCode run on the native Runner
 
-On a plugin Runner-task target, Core offers **only** the Paperclip Runner, never
+On a plugin Runner-task target, Core offers **only** the Orqad Runner, never
 the older local adapters (Core `server/src/services/agent-runner-selection.ts:68-71`:
 `supportedRunners: target.runnerTasks ? ["paperclip"] : ...`). So
 `claude_local`, `codex_local`, `grok_local` and `opencode_local` agents in a
@@ -101,7 +101,7 @@ Launcher table Cloud `agent-computer/harness/harnesses.json`):
 | Claude | ACPX sidecar (`claude`) | `claude-env` (`CLAUDE_CODE_OAUTH_TOKEN` or `ANTHROPIC_API_KEY`) | acpx |
 | Grok | ACPX sidecar (`grok`) | `provider-env` `XAI_API_KEY` | per-turn |
 | GitHub Copilot | ACPX sidecar (`copilot`) | `provider-env` `COPILOT_GITHUB_TOKEN` | per-turn |
-| OpenCode | OpenCode server | `provider-env` `OPENROUTER_API_KEY` or the Paperclip provider pair | per-turn |
+| OpenCode | OpenCode server | `provider-env` `OPENROUTER_API_KEY` or the Orqad provider pair | per-turn |
 
 Core builds the task credential in
 `server/src/services/native-runtime/plugin-runner-credentials.ts:19-68`, called
@@ -151,7 +151,7 @@ refreshable file credential with write-back to the plugin path today.
 | G7 | Remote sign-in is refused at save, Test and run start (`server/src/services/native-runtime/antigravity-connection-policy.ts:42-45`, `server/src/routes/agents.ts:3292-3302`, `antigravity-runner-credentials.ts:73-74`). | as cited | Core |
 | G8 | Warm default conflicts with per-turn only. A plugin environment's `runnerLifecycleMode` wins over the agent's setting (`server/src/services/runner-environment-lifecycle.ts:14-23`, `:92-93`), and the managed Daytona and Unikraft task environments set `warm` (Cloud `src/fleet/materializer.ts:163`, `:175`). Antigravity refuses warm at run start (`antigravity-connection-policy.ts:29-31`), but the save-time check does not pass the lifecycle (`agents.ts:3299`). So an Antigravity agent on those environments would save, then fail every run. | as cited | Core |
 | G9 | A Cloud user cannot create a Google sign-in. Hosted instances refuse server-host sign-in (`server/src/services/local-ai-login-policy.ts:4-12`, `server/src/routes/ai-connections.ts:153`). Google sign-in is a PKCE flow whose redirect is `http://127.0.0.1:<port>/` on the server (`packages/paperclip-runner/src/drivers/acpx/antigravity-auth.ts:47-60`), which a remote browser cannot reach. Cloud's other sign-ins use a login terminal on the computer, and only Codex can read a credential back from it (`packages/plugins/sdk/src/protocol.ts:1120`, `:1167-1180`; `server/src/services/plugin-login-credential.ts:13-23`). | as cited | Core (route, UI) |
-| G10 | Disconnect left the saved sign-in in Paperclip. Decision: Paperclip deletes its saved sign-in on disconnect and removal and does not revoke at Google. The sign-in uses the OAuth client of Google's own Antigravity runtime (`antigravity-auth.ts:12`), and Google revocation "removes all OAuth 2.0 scopes previously granted to a project" (Google OAuth native-app guide, "Token revocation"). A revoke would sign the person out of their own Antigravity app or CLI and out of every other connection for that Google account. | as cited | Core |
+| G10 | Disconnect left the saved sign-in in Orqad. Decision: Orqad deletes its saved sign-in on disconnect and removal and does not revoke at Google. The sign-in uses the OAuth client of Google's own Antigravity runtime (`antigravity-auth.ts:12`), and Google revocation "removes all OAuth 2.0 scopes previously granted to a project" (Google OAuth native-app guide, "Token revocation"). A revoke would sign the person out of their own Antigravity app or CLI and out of every other connection for that Google account. | as cited | Core |
 
 Closest templates:
 
@@ -237,7 +237,7 @@ Reuse the Claude delivery for the token and the Codex path for write-back:
    browser. Recommended: Core starts the PKCE flow on the server and keeps the
    verifier; Google redirects the browser to the loopback address, which fails
    on the user's machine; the user pastes that address (or its `code`) into
-   Paperclip; Core checks `state`, exchanges the code, verifies the account,
+   Orqad; Core checks `state`, exchanges the code, verifies the account,
    and saves the connection. The existing `.../local/attempts/:sessionId/code`
    route already carries a pasted code for local sign-in
    (`server/src/routes/ai-connections.ts:213-222`); the hosted route must not
@@ -246,7 +246,7 @@ Reuse the Claude delivery for the token and the Codex path for write-back:
    it is never written to access, activity, error or analytics logs, it is
    single-use, it is bound to the user and attempt that started the flow, and
    it expires with the server-side attempt. **Spike first:** confirm Google issues a
-   refresh token for this client on a loopback redirect that Paperclip's
+   refresh token for this client on a loopback redirect that Orqad's
    listener did not receive, and that the flow works in Google's consent
    screen for consumer accounts. If it does not, the fallback is the Agent
    Computer desktop browser (Cloud `extensions/plugin-agent-computer/src/desktop.ts`),
@@ -336,7 +336,7 @@ in that repository.
 
 | # | Title | Repo | Files | Acceptance | Depends on | Parallel group |
 | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Prove Copilot runs on the staging Agent Computer | none (verification) | none | One Copilot agent on a staging Paperclip Computer completes a task; record the run's environment driver and duration. Confirms the template. | none | A |
+| 0 | Prove Copilot runs on the staging Agent Computer | none (verification) | none | One Copilot agent on a staging Orqad Computer completes a task; record the run's environment driver and duration. Confirms the template. | none | A |
 | 1 | Add Antigravity API-key task credential for plugin Runners | Core | `packages/plugins/sdk/src/environment-tasks.ts`, `server/src/services/native-runtime/plugin-runner-credentials.ts`, tests | `provider-env` accepts provider `antigravity` with key set `[["GEMINI_API_KEY"]]`; mixed or partial sets are rejected; the Runner's Antigravity credential preparation still strips `GOOGLE_*` keys | none | A |
 | 2 | Add Antigravity sign-in task credential with refresh write-back | Core | same files plus `native-session-executor.ts` (write-back sync beside Codex), `antigravity-runner-credentials.ts` | New credential carries only the sanitized sign-in JSON as `PAPERCLIP_ACPX_ANTIGRAVITY_AUTH_JSON_SECRET`; a rotated refresh token from a task snapshot is saved only after the account check; a different account is refused; a test proves no token in logs | 1 | B |
 | 3 | Keep per-turn-only harnesses per-turn on warm plugin environments | Core | `server/src/services/runner-environment-lifecycle.ts`, `server/src/routes/agents.ts` (save check), tests | An Antigravity agent on a plugin environment with `runnerLifecycleMode: "warm"` runs per-turn, or save refuses it in plain words; no run fails with the warm refusal | none | A |
@@ -348,7 +348,7 @@ in that repository.
 | 9 | Run Antigravity on agent computers through ACPX | Cloud | `extensions/plugin-agent-computer/src/harnesses.ts`, `agent-computer/harness/harnesses.json`, `harness.go`, Launcher `task_credentials.go`, `configured_environment.go`, `agent-computer/runtime/select-pack.mjs`, `assemble.mjs`, `pack-manifest.mjs`, `verify*.mjs`, tests (copy Cloud #1696) | Row `antigravity`: driver `acpx`, `acpxAgent: "antigravity"`, `projectAuthProvider: "google"`, credential `task-env` with key sets `GEMINI_API_KEY` or the sign-in key, reserved prefixes `GEMINI_` and `GOOGLE_`, reserved exact key `PAPERCLIP_ACPX_ANTIGRAVITY_AUTH_JSON_SECRET` with a negative test (a configured or project environment that sets it is refused), blocked project settings for `.gemini/settings.json` endpoint and key fields, the Runner's runtime root (so `agentHomeDirectory`) in the private task path, with a test that a concurrent task of the same agent cannot read the staged file, `/proc/<pid>/environ` or Runner memory, per-turn, closure under `provider-assets/antigravity/linux-x64` copied into the ROM. Tests pin the two tables together | 1, 2 (types); ROM content needs 8 | B (code), E (ROM) |
 | 10 | Pin the Runner ROM to a Core with the flip | Cloud | `agent-computer/runner-source.lock.json`, `runner-pnpm-lock.yaml` | ROM and fleet sandbox image build; closure verified at build; ROM size, build time, boot and first-token time recorded before and after | 8, 9 | E |
 | 11 | Staging policy campaign | Fleet (operator action, no code) | `env_config` campaign with the full array plus `antigravity_runtime`, canary first | Staging `/api/health` lists the exact array; picker shows Google Antigravity | 10 deployed on staging, 6 deployed | F |
-| 12 | Staging acceptance (staging is the canary) | none (verification, ledger update) | ledger | First establish which environment kind staging stacks use (fleet environment defaults, `paperclipComputerDefault`). Then finish line 1, 2 and 5 on staging before any production exposure, both credential routes, Flash and Neon, Paperclip Computer and the managed sandbox; Stop; a restart mid-run resumes; disconnect deletes the saved sign-in | 11, 4, 5 | F |
+| 12 | Staging acceptance (staging is the canary) | none (verification, ledger update) | ledger | First establish which environment kind staging stacks use (fleet environment defaults, `paperclipComputerDefault`). Then finish line 1, 2 and 5 on staging before any production exposure, both credential routes, Flash and Neon, Orqad Computer and the managed sandbox; Stop; a restart mid-run resumes; disconnect deletes the saved sign-in | 11, 4, 5 | F |
 | 13 | Update the Cloud bootstrap default | Cloud | `src/fleet/cloud-harness-availability.ts`, `docs/harness-availability.md` | New stacks born before fleet policy get the same list | 12 | G |
 | 14 | Production campaign | Fleet (operator action) | as 11, production | Production `/api/health` lists the array; one production run Done | 12, owner go-ahead | G |
 

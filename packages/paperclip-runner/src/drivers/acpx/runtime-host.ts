@@ -134,7 +134,7 @@ export interface AcpxRuntimeGoalSnapshot {
   updatedAt?: number | string | null;
 }
 
-/** A harness-native proposed plan captured for Paperclip's approval gate. */
+/** A harness-native proposed plan captured for Orqad's approval gate. */
 export interface AcpxPlanProposal {
   toolCallId: string;
   markdown: string;
@@ -148,7 +148,7 @@ export interface AcpxRuntimeTurnInput {
   onPermissionRequest?: AcpxHostPermissionHandler;
   onExtensionRequest?: AcpxHostExtensionRequestHandler;
   onExtensionNotification?: AcpRuntimeOptions["onExtensionNotification"];
-  /** Receives a harness-native proposed plan that Paperclip, not the harness, approves. */
+  /** Receives a harness-native proposed plan that Orqad, not the harness, approves. */
   onPlanProposal?: (proposal: AcpxPlanProposal) => void;
   /** Receives the typed AIR failure behind ACPX's generic terminal error. */
   onTerminalSessionFailure?: (failure: AcpxTerminalSessionFailure) => void;
@@ -235,7 +235,7 @@ export interface AcpxRuntimePortOpenOptions {
   /** Abort provider admission and clean any runtime that resolves too late. */
   signal?: AbortSignal;
   mcpServers: readonly AcpxMcpServerBinding[];
-  /** Canonical names of the tools the runner-owned Paperclip bridge registered. */
+  /** Canonical names of the tools the runner-owned Orqad bridge registered. */
   paperclipTools?: readonly string[];
   onGoalUpdate?: (goal: AcpxRuntimeGoalSnapshot | null) => void;
   /**

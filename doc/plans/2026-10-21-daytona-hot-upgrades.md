@@ -2,7 +2,7 @@
 
 ## Goal and boundary
 
-Upgrade the main Paperclip server while native agents keep running in their
+Upgrade the main Orqad server while native agents keep running in their
 existing Daytona sandboxes. A server outage of up to five minutes may delay
 server-dependent tools and queued launches, but must not interrupt the provider
 turn, create a replacement run, repeat completed effects, or require an operator

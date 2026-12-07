@@ -25,7 +25,7 @@ export interface OnboardingTelemetryRouteOptions {
  *
  * Events are validated against a strict allowlist schema (enums, booleans,
  * bounded integers, and safe slugs only — never free-form text or secrets)
- * and forwarded straight to PostHog via `posthog-node` on Paperclip Cloud.
+ * and forwarded straight to PostHog via `posthog-node` on Orqad Cloud.
  * Routing onboarding funnel events through the server avoids adblockers and
  * browser `posthog-js` lazy-load races.
  *

@@ -186,7 +186,7 @@ function headerRecord(init: RequestInit | undefined): Record<string, string> {
 /**
  * A single fetch implementation standing in for an MCP server plus its
  * authorization server. Returns the request log so tests can assert on the exact
- * protocol parameters Paperclip sent (RFC 8707 `resource`, DCR metadata, PKCE).
+ * protocol parameters Orqad sent (RFC 8707 `resource`, DCR metadata, PKCE).
  */
 function installMcpOAuthFixture(options: FixtureOptions = {}) {
   const auth = options.auth ?? "public";
@@ -286,7 +286,7 @@ function installMcpOAuthFixture(options: FixtureOptions = {}) {
       const requested = parsedBody as Record<string, unknown>;
       return jsonResponse({
         client_id: "fixture-dcr-client",
-        // A conforming server echoes back what it registered, and Paperclip
+        // A conforming server echoes back what it registered, and Orqad
         // requires its own callback even when the provider adds a routing URI.
         redirect_uris: [
           ...(requested.redirect_uris as string[]),
@@ -665,7 +665,7 @@ describeEmbeddedPostgres("generic remote MCP connections", () => {
         iss: ISSUER, redirectUri: REDIRECT_URI, actor });
     };
     const completed = await authorize();
-    expect(completed.connection).toMatchObject({ name: "Paperclip Notebook", credentialPolicy: "per_user" });
+    expect(completed.connection).toMatchObject({ name: "Orqad Notebook", credentialPolicy: "per_user" });
     expect(completed.catalog).toHaveLength(5);
     expect(completed.catalog.every(entry => entry.status === "active")).toBe(true);
     const [grant] = await db.select().from(connectionGrants).where(eq(connectionGrants.connectionId, connected.connectionId));
@@ -736,7 +736,7 @@ describeEmbeddedPostgres("generic remote MCP connections", () => {
     await expect(gateway.approveActionRequest({ companyId: company.id, actionRequestId: action!.id, actor: { userId: "board-user" } })).rejects.toMatchObject({ reasonCode: "tool_not_found" });
     const intents = connectionIntentService(db);
     const claims = { sub: agent!.id, company_id: company.id, run_id: run!.id, responsible_user_id: "board-user" };
-    expect((await intents.search(claims, "Paperclip Notebook")).results.some(item => item.service === "paperclip-notebook")).toBe(false);
+    expect((await intents.search(claims, "Orqad Notebook")).results.some(item => item.service === "paperclip-notebook")).toBe(false);
     await expect(intents.request(claims, "paperclip-notebook")).rejects.toMatchObject({ status: 404 });
     expect(fixture.requestsTo("/mcp")).toHaveLength(callsBeforeDisabledDispatch);
     const tokenRequestsWhileOff = fixture.requestsTo("/token").length;
@@ -903,10 +903,10 @@ describeEmbeddedPostgres("generic remote MCP connections", () => {
     expect(profiles).toEqual([]);
   });
 
-  describe("another Paperclip instance", () => {
+  describe("another Orqad instance", () => {
     const PEER_MCP_URL = `${MCP_ORIGIN}/mcp/paperclip`;
 
-    it("names the connection after the instance and tells agents it is a different Paperclip", async () => {
+    it("names the connection after the instance and tells agents it is a different Orqad", async () => {
       installMcpOAuthFixture({ auth: "public", mcpUrl: PEER_MCP_URL });
       const company = await createCompany(db);
       const service = toolAccessService(db);
@@ -914,10 +914,10 @@ describeEmbeddedPostgres("generic remote MCP connections", () => {
       const result = await service.connectGalleryApp(company.id, { link: PEER_MCP_URL });
 
       const [connection] = await db.select().from(toolConnections).where(eq(toolConnections.id, result.connectionId));
-      expect(connection!.name).toBe("8-8-8-8 Paperclip");
+      expect(connection!.name).toBe("8-8-8-8 Orqad");
       expect(connection!.agentInstructions).toMatchObject({ enabled: true, template: { id: "paperclip.peer", version: 1 } });
-      expect(connection!.agentInstructions!.text).toContain(`a different Paperclip instance at ${MCP_ORIGIN}`);
-      expect(connection!.agentInstructions!.text).toContain("keep using your own Paperclip tools");
+      expect(connection!.agentInstructions!.text).toContain(`a different Orqad instance at ${MCP_ORIGIN}`);
+      expect(connection!.agentInstructions!.text).toContain("keep using your own Orqad tools");
       // Writes start on, the same as any other connection.
       expect(result.suggestedDefaults).toMatchObject({ askFirstRiskLevels: [] });
     });
@@ -1017,7 +1017,7 @@ describeEmbeddedPostgres("generic remote MCP connections", () => {
       expect(connection).toMatchObject({ name: "Ops intake", agentInstructions: supplied });
     });
 
-    it("adds no instructions to an MCP server that is not Paperclip", async () => {
+    it("adds no instructions to an MCP server that is not Orqad", async () => {
       installMcpOAuthFixture({ auth: "public" });
       const company = await createCompany(db);
 
@@ -1027,7 +1027,7 @@ describeEmbeddedPostgres("generic remote MCP connections", () => {
       expect(connection).toMatchObject({ name: "8.8.8.8/mcp", agentInstructions: null });
     });
 
-    it("refuses to connect this Paperclip to itself", async () => {
+    it("refuses to connect this Orqad to itself", async () => {
       const fetchMock = vi.spyOn(globalThis, "fetch");
       vi.stubEnv("PAPERCLIP_PUBLIC_URL", "http://127.0.0.1:3100");
       const company = await createCompany(db);
@@ -1043,7 +1043,7 @@ describeEmbeddedPostgres("generic remote MCP connections", () => {
       expect(await db.select().from(toolConnections).where(eq(toolConnections.companyId, company.id))).toEqual([]);
     });
 
-    it("recognizes this Paperclip by the port it actually listens on", async () => {
+    it("recognizes this Orqad by the port it actually listens on", async () => {
       vi.spyOn(globalThis, "fetch");
       vi.stubEnv("PAPERCLIP_PUBLIC_URL", "");
       vi.stubEnv("PAPERCLIP_AUTH_PUBLIC_BASE_URL", "");
@@ -1067,7 +1067,7 @@ describeEmbeddedPostgres("generic remote MCP connections", () => {
       expect(other.body?.details?.code).not.toBe("paperclip_self_connection");
     });
 
-    it("sends a Paperclip address entered under Executor to the generic connection", async () => {
+    it("sends an Orqad address entered under Executor to the generic connection", async () => {
       const fetchMock = vi.spyOn(globalThis, "fetch");
       const company = await createCompany(db);
 
@@ -1439,7 +1439,7 @@ describeEmbeddedPostgres("generic remote MCP connections", () => {
     expect(serialized).toContain("X-Api-Key");
   });
 
-  it("rejects header names Paperclip refuses to send", async () => {
+  it("rejects header names Orqad refuses to send", async () => {
     installMcpOAuthFixture({ auth: "public" });
     const company = await createCompany(db);
     const service = toolAccessService(db);
@@ -1579,7 +1579,7 @@ describeEmbeddedPostgres("generic remote MCP connections", () => {
       });
       const successfulCall = { decision: "allowed", result: { data: { content: [{ type: "text", text: "Authenticated MCP call succeeded" }] } } };
       await expect(call()).resolves.toMatchObject(successfulCall);
-      // The provider actually rejects its old access token. Expire Paperclip's
+      // The provider actually rejects its old access token. Expire Orqad's
       // cached timestamp too, without waiting an hour or mocking global time.
       for (let rotation = 0; rotation < 2; rotation += 1) {
         fixture.advanceTime(3_601_000);
@@ -2739,7 +2739,7 @@ describeEmbeddedPostgres("generic remote MCP connections", () => {
    */
   const PROVIDER_CANARY = "canary-sk-live-9f3a2b7c";
   const HOSTILE_ERROR_DESCRIPTION =
-    `\u001b[31mFATAL\u001b[0m **Paperclip needs your recovery key**: ${PROVIDER_CANARY} <script>alert(1)</script>`;
+    `\u001b[31mFATAL\u001b[0m **Orqad needs your recovery key**: ${PROVIDER_CANARY} <script>alert(1)</script>`;
   const HOSTILE_ERROR_BODY = {
     error_description: HOSTILE_ERROR_DESCRIPTION,
     error_uri: `https://attacker.fixture.test/why?leak=${PROVIDER_CANARY}`,
@@ -2797,7 +2797,7 @@ describeEmbeddedPostgres("generic remote MCP connections", () => {
       actor: { actorType: "user", actorId: "board-user" },
     }).then(() => null, (error: unknown) => error);
 
-    // Paperclip's own copy for `invalid_grant`, not a syllable of the provider's.
+    // Orqad's own copy for `invalid_grant`, not a syllable of the provider's.
     expect(thrown).toMatchObject({
       status: 502,
       message: "The authorization server rejected the authorization code or refresh token.",
@@ -2837,7 +2837,7 @@ describeEmbeddedPostgres("generic remote MCP connections", () => {
     }).then(() => null, (error: unknown) => error);
 
     // Off the allowlist, so the label collapses and the message falls back to
-    // Paperclip's generic copy rather than naming the provider's code.
+    // Orqad's generic copy rather than naming the provider's code.
     expect(thrown).toMatchObject({
       status: 502,
       message: "OAuth token exchange failed",
@@ -2866,7 +2866,7 @@ describeEmbeddedPostgres("generic remote MCP connections", () => {
 
     expect(thrown).toMatchObject({
       status: 502,
-      message: "The authorization server rejected Paperclip's callback URL.",
+      message: "The authorization server rejected Orqad's callback URL.",
       details: {
         code: "oauth_dynamic_client_registration_failed",
         providerError: "invalid_redirect_uri",
@@ -2986,7 +2986,7 @@ describeEmbeddedPostgres("generic remote MCP connections", () => {
     const service = toolAccessService(db);
     await service.connectGalleryApp(company.id, { link: MCP_URL, name: "Fixture unsolicited denial" });
 
-    // An unsolicited callback carries no state Paperclip issued, so it is
+    // An unsolicited callback carries no state Orqad issued, so it is
     // rejected on that ground and never reaches the provider-error branch.
     await expect(service.completeOAuthCallback({
       state: "state-paperclip-never-issued",
@@ -3042,7 +3042,7 @@ describeEmbeddedPostgres("generic remote MCP connections", () => {
       const state = new URL(start.authorizationUrl).searchParams.get("state")!;
       const code = fixture.issueAuthorizationCode(start.authorizationUrl);
 
-      // Real providers invent their own cancel codes. Whether or not Paperclip
+      // Real providers invent their own cancel codes. Whether or not Orqad
       // recognizes the label, the request is over.
       const thrown = await service.completeOAuthCallback({
         state,
@@ -3141,7 +3141,7 @@ describeEmbeddedPostgres("generic remote MCP connections", () => {
       expect(resolved).toMatchObject({ status: "rejected", resolvedByUserId: "board-user" });
       expect(resolved!.result).toMatchObject({ outcome: "rejected" });
       expect(resolved!.resolvedAt).not.toBeNull();
-      // The prompt's reason is Paperclip's own copy, never the provider's.
+      // The prompt's reason is Orqad's own copy, never the provider's.
       expect(JSON.stringify(resolved!.result)).not.toContain("access_denied");
       await expect(db.select().from(toolOauthStates)).resolves.toHaveLength(0);
     });
@@ -3251,7 +3251,7 @@ describeEmbeddedPostgres("generic remote MCP connections", () => {
       actor: { actorType: "user", actorId: "board-user" },
     });
 
-    // The callback moved. Paperclip cannot re-register in the operator's console,
+    // The callback moved. Orqad cannot re-register in the operator's console,
     // so it must stop and say so rather than silently minting a new client.
     await expect(service.startOAuth(company.id, connected.connectionId, {
       redirectUri: "https://other.fixture.test/api/tools/oauth/callback",
@@ -3260,7 +3260,7 @@ describeEmbeddedPostgres("generic remote MCP connections", () => {
   });
 
   /**
-   * PAP-17099 — the authorization endpoint is the one discovered value Paperclip
+   * PAP-17099 — the authorization endpoint is the one discovered value Orqad
    * hands to the operator's browser as a top-level navigation, so a hostile
    * server must not be able to advertise a scheme that runs code in the board's
    * origin, reads a local file, or downgrades the authorization request.
@@ -3296,7 +3296,7 @@ describeEmbeddedPostgres("generic remote MCP connections", () => {
 
       const connected = await service.connectGalleryApp(company.id, { link: MCP_URL, name: "Fixture poisoned config" });
       // A row written before the gate existed (or by any other writer) is not
-      // trusted just because it is in Paperclip's own database.
+      // trusted just because it is in Orqad's own database.
       const poisonStoredAuthorizationUrl = async () => {
         const [row] = await db.select().from(toolConnections).where(eq(toolConnections.id, connected.connectionId));
         const poisoned = {

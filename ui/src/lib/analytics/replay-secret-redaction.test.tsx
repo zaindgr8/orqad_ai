@@ -311,7 +311,7 @@ describe("secret redaction in session replay text", () => {
     "commit 3f786850e387550fdab836ed7e6dc881de23001b",
     "id 123e4567-e89b-12d3-a456-426614174000",
     "The token budget was 4k per run.",
-    "See https://github.com/paperclipai/paperclip/pull/22820",
+    "See https://github.com/zaindgr8/orqad_ai/pull/22820",
     "Key findings: revenue grew 12% in Q3",
     "Pass rate: 98% across the suite",
     "Keyboard shortcut: Ctrl+K",

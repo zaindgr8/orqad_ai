@@ -24,7 +24,7 @@ async function startProxy(root: string, proxy: string, executable: string, runti
   expect(await readFile(snapshot)).toEqual(await readFile(executable));
   const fd = process.platform === "linux" ? openSync(snapshot, "r") : undefined;
   const child = spawn(process.execPath, [proxy, "--paperclip-trusted-opencode-executable", fd === undefined ? snapshot : "/proc/self/fd/3"], {
-    // Keep an enclosing Paperclip run's launch bindings out of this fixture.
+    // Keep an enclosing Orqad run's launch bindings out of this fixture.
     env: { ...Object.fromEntries(Object.entries(process.env).filter(([key]) => !key.startsWith("PAPERCLIP_"))),
       PAPERCLIP_OPENCODE_RUNTIME_DIR: runtime, OPENROUTER_API_KEY: "fixture-key",
       PAPERCLIP_RUN_ID: "resume-frame-run", PAPERCLIP_NORMALIZED_SESSION_ID: "resume-frame-session" },

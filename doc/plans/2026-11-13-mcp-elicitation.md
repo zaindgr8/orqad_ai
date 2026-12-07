@@ -4,20 +4,20 @@ Status: plan, 2026-11-13. Owner: the mcp-elicitation session. Builds on #21119 a
 
 ## Summary
 
-**Recommendation: the run yields while it waits.** When a connected MCP app asks the person a question in the middle of a tool call, Paperclip does four things:
+**Recommendation: the run yields while it waits.** When a connected MCP app asks the person a question in the middle of a tool call, Orqad does four things:
 
 1. It saves the question durably.
 2. It shows the question as a question card in the task chat, titled with the app's name.
 3. It tells the agent to wait.
 4. When someone answers, it wakes the agent through the existing answer-delivery outbox.
 
-The agent then calls the tool again with the same arguments, and Paperclip sends the answer to the app exactly once. Nothing blocks and nothing stays in memory, so a restart at any point leaves no stuck call.
+The agent then calls the tool again with the same arguments, and Orqad sends the answer to the app exactly once. Nothing blocks and nothing stays in memory, so a restart at any point leaves no stuck call.
 
 The flow covers both protocol eras:
 
-- **Stateless servers (2026-07-28)** return `input_required`. Paperclip repeats the call with `inputResponses` and the exact `requestState`.
+- **Stateless servers (2026-07-28)** return `input_required`. Orqad repeats the call with `inputResponses` and the exact `requestState`.
 - **Older servers (2025-06-18 and 2025-11-25)** send `elicitation/create` over an open stream.
-  - The first time, Paperclip answers `cancel` at once, so the server is never left hanging.
+  - The first time, Orqad answers `cancel` at once, so the server is never left hanging.
   - Once the person answers, the repeated call answers the same question from the card.
 
 Three rules hold across both eras:
@@ -28,13 +28,13 @@ Three rules hold across both eras:
 
 ## Foreword
 
-- **Context.** Today Paperclip handles only part of what an MCP app can ask:
+- **Context.** Today Orqad handles only part of what an MCP app can ask:
   - **URL requests** already become a provider link that the person opens.
   - **Form questions from background MCP Tasks** already become a question card, and the answer goes back with `tasks/update`.
 - **Need.** Every other form question is a dead end:
-  - A stateless server's form `input_required` ends in a "needs information Paperclip can't collect yet" error.
+  - A stateless server's form `input_required` ends in a "needs information Orqad can't collect yet" error.
   - An older server's `elicitation/create` creates a card, but nothing ever reads the answer back. The card key `mcp-elicitation:<invocationId>` is never looked up again, so the server asks again on every retry.
-  - Paperclip declares only `elicitation: { url: {} }`. A compliant stateless server therefore never asks a form question at all.
+  - Orqad declares only `elicitation: { url: {} }`. A compliant stateless server therefore never asks a form question at all.
 - **Task.** Make form elicitation work end to end in the task chat for both eras. The work must be restart-safe, company-scoped and logged in the activity log.
 - **Object.** The document is organized as follows:
   - §1: what the spec requires.
@@ -79,7 +79,7 @@ Form and URL requests share one data model. Only the transport differs between e
 - **2025-06-18 / 2025-11-25 (sessions).** The server sends a JSON-RPC request `elicitation/create` inside the open `tools/call` SSE stream. The client POSTs the JSON-RPC response while the stream stays open.
   - In 2025-11-25, URL mode can also arrive as error `-32042` carrying `data.elicitations`.
 
-### 1.3 Security rules Paperclip must meet
+### 1.3 Security rules Orqad must meet
 
 - **Sensitive data.** Servers MUST NOT request secrets through forms: passwords, API keys, tokens or payment credentials. Such requests MUST use URL mode.
 - **Consent and identity.** Clients MUST:
@@ -150,7 +150,7 @@ Each decision states the chosen option first, then why.
 
 - **Chosen.** The call ends at once with 409 `elicitation_required` and a plain message:
 
-  > "Linear asked a question in the task chat. Paperclip wakes you when it is answered. Then call this tool again with the same arguments. Don't ask the question yourself."
+  > "Linear asked a question in the task chat. Orqad wakes you when it is answered. Then call this tool again with the same arguments. Don't ask the question yourself."
 
   An answer wakes the assignee through the durable question-response outbox. A repeat call before every card is resolved returns the same message without contacting the app.
 - **Why not block with a time limit?** Blocking would:
@@ -190,9 +190,9 @@ Each decision states the chosen option first, then why.
 
 - **Answers back.** Answers map back to typed `content`: enum options return their `const` value, and numbers and booleans are typed.
 - **Required fields.** Required follows `schema.required`.
-- **Refused shapes.** Nested objects, arrays of non-enums, unknown types, more than 10 properties, more than 4 form requests in one round, or more than 100 options. Paperclip shows no card. The agent gets `elicitation_unsupported`:
+- **Refused shapes.** Nested objects, arrays of non-enums, unknown types, more than 10 properties, more than 4 form requests in one round, or more than 100 options. Orqad shows no card. The agent gets `elicitation_unsupported`:
 
-  > "*App* asked a question Paperclip can't show here. Complete this step in *App*, then try again."
+  > "*App* asked a question Orqad can't show here. Complete this step in *App*, then try again."
 
   A legacy server gets `cancel`. A stateless server needs no reply.
 
@@ -203,7 +203,7 @@ Each decision states the chosen option first, then why.
 - **What happens on refusal.**
   - The agent gets `elicitation_sensitive_refused`:
 
-    > "*App* asked for a password or key in a form. Paperclip doesn't collect secrets that way; the app must use a secure link."
+    > "*App* asked for a password or key in a form. Orqad doesn't collect secrets that way; the app must use a secure link."
 
   - A legacy server gets `cancel`.
   - The refusal is logged with field names only, never values.
@@ -218,7 +218,7 @@ Each decision states the chosen option first, then why.
 | App asks again | A new question; the cycle repeats |
 | Round expired before an answer | The call goes out fresh, so the app asks again |
 
-The agent never sees the answer values through Paperclip's message. Only the app's own result reaches it.
+The agent never sees the answer values through Orqad's message. Only the app's own result reaches it.
 
 ### D6. Persistence: one company-scoped table, sealed state, logged actions, 24-hour expiry
 
@@ -245,14 +245,14 @@ The agent never sees the answer values through Paperclip's message. Only the app
 ### D7. Retry semantics: stateless servers are fully supported; older servers are answered from the card
 
 - **Stateless (2026-07-28).**
-  - Paperclip declares `elicitation: { form: {}, url: {} }` on HTTP `tools/call` when the call belongs to a task. That is the only place a card can be shown.
-  - **Form rounds.** On `input_required` with form requests, Paperclip saves the round and creates the cards, which ends the call.
+  - Orqad declares `elicitation: { form: {}, url: {} }` on HTTP `tools/call` when the call belongs to a task. That is the only place a card can be shown.
+  - **Form rounds.** On `input_required` with form requests, Orqad saves the round and creates the cards, which ends the call.
   - **The repeat call.** It finds the waiting round, checks that every card is resolved and claims the row. It then sends one `tools/call` with a new id, `inputResponses` for every key, and the unsealed `requestState`.
-  - **Mixed rounds.** If a round mixes URL and form requests, the URL link flow goes first and is not persisted. Paperclip never claims URL consent that nobody gave. The fresh call that follows lets the server re-ask for the form.
+  - **Mixed rounds.** If a round mixes URL and form requests, the URL link flow goes first and is not persisted. Orqad never claims URL consent that nobody gave. The fresh call that follows lets the server re-ask for the form.
   - **Bare `requestState`.** A round with only `requestState` keeps today's in-memory retry.
-- **Legacy (2025-06-18 / 2025-11-25).** Paperclip declares `elicitation: { form: {}, url: {} }` at `initialize` (`{}` on 2025-06-18).
-  - **When a form `elicitation/create` arrives on the stream,** Paperclip computes `questionHash`, a hash of the message and the canonical schema.
-  - **If an answered, unsent round matches** this call identity and hash, Paperclip claims it, POSTs `accept` / `decline` / `cancel` and keeps reading the stream.
+- **Legacy (2025-06-18 / 2025-11-25).** Orqad declares `elicitation: { form: {}, url: {} }` at `initialize` (`{}` on 2025-06-18).
+  - **When a form `elicitation/create` arrives on the stream,** Orqad computes `questionHash`, a hash of the message and the canonical schema.
+  - **If an answered, unsent round matches** this call identity and hash, Orqad claims it, POSTs `accept` / `decline` / `cancel` and keeps reading the stream.
   - **Otherwise** it saves a round, creates the card and POSTs `cancel`, so the server stops waiting. Then it ends the call with `elicitation_required`.
   - **Why answer ahead from a saved card?** The person consented to that exact question for that exact call. Holding the stream open would break D1.
 - **Never supported.** The vendor `_meta.elicitation` result shape keeps today's card-only behavior: it has no channel for answers.

@@ -49,7 +49,7 @@ function connectorAnswering(...responses: Response[]) {
   });
 }
 
-describe("Paperclip Cloud connector saved answers", () => {
+describe("Orqad Cloud connector saved answers", () => {
   beforeEach(() => invalidatePaperclipCloudConnectorCapabilities());
   afterEach(() => {
     vi.useRealTimers();

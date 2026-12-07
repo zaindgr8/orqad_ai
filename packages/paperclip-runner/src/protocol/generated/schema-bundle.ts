@@ -1932,7 +1932,7 @@ export const providerEventSchema = {
     },
     "plan": {
       "type": "object",
-      "description": "A complete provider-authored within-turn checklist snapshot. Consumers replace the prior snapshot with the same planId in PRP sourceSeq order; this is not Paperclip's durable Plan document.",
+      "description": "A complete provider-authored within-turn checklist snapshot. Consumers replace the prior snapshot with the same planId in PRP sourceSeq order; this is not Orqad's durable Plan document.",
       "required": [
         "schema",
         "planId",
@@ -2010,7 +2010,7 @@ export const providerEventSchema = {
     },
     "planProposal": {
       "type": "object",
-      "description": "A provider-authored proposed plan document awaiting human approval (Codex plan item, Claude ExitPlanMode). Paperclip may synchronize a completed proposal into the issue's durable Plan document; it is distinct from the within-turn plan.updated checklist.",
+      "description": "A provider-authored proposed plan document awaiting human approval (Codex plan item, Claude ExitPlanMode). Orqad may synchronize a completed proposal into the issue's durable Plan document; it is distinct from the within-turn plan.updated checklist.",
       "required": [
         "schema",
         "proposalId",
@@ -3055,7 +3055,7 @@ export const providerEventSchema = {
 export const workspaceDiffSchema = {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://paperclip.dev/schemas/prp/v1/workspace-diff.schema.json",
-  "title": "Paperclip workspace diff",
+  "title": "Orqad workspace diff",
   "type": "object",
   "required": [
     "schema",
@@ -3207,7 +3207,7 @@ export const workspaceDiffSchema = {
 export const workspaceFileReferenceSchema = {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://paperclip.dev/schemas/prp/v1/workspace-file-reference.schema.json",
-  "title": "Paperclip workspace file reference",
+  "title": "Orqad workspace file reference",
   "type": "object",
   "required": [
     "schema",
@@ -3935,7 +3935,7 @@ export const terminalSchema = {
 export const questionSetSchema = {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://paperclip.dev/schemas/prp/v1/question-set.schema.json",
-  "title": "Paperclip question set",
+  "title": "Orqad question set",
   "type": "object",
   "required": [
     "schema",
@@ -4170,7 +4170,7 @@ export const questionSetSchema = {
 export const questionResponseSchema = {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://paperclip.dev/schemas/prp/v1/question-response.schema.json",
-  "title": "Paperclip question response",
+  "title": "Orqad question response",
   "type": "object",
   "required": [
     "schema",

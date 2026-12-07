@@ -15,10 +15,10 @@ import { createRunnerdCodexTransport, defaultCapabilityRunnerdBinary } from "./r
  * turn, and the resumed thread has no active turn either way.
  *
  * - "before": Codex never created the turn. The resumed thread's history ends
- *   at a turn Paperclip already settled (here: no turn at all), which proves the
+ *   at a turn Orqad already settled (here: no turn at all), which proves the
  *   start never happened. The same-run resume starts the turn exactly once.
  * - "after": Codex recorded the turn, then died. Its history names a turn
- *   Paperclip never settled. The turn may have done work, so the runner still
+ *   Orqad never settled. The turn may have done work, so the runner still
  *   fails closed and never starts it again by itself.
  */
 it.each(["before", "after"] as const)("resumes a run whose turn.start a restart cut off (provider stopped %s creating the turn)", async (stage) => {

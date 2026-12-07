@@ -145,7 +145,7 @@ export function createGitHubHarness(h: ChatChannelHarness) {
       {
         id: 97531,
         full_name: "paperclipai/paperclip",
-        html_url: "https://github.com/paperclipai/paperclip",
+        html_url: "https://github.com/zaindgr8/orqad_ai",
         owner: { id: 1357, login: "paperclipai" },
         private: false,
       },
@@ -213,7 +213,7 @@ export function createGitHubHarness(h: ChatChannelHarness) {
         const id = ++nextResponseId;
         const thread = list ? `${list[1]}:${list[2]}` : `pulls:${reply![1]}`;
         const body = JSON.parse(String(init.body)).body;
-        const comment = { id, body, thread, html_url: `https://github.com/paperclipai/paperclip/issues/${list?.[2] ?? reply![1]}#issuecomment-${id}`,
+        const comment = { id, body, thread, html_url: `https://github.com/zaindgr8/orqad_ai/issues/${list?.[2] ?? reply![1]}#issuecomment-${id}`,
           user: { login: `maya-${fixture.companyId.slice(0, 8)}[bot]` } };
         responseComments.set(id, comment);
         responseWrites.push({ method: "POST", id, body });
@@ -242,7 +242,7 @@ export function createGitHubHarness(h: ChatChannelHarness) {
           JSON.stringify({
             id: appRegistrationId,
             slug: `maya-${fixture.companyId.slice(0, 8)}`,
-            name: "Maya Paperclip",
+            name: "Maya Orqad",
             owner: { login: "paperclipai" },
             permissions: appPermissions,
             events: appEvents,

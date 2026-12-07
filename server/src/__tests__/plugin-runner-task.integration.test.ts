@@ -68,7 +68,7 @@ databaseSuite("Core plugin Runner task lifecycle", () => {
     const companyId = randomUUID(), agentId = randomUUID(), pluginId = randomUUID(), environmentId = randomUUID();
     const sourceRunId = randomUUID(), runId = randomUUID(), sourceLeaseId = randomUUID(), leaseId = randomUUID();
     const manifest: PaperclipPluginManifestV1 = { id: pluginId, apiVersion: 1, version: "1.0.0", displayName: "Task diagnostics",
-      description: "Synthetic task provider", author: "Paperclip", categories: ["automation"],
+      description: "Synthetic task provider", author: "Orqad", categories: ["automation"],
       capabilities: ["environment.drivers.register"], entrypoints: { worker: "fixture" },
       environmentDrivers: [{ driverKey: "tasks", displayName: "Tasks", supportsTasks: true, configSchema: { type: "object" } }] };
     await db.insert(companies).values({ id: companyId, name: "Diagnostic fixture", issuePrefix: `D${companyId.slice(0, 7).replace(/-/g, "").toUpperCase()}` });
@@ -150,7 +150,7 @@ databaseSuite("Core plugin Runner task lifecycle", () => {
     const environmentId = randomUUID(), pluginId = randomUUID(), projectId = randomUUID();
     const manifest: PaperclipPluginManifestV1 = {
       id: "test.runner-tasks", apiVersion: 1, version: "1.0.0", displayName: "Runner tasks",
-      description: "Synthetic task provider", author: "Paperclip", categories: ["automation"],
+      description: "Synthetic task provider", author: "Orqad", categories: ["automation"],
       capabilities: ["environment.drivers.register"], entrypoints: { worker: "dist/worker.js" },
       environmentDrivers: [{ driverKey: "tasks", displayName: "Tasks", supportsTasks: true, configSchema: { type: "object" } }],
     };

@@ -1,4 +1,4 @@
-# Cursor Cloud on native Paperclip Runner — 2026-10-28
+# Cursor Cloud on native Orqad Runner — 2026-10-28
 
 Owner: the lead integration agent in this task; delegated owners cover the Cloud
 API client and this research/acceptance record. The lead owns integration,
@@ -18,8 +18,8 @@ candidate, check status and final acceptance decision.
 ## Hosted placement correction — 2026-10-30
 
 Native Cursor Cloud uses a provider API controller. Cursor hosts the model and
-commands; Paperclip runs only its qualified API client and bounded private artifact
-stager. This placement has no Paperclip Computer, lease, task checkout or host
+commands; Orqad runs only its qualified API client and bounded private artifact
+stager. This placement has no Orqad Computer, lease, task checkout or host
 provisioning command. It is derived from the validated native Cursor profile and
 persisted with the admitted run; recovery retains that backend and placement.
 Earlier Cursor profiles retain their admitted workspace binding as identity;
@@ -52,7 +52,7 @@ these results do not establish a pass for subsequent runtime changes.
 
 | Gate | Retained live evidence |
 | --- | --- |
-| C1 Ordinary setup | Fresh Advanced → Paperclip Runner setup, saved reload and real catalog Test on `27172d6ee899`; saved trial retested on `3f4d92f3751e` |
+| C1 Ordinary setup | Fresh Advanced → Orqad Runner setup, saved reload and real catalog Test on `27172d6ee899`; saved trial retested on `3f4d92f3751e` |
 | C2 Task and C6 artifact | `cursor-cloud-local-20261028-artifact-sonnet-2`, source `b18b743cd45d`, eight strict matchers and exact registered/downloaded bytes; owned remote cleanup confirmed |
 | C3 Continuation and C5 replay | `cursor-cloud-local-20261029-followup-sonnet-11`, source `7591c52a8c32`, two runs on one owned Agent, one answered question, one injected stream cut and matching-cursor reconnect, unique ordered events, settled receipts and owned cleanup |
 | C4 Active Stop | `cursor-cloud-local-20261029-stop-sonnet-3`, source `27172d6ee899`, independently observed foreground command, ordinary UI Stop, terminal cancellation, 15-second quiet window, zero accounting debt and owned cleanup |
@@ -63,7 +63,7 @@ window after a status-read timeout. Stop-3 does not establish Stop-2's cause.
 
 Final review corrections cover semantic planning, bounded status-read recovery,
 atomic artifact staging and checkpoint acquisition. The planning repair retains
-the pinned Paperclip context and tool restrictions while using the Cloud default
+the pinned Orqad context and tool restrictions while using the Cloud default
 harness. Its two separate rejection gates have RED/GREEN proof; 2,390 affected
 tests and Core typecheck pass, with an additional real-Rust/private-facade Plan
 control. The Cloud driver, checkpoint and artifact suites pass 45, 38 and 15
@@ -139,8 +139,8 @@ continuation/full replay passes. Both PRs stay draft while gates remain open.
 
 An operator selects Cursor Cloud in native Runner, saves an API-key binding and
 explicit model, assigns an ordinary task, sees real provider activity, and gets
-an independently verified result through Paperclip. Cursor executes in its hosted
-environment; the first Paperclip controller/Runner acceptance environment is the
+an independently verified result through Orqad. Cursor executes in its hosted
+environment; the first Orqad controller/Runner acceptance environment is the
 local development stack. Local-first does not mean that Cursor's model or tools
 execute on the operator's computer.
 
@@ -159,9 +159,9 @@ This exception does not relax company authorization, semantic-tool policy,
 credential isolation, Stop fencing, result acceptance, or existing budget gates.
 
 Native Cursor permission requests, native questions, native plan decisions, and
-fixed per-run dollar enforcement are unsupported in this release. Paperclip
+fixed per-run dollar enforcement are unsupported in this release. Orqad
 semantic tools remain a distinct contract. Cursor-native tools are not governed
-by a Paperclip per-command approval callback.
+by a Orqad per-command approval callback.
 
 Authentication uses an explicitly bound Cursor user/service-account API key.
 Authenticated catalog, repository access and real hosted execution were observed
@@ -199,11 +199,11 @@ available. Diagnose the first divergence before another paid attempt.
 - New provider-neutral shared fields require a concrete consumer and an absent/
   disabled-provider behavior. Keep Cursor payloads and SDK types in provider code.
 - Persist the durable Cloud agent ID separately from each Cloud run ID and the
-  local Paperclip run/session identity. Recovery must observe the existing run
+  local Orqad run/session identity. Recovery must observe the existing run
   before creating paid work. Refresh scoped MCP credentials on continuation.
 - Stop must cancel the owned Cloud run, verify provider terminal state, close
   local stream/relay resources, and fence later effects. A local socket close or
-  terminal Paperclip row alone does not prove remote work stopped.
+  terminal Orqad row alone does not prove remote work stopped.
 - Preserve legacy direct invocations, transcripts, cancellation, and finalization.
   A direct run starts no runnerd process or PRP connection. Visiting/saving an
   existing agent does not change its runtime.
@@ -302,8 +302,8 @@ the exact inspected 1.0.28 package.
 | Native permission approval | Cloud v1 | No API callback | Native tools auto-run | No interception | Explicit limitation | Unverified | Unsupported |
 | Native question | Cloud v1 | No response contract found | No API callback | None | No supported claim | Unverified | Unsupported |
 | Native plan decision | Cloud v1 | No response contract found | No API callback | None | No supported claim | Unverified | Unsupported |
-| Semantic tool authorization | Paperclip native | Existing controller contract | Run/session/company/agent/epoch-bound relay | Normal semantic dispatcher | Durable audit/effects | C2 accepted effects; controlled negative/expiry checks | No parallel authorization path |
-| Semantic questions/approval/plans | Paperclip native | Separate existing contracts | Normal semantic relay | Structured question delivered | Real browser answer persisted | Question and answer observed in C3 | Complete continuation still unqualified; no native equivalence or broader decision claim |
+| Semantic tool authorization | Orqad native | Existing controller contract | Run/session/company/agent/epoch-bound relay | Normal semantic dispatcher | Durable audit/effects | C2 accepted effects; controlled negative/expiry checks | No parallel authorization path |
+| Semantic questions/approval/plans | Orqad native | Separate existing contracts | Normal semantic relay | Structured question delivered | Real browser answer persisted | Question and answer observed in C3 | Complete continuation still unqualified; no native equivalence or broader decision claim |
 | Todos/plans/revisions | Cloud v1 | Rich events not qualified | Provider translation | No invented capability | Existing generic surface only | Unverified | Outside required cells |
 | Active steering/queue | Cloud v1; SDK absent | Provider API documented | Not exposed by this driver | Descriptor explicitly disables both | No active steering/queue promise | Unsupported in this release | Ordinary follow-up is separate |
 | Ordinary follow-up | Cloud v1 | Documented | Existing Agent/new Run | Stable session identity and refreshed callback | Same task continuation | Controlled same-Agent and governed-yield tests | Required C3 awaits live confirmation of the bounded timing repair |
@@ -321,7 +321,7 @@ the exact inspected 1.0.28 package.
 | Per-run dollar ceiling | Cloud v1 | No enforcement contract | No admitted native cap | Existing budget gates only | Explicit limitation | Unverified | Unsupported |
 | Idle/heartbeat/retry behavior | Cloud v1 | Partial documentation | Stream/recovery policy | Bounded activity | Quiet idle state | Unverified | No idle polling loop claim |
 | Cancel/terminal status | Cloud v1 | Cancellation and terminal API reads observed | Exact Run cancel plus lookup | Unconfirmed termination stays fenced | Durable cancellation | Cleanup observed; native Stop/recovery controls pass | Required active-work C4 unrun |
-| Late callbacks/effects | Paperclip native | Existing authority contract | Expiry/revocation and current actor authority | Fence stopped generation | Stale mutation rejected | Controlled relay/authority checks | C4 still requires bounded live observation |
+| Late callbacks/effects | Orqad native | Existing authority contract | Expiry/revocation and current actor authority | Fence stopped generation | Stale mutation rejected | Controlled relay/authority checks | C4 still requires bounded live observation |
 | Native process/VM cleanup | Cloud v1 | Hosted lifecycle opaque | Delete plus independent exact Agent/Run 404 | No host-PID proof | Exact API absence recorded | Observed after retained campaigns | No physical remote VM cleanup claim |
 | Local relay/stream cleanup | New integration | Exact owned process exit observed | Socket close/expiry | Bounded shutdown and receipt acknowledgment | No lingering owned local work | Packaged/native controls and live cleanup | Required C4 still unrun |
 | Config/command discovery | Cloud v1 | Limited API inventory | Provider-specific | No arbitrary CLI promise | Normal configuration | Unverified | Outside required cells |
@@ -342,7 +342,7 @@ evidence-impact decision before carrying a prior pass forward.
 | C3 Continuation | Follow-up on existing task/session | Same Cloud agent, distinct Cloud run; current instructions/tool grants; visible reply and durable result without duplicate work | Seven failed live campaigns (1/2/3/4/7/9/10) retain original grades. Attempts 5/6/8 stopped at local infrastructure. Sonnet-10 completed the first turn and accounting settlement but failed local authority rotation before a second native create; the cold-handoff repair passes controlled real-boundary checks. The separate stale-response repair passed 60 Cloud cases, including 14 old-driver red controls | Unqualified | Build and freeze the combined candidate, then one bounded Sonnet-11 attempt; no automatic paid retry |
 | C4 Stop | Stop while provider work is actually pending | Cancel exact run; observe provider terminal state; close local resources; later relay calls/replays cannot mutate task; bounded observation recorded | Supporting controlled cancellation and race checks pass; no live active-command Stop has been attempted | Unqualified; live cell unattempted | After C3/full C5 passes, verify real pending command identity before ordinary UI Stop |
 | C5 Replay | Disconnect/reconnect and retention expiry | Resume cursor; stable order; no duplicate effect/reply; expired stream reconciles through known run without a new paid prompt | Failed campaigns retain exact cuts/cursors and ordered unique events. Sonnet-10 recorded one cut, matching-cursor 200 reconnect and 61 unique ordered canonical events, but failed before second-turn admission | Partial transport proof; unqualified | Requires normal two-turn completion on the new frozen candidate |
-| C6 Artifact | Download provider-produced result | Listed relative artifact; safe retrieval; independently verified bytes; usable Paperclip result access after settlement; cleanup recorded | Same Sonnet-2 result as C2; one registered/downloaded artifact, exact 24-byte fixture and MIME verified; SHA-256 `475af2a29ebe3347d92d24efaa58ee6e50a96c1e25297a4410ea12407aa5c1d9`; exact owned Agent and Run each returned 404 after cleanup | Passed on recorded candidate | Keep the original artifact bytes/receipt and repeat if the output path changes |
+| C6 Artifact | Download provider-produced result | Listed relative artifact; safe retrieval; independently verified bytes; usable Orqad result access after settlement; cleanup recorded | Same Sonnet-2 result as C2; one registered/downloaded artifact, exact 24-byte fixture and MIME verified; SHA-256 `475af2a29ebe3347d92d24efaa58ee6e50a96c1e25297a4410ea12407aa5c1d9`; exact owned Agent and Run each returned 404 after cleanup | Passed on recorded candidate | Keep the original artifact bytes/receipt and repeat if the output path changes |
 
 Pre-qualification snapshot total: **3 passed on recorded candidates and 3
 unqualified of 6 required**. See Product PR #18069 Verification for the later
@@ -597,7 +597,7 @@ All three direct controls had one create POST, no cancel or DELETE, no
 mutation retry, no accepted Run identity and no remaining active owned work.
 No Run lookup was fabricated when the provider supplied no Run identity.
 
-These controls show that the failure persists without Paperclip MCP, across
+These controls show that the failure persists without Orqad MCP, across
 both successful authentication schemes, and across Sonnet and the selected
 Mini model. They do not identify an account, repository, entitlement,
 provisioning or service root cause. Read-only account UI inspection showed a
@@ -926,7 +926,7 @@ and Run were independently absent after cleanup.
 
 Campaign 6 (`3050fa41a933`, same Mini model) independently downloaded and verified
 the expected native file. Cursor made no semantic task calls and ended with
-Paperclip requiring review. The ordinary 600-second fixture deadline graded
+Orqad requiring review. The ordinary 600-second fixture deadline graded
 the attempt FAIL; its cleanup matcher passed and exact owned native Agent/Run
 lookups returned 404. File creation/download alone does not pass C2 or C6.
 
@@ -952,7 +952,7 @@ opened and closed successfully: 175 loaded modules remained inside that
 consumer, no vendor request occurred, exit was zero and the owned socket was
 removed. A sandboxed listener attempt failed with EPERM; the unchanged check
 passed with local-listener permission. This is package-boundary proof, not a
-public Paperclip install or a passing live task. Rebuild identity after the
+public Orqad install or a passing live task. Rebuild identity after the
 pending stager repair before carrying it forward.
 
 The Core PR uses fixed fetched master `d30c8f42b842` and independent dependencies.
@@ -1114,7 +1114,7 @@ The clean private Runner candidate tarball contained 1,696 entries and no
 framing, exact synthetic tool input/result, controlled HTTP/SSE terminal lookup,
 confirmed shutdown, socket cleanup and exit zero. Both proxy bundles matched
 source and referenced only Node builtins. This proves that candidate's runtime
-closure, not an ordinary public Paperclip installation or live Cursor work.
+closure, not an ordinary public Orqad installation or live Cursor work.
 
 | Candidate artifact | SHA-256 |
 | --- | --- |

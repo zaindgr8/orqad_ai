@@ -1,4 +1,4 @@
-// Browser product analytics (PostHog) for hosted Paperclip Cloud instances.
+// Browser product analytics (PostHog) for hosted Orqad Cloud instances.
 //
 // The signed-in session hands the board UI a `browserAnalytics` config only
 // when `resolveCloudPostHogConfig` returns a config (cloud managed, project

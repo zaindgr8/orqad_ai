@@ -62,13 +62,13 @@ These are two different features. The pinned 1.5.2 ACP server offers neither.
     `enable-native-swarm` flags, but the 1.5.2 server does not enable it.
 - Google now documents `agy acp` (part of the Antigravity CLI) as the ACP
   route, and says CLI slash commands appear in the client's command menu.
-  Paperclip does not use `agy acp`. Whether `agy acp` offers `/swarm` is not
+  Orqad does not use `agy acp`. Whether `agy acp` offers `/swarm` is not
   verified.
-- Paperclip side: the task prompt is one JSON line, so `/swarm` in a task
+- Orqad side: the task prompt is one JSON line, so `/swarm` in a task
   never starts a prompt line and the slash-command guard does not fire. In a
   local run on Gemini 3.8 Flash (Google sign-in), the agent read `/swarm` as a
   plain request. It hired three new agents and made three subtasks with
-  Paperclip's own tools. No native swarm started. The parent task finished
+  Orqad's own tools. No native swarm started. The parent task finished
   after five successful runs across four agents (about 270k input tokens);
   one verifier run failed with a provider error and its retry passed.
 
@@ -198,7 +198,7 @@ API-key route or Daytona remain NOT RUN, not failed and not passed.
 ### First live tasks (2026-11-23, local, Google sign-in)
 
 Setup: ACP server 1.5.2 (`1.5.2-paperclip.2`), darwin-arm64, a local source
-checkout of Paperclip, Google sign-in connection, model
+checkout of Orqad, Google sign-in connection, model
 `gemini-3.8-flash-low`. A source checkout needed the dev-only "Run tasks in
 this worktree" setting before tasks would start; installed builds do not.
 
@@ -260,7 +260,7 @@ These items were waived by the owner on 2026-11-25 as blockers for the
 1. Install the runtime: `paperclipai runtime setup antigravity`. It downloads
    the pinned 1.5.2 archive, checks it against the registry checksum and
    installs the patched closure for this host (darwin-arm64 or linux-x64).
-2. In Paperclip, add an AI connection for Google Antigravity and choose the
+2. In Orqad, add an AI connection for Google Antigravity and choose the
    Google API key method, paste a Gemini API key and use Test.
 3. On the agent, pick Google Antigravity and choose a model family and thinking
    level. A free-tier key can be admitted but may be refused at prompt time;
@@ -272,7 +272,7 @@ After the 2026-11-25 qualification flip (profile revision `2`), no operator
 candidate grant is needed: ordinary runs and Core's `linux-x64` remote provider
 pack admit Antigravity directly under `providers.antigravity`, and candidate
 grants are rejected. A plugin Runner-task environment (the warm Agent Computer
-in Paperclip Cloud) still requires the Cloud rollout items (SDK credential,
+in Orqad Cloud) still requires the Cloud rollout items (SDK credential,
 plugin/Launcher harness wiring, and ROM pin).
 
 ### Launch integrity follow-up (2026-11-22)
@@ -325,15 +325,15 @@ provider-death fixtures now target the store and per-launch directory layout.
      request, and the agent may hire agents and make subtasks.
   2. Evaluate `agy acp` as the runtime. If it offers `/swarm`, swarm workers
      are sub-conversations inside one native process. Decide how their tool
-     calls, approvals, usage and Stop map to one Paperclip run with one
+     calls, approvals, usage and Stop map to one Orqad run with one
      assignee and one budget.
-  3. Map `/swarm` to Paperclip delegation: subtasks for existing agents, each
+  3. Map `/swarm` to Orqad delegation: subtasks for existing agents, each
      with its own workspace, budget and approvals. Hiring needs a decision.
   Recommendation: option 1 now. Then evaluate option 2 with a paid key, and
   keep option 3 as the cross-agent pattern.
 - Merge and production flip after the PR is green.
 - Disposition of community PR #21121 (separate legacy-style adapter).
-- Plugin Runner-task environments. Paperclip Cloud's warm Agent Computer runs
+- Plugin Runner-task environments. Orqad Cloud's warm Agent Computer runs
   agents only as plugin Runner tasks, and that path has no Antigravity launch:
   the plugin task credential contract has no Gemini API key type, the plugin
   prepares the provider launch without a candidate grant (so a pending profile
@@ -359,17 +359,17 @@ What exists:
   Gemini API key (no auto mode), an unpinned platform, extra tool servers.
 - **Driver.** `antigravity-swarm-*.ts` in the Runner. In place of the registry
   patch receipt it verifies identity and version, the instruction channel, the
-  task folder as `cwd`, Paperclip's bridge as the only MCP server, `auto` mode
+  task folder as `cwd`, Orqad's bridge as the only MCP server, `auto` mode
   and the exact model by read-back, and fails closed on any later change. One
-  fresh session per run; at most one swarm per run; Paperclip delegation tools
+  fresh session per run; at most one swarm per run; Orqad delegation tools
   are removed from the bridge for the swarm turn.
 - **Governance.** Helpers act in Antigravity's `auto` mode. The driver stops
   the swarm on any visible change outside the task folder (file tools and shell
   write targets, with `..`, `~`, `$HOME` and symlinks resolved), refuses every
-  permission prompt except Paperclip's own tools, and shows what changed in the
+  permission prompt except Orqad's own tools, and shows what changed in the
   task folder. It does not settle on the first `end_turn` while helpers may run.
-- **Not confined by Paperclip.** Helper tool calls never reach the client, and
-  Paperclip's local process sandbox (`adapter-utils/local-process-sandbox.ts`,
+- **Not confined by Orqad.** Helper tool calls never reach the client, and
+  Orqad's local process sandbox (`adapter-utils/local-process-sandbox.ts`,
   used only by the classic Claude and Codex local adapters) does not wrap Runner
   harnesses on macOS or Linux. Helper shell commands can therefore write outside
   the task folder wherever the CLI's own sandbox allows (workspace plus temp
@@ -378,23 +378,23 @@ What exists:
 - **Agent instructions (owner decision, 2026-11-25).** A swarm turn carries
   the agent's own instructions, composed exactly as for an ordinary
   Antigravity turn (the hand-in values follow the instruction entry, so the
-  prompt stays retargetable), then Paperclip's swarm rules. The rules state
+  prompt stays retargetable), then Orqad's swarm rules. The rules state
   that they take precedence, that the agent's instructions cannot widen the
-  Paperclip tools offered or Paperclip's permission decisions, and that helpers
+  Orqad tools offered or Orqad's permission decisions, and that helpers
   must keep their work inside the task folder. #22733 had left the instructions out;
   the owner reviewed that risk and chose to carry them. Enforced in code
-  whatever the prompt says: only Paperclip's own tools are approved and every
+  whatever the prompt says: only Orqad's own tools are approved and every
   other permission request is refused, delegation tools are removed from the
   bridge, no other tool server is accepted, a helper given its own copy of the
   folder or a visible outside change stops the swarm, and a changed model,
-  thinking level or mode fails the run. Not enforced by Paperclip: helper
-  shell commands (see "Not confined by Paperclip" below). Prompt-only: the
+  thinking level or mode fails the run. Not enforced by Orqad: helper
+  shell commands (see "Not confined by Orqad" below). Prompt-only: the
   precedence statement itself, keeping helper work inside the task folder, handing in once, naming files by task-folder
   path, and not mentioning the rules. Residual
   risk: an agent that can edit its own instructions can influence what its
   swarm helpers do inside the task folder.
 - **Credentials.** On macOS the CLI uses its own Google sign-in from the login
-  keychain (the real HOME), not Paperclip's stored Google connection. CLI state
+  keychain (the real HOME), not Orqad's stored Google connection. CLI state
   lives in a private `--gemini-dir`. Terms: a legal read of the consumer terms'
   third-party-tool clause is pending.
 - **Usage.** One total from the coordinator, labelled as including the helpers.
@@ -404,14 +404,14 @@ What exists:
 
 Setup: a local instance from the swarm branch, a Google sign-in connection, an
 Antigravity agent on `gemini-3.8-flash-low`, `paperclipai runtime setup
-antigravity-cli` run as the Paperclip user, the Antigravity CLI signed in on
+antigravity-cli` run as the Orqad user, the Antigravity CLI signed in on
 this computer, and the experimental flag on. Then, on a task for that agent:
 
 1. `/swarm two helpers: one writes a.txt containing A, one writes b.txt
    containing B; a verifier checks both`: native swarm, both files in the task
    folder, task Done, activity log names the swarm.
 2. The same, then Stop mid-swarm: run cancelled, no `agy` process left.
-3. The same, then kill the `agy` process mid-swarm: Paperclip recovers on its
+3. The same, then kill the `agy` process mid-swarm: Orqad recovers on its
    own with a fresh swarm in the same folder (at most three attempts per
    request); nothing posted twice. Retry starts one when recovery has stopped.
 4. An ordinary follow-up comment after a swarm: runs normally (fresh session).
@@ -427,7 +427,7 @@ this computer, and the experimental flag on. Then, on a task for that agent:
 | 3. Kill the CLI process mid-swarm (Flash) | Passed: recovered automatically with a fresh swarm, Done. Gaps: no usage recorded for the killed run, and the failure text asked for Retry while recovery continued on its own (both fixed in this pull request) |
 | 4. Ordinary follow-up after a swarm | Passed: 41 s (Flash), 105 s (Neon). A completed swarm was not run again (checked 10 minutes later) |
 | Refusals with the flag on | Passed: an empty request, Plan mode and Ask mode answer 422 in plain words and post nothing; a quoted `/swarm` runs as ordinary text |
-| Thread text | Gaps found and fixed in this pull request: the CLI's terminal hint ("Run /swarm board …") and a stray "." reached the thread; replies linked task-folder files by absolute local `file://` path (also on ordinary Antigravity runs); the coordinator named Paperclip's swarm rules. The settings receipt now reaches the run record as a provider notice |
+| Thread text | Gaps found and fixed in this pull request: the CLI's terminal hint ("Run /swarm board …") and a stray "." reached the thread; replies linked task-folder files by absolute local `file://` path (also on ordinary Antigravity runs); the coordinator named Orqad's swarm rules. The settings receipt now reaches the run record as a provider notice |
 | 5. Flag off | NOT RUN live (unit tests only) |
 
 Not proven live: Stop or kill on a Neon swarm; pressing Retry on a swarm
@@ -446,7 +446,7 @@ Google subscription sign-in.
 | --- | --- |
 | Usage on Stop (Flash) | Passed live: the stopped run recorded 36,910 in / 869 out tokens |
 | Usage on a killed CLI | Still 0 live: CLI 1.5.15 streams no token counts during a swarm prompt and reports them only when the turn ends, so a killed run has nothing to keep. Documented; not estimated |
-| Kill text and automatic recovery | Passed live: the failure says the CLI exited and files stay in the task folder, with no Retry; Paperclip recovered with a fresh swarm and the task finished |
+| Kill text and automatic recovery | Passed live: the failure says the CLI exited and files stay in the task folder, with no Retry; Orqad recovered with a fresh swarm and the task finished |
 | Settings receipt in the run record | Passed live: one provider notice with requested and confirmed model, thinking level, mode, channel, CLI version and account match |
 | Thread text | Passed live: no terminal hint, no stray ".", no local paths or `file://` links, no mention of the swarm rules |
 | Helper processes after a killed CLI | Gap found live: helper shell commands lead their own process groups, outlived the killed CLI by about 14 s, one wrote a file 14 s after the kill, and the failure was recorded only when they exited (they held the CLI's output pipe). Fixed in a later pull request: the swarm records every process the CLI starts and stops them all before a failed or stopped turn is reported and on shutdown, and a lost CLI is detected on exit. Proven with the fake CLI (kill, Stop, shutdown; an unrelated process survives); live proof pending |

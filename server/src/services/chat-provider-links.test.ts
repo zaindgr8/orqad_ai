@@ -28,7 +28,7 @@ describe("chat provider conversation links", () => {
         providerMessageId: "99",
       }),
     ).toBe(
-      "https://github.com/paperclipai/paperclip/issues/42#issuecomment-99",
+      "https://github.com/zaindgr8/orqad_ai/issues/42#issuecomment-99",
     );
     expect(
       chatProviderConversationUrl({
@@ -36,14 +36,14 @@ describe("chat provider conversation links", () => {
         threadId: "github:paperclipai/paperclip:43",
         providerMessageId: "100",
       }),
-    ).toBe("https://github.com/paperclipai/paperclip/pull/43#issuecomment-100");
+    ).toBe("https://github.com/zaindgr8/orqad_ai/pull/43#issuecomment-100");
     expect(
       chatProviderConversationUrl({
         provider: "github",
         threadId: "github:paperclipai/paperclip:43:rc:101",
         providerMessageId: "102",
       }),
-    ).toBe("https://github.com/paperclipai/paperclip/pull/43#discussion_r101");
+    ).toBe("https://github.com/zaindgr8/orqad_ai/pull/43#discussion_r101");
   });
 
   it("links Teams channel threads and chats using verified activity IDs", () => {

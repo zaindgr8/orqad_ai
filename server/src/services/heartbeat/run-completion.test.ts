@@ -908,7 +908,7 @@ describe.skipIf(!support.supported && !process.env.PAPERCLIP_TEST_DATABASE_URL)(
   // Staging incident shape: a server restart reattached a remote native runner whose turn was
   // still in flight. A storage outage then failed the reattachment, restart
   // recovery kept the workspace under a no-replay hold, and the run reported
-  // "Paperclip will retry automatically when storage is back" with no storage
+  // "Orqad will retry automatically when storage is back" with no storage
   // wait scheduled. The task sat blocked for 15 hours behind a false promise.
   it.each([
     ["an outage", "ServiceUnavailable", 503, STORAGE_UNAVAILABLE_HELD_MESSAGE],
@@ -1149,7 +1149,7 @@ describe.skipIf(!support.supported && !process.env.PAPERCLIP_TEST_DATABASE_URL)(
   it("settles a refused /swarm as its own failure that nothing retries automatically", async () => {
     const f = await fixture();
     const refusal = new PaperclipRunnerProviderProfileError("antigravity_swarm_unavailable",
-      "The swarm did not finish after three attempts, so Paperclip stopped retrying it. Send /swarm again to start a new one.");
+      "The swarm did not finish after three attempts, so Orqad stopped retrying it. Send /swarm again to start a new one.");
     await f.completion.failRun(f.failure(refusal));
     expect(await read(f.run.id)).toMatchObject({ status: "failed", errorCode: "antigravity_swarm_unavailable", error: refusal.message });
     expect(f.deps.scheduleBoundedRetryForRun).not.toHaveBeenCalled();
@@ -1207,7 +1207,7 @@ describe.skipIf(!support.supported && !process.env.PAPERCLIP_TEST_DATABASE_URL)(
     expect((await read(f.run.id))?.errorCode).toBe("setup_failed");
   });
 
-  it("keeps a full disk on the Paperclip host out of the sandbox disk code", async () => {
+  it("keeps a full disk on the Orqad host out of the sandbox disk code", async () => {
     const f = await fixture();
     await f.completion.failRunSetup(f.setup(Object.assign(new Error("ENOSPC: no space left on device, write"), { code: "ENOSPC" })));
     expect((await read(f.run.id))?.errorCode).not.toBe("sandbox_disk_full");
@@ -1470,7 +1470,7 @@ describe.skipIf(!support.supported && !process.env.PAPERCLIP_TEST_DATABASE_URL)(
     const resume = new ReusableSandboxResumeError({ provider: "daytona", providerLeaseId: "lease-1", cause: providerError });
     // The orchestrator wraps the runtime error, exactly as staging recorded it.
     const wrapped = new EnvironmentRunError("lease_acquire_failed",
-      `Failed to acquire lease for environment "Paperclip Sandbox" (sandbox): ${resume.message}`, { cause: resume });
+      `Failed to acquire lease for environment "Orqad Sandbox" (sandbox): ${resume.message}`, { cause: resume });
     const error = scenario === "untrusted" ? new Error(wrapped.message) : wrapped;
     f.deps.scheduleBoundedRetryForRun.mockResolvedValueOnce({ outcome: "not_scheduled", reason: "Fixture scheduler boundary", issueId: null });
     await f.completion.failRunSetup(f.setup(error, scenario === "started"));
@@ -1513,7 +1513,7 @@ describe.skipIf(!support.supported && !process.env.PAPERCLIP_TEST_DATABASE_URL)(
     const orchestrator = environmentRunOrchestrator(db, { environmentRuntime: {
       acquireRunLease: async () => { throw refusal; },
     } as never });
-    return orchestrator.acquireLease({ companyId: randomUUID(), environment: { id: randomUUID(), name: "Paperclip Sandbox", driver: "sandbox" } as never,
+    return orchestrator.acquireLease({ companyId: randomUUID(), environment: { id: randomUUID(), name: "Orqad Sandbox", driver: "sandbox" } as never,
       issueId: null, agentId: randomUUID(), heartbeatRunId: randomUUID(), persistedExecutionWorkspace: null,
       executionWorkspaceSettings: null, adapterType: null }).then(() => { throw new Error("expected a refusal"); }, (error: unknown) => error);
   };
@@ -1894,7 +1894,7 @@ describe.skipIf(!support.supported && !process.env.PAPERCLIP_TEST_DATABASE_URL)(
     const refusal = new PluginWorkerUnavailableError({ pluginId: "plugin-1", workerStatus: null,
       message: 'Sandbox provider "daytona" is installed via plugin "paperclip.daytona-sandbox-provider", but its worker is not running.' });
     const wrapped = new EnvironmentRunError("lease_acquire_failed",
-      `Failed to acquire lease for environment "Paperclip Sandbox" (sandbox): ${refusal.message}`, { cause: refusal });
+      `Failed to acquire lease for environment "Orqad Sandbox" (sandbox): ${refusal.message}`, { cause: refusal });
     f.deps.scheduleBoundedRetryForRun.mockResolvedValueOnce({ outcome: "not_scheduled", reason: "Fixture scheduler boundary", issueId: null });
     await f.completion.failRunSetup(f.setup(wrapped));
     expect(await read(f.run.id)).toMatchObject({ status: "failed", errorCode: "plugin_worker_unavailable",

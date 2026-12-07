@@ -65,7 +65,7 @@ async function fixture(behavior: "accept" | "missing" | "mismatch" | "question" 
           if(m.method==='initialize') send({id:m.id,result:{protocolVersion:1,agentInfo:{name:'antigravity-acp',version:'1.5.19'},
             agentCapabilities:{loadSession:true,_meta:{antigravity:{paperclipAdmission:1}}},authMethods:[]}});
           else if(${JSON.stringify(behavior)}==='reload-refused'&&m.method==='session/load') send({id:m.id,error:{code:-32602,
-            message:'Paperclip admission: managed reload requires a fresh exact content acknowledgment',data:{paperclipAdmission:'refused'}}});
+            message:'Orqad admission: managed reload requires a fresh exact content acknowledgment',data:{paperclipAdmission:'refused'}}});
           else if(['session/new','session/load','session/resume','session/set_config_option','session/set_model'].includes(m.method)) {
             const a={...m.params._meta.antigravity.paperclipAdmission,...(${JSON.stringify(behavior)}==='reload-mismatch'&&m.method==='session/load'?{digest:'sha256:'+'0'.repeat(64)}:{})};
             const model=${JSON.stringify(behavior)}==='mismatch'?'fallback':a.model;

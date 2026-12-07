@@ -135,7 +135,7 @@ describeEmbeddedPostgres("retrying an unconfirmed Google access removal", () => 
     let queuedDuringCall = 0;
     fixture.connector.revoke.mockImplementationOnce(async () => {
       queuedDuringCall = (await db.select().from(googlePendingRevocations)).length;
-      throw new PaperclipCloudConnectorError("Paperclip Cloud connector is unavailable", "CONNECTOR_UNAVAILABLE");
+      throw new PaperclipCloudConnectorError("Orqad Cloud connector is unavailable", "CONNECTOR_UNAVAILABLE");
     });
 
     await request(fixture.app).delete(`/api/tool-connections/${fixture.connectionId}/grants/${fixture.grant.id}`);

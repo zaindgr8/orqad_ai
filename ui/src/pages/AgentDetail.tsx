@@ -80,7 +80,8 @@ import { AuditFeed } from "./audit/AuditFeed";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import {
-  Paperclip,
+  ListTodo,
+  SquarePen,
   CheckCircle2,
   XCircle,
   Clock,
@@ -903,7 +904,7 @@ export function AgentDetail() {
           companyId={resolvedCompanyId}
           assignLabel="New task"
           size="default"
-          assignIcon={Paperclip}
+          assignIcon={SquarePen}
           showChat
           showStatus={false}
           workActionsInMenu
@@ -1511,7 +1512,7 @@ export function AgentOverview({
                     className="flex w-full items-center gap-3 px-4 py-4 text-left text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:bg-muted focus-visible:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
                     onClick={() => openNewIssue({ title, assigneeAgentId: agent.id })}
                   >
-                    <Paperclip className="size-4 shrink-0" aria-hidden />
+                    <ListTodo className="size-4 shrink-0" aria-hidden />
                     <span className="min-w-0 flex-1">{title}</span>
                     <ChevronRight className="size-4 shrink-0" aria-hidden />
                   </button>

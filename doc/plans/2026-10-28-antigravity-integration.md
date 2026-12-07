@@ -8,10 +8,10 @@ merge, deployment, and migration of existing agents are outside this request.
 
 ## User outcome and release contract
 
-An operator selects Google Antigravity in native Paperclip Runner, binds an
+An operator selects Google Antigravity in native Orqad Runner, binds an
 authorized Google runtime account, selects an exact model, and assigns an ordinary
 task. The task produces independently verified files/artifacts, settles through
-Paperclip, and can be stopped with physical process cleanup.
+Orqad, and can be stopped with physical process cleanup.
 
 - Transport: Google's official Antigravity ACP server through the existing ACPX
   harness driver. The standalone `agy` print protocol is a separate interface.
@@ -46,7 +46,7 @@ Paperclip, and can be stopped with physical process cleanup.
 
 Provider translation, native metadata, question semantics, auth-home settings,
 and executable verification belong under the Antigravity provider boundary.
-The existing Runner owns supervision/PRP/replay; Paperclip retains company,
+The existing Runner owns supervision/PRP/replay; Orqad retains company,
 credential, permission, budget, result, and task-state authority.
 
 - Integration owner: Runner profile/contracts, sidecar/Rust admission, CLI wiring,

@@ -113,7 +113,7 @@ export async function resolveAntigravityCliLaunch(options: AntigravityCliLaunchO
       const distributionRoot = antigravityCliRuntimeCachePath(pin.closureSha256, platform, architecture, options.home);
       if (!directoryExists(distributionRoot)) {
         throw new AntigravityCliRuntimeError("ANTIGRAVITY_CLI_RUNTIME_MISSING",
-          `The Antigravity CLI ${ANTIGRAVITY_CLI_DISTRIBUTION.version} is not installed on this host. Run ${SETUP_COMMAND} as the user that runs Paperclip.`);
+          `The Antigravity CLI ${ANTIGRAVITY_CLI_DISTRIBUTION.version} is not installed on this host. Run ${SETUP_COMMAND} as the user that runs Orqad.`);
       }
       spec = {
         distributionRoot, manifestPath: join(distributionRoot, ANTIGRAVITY_CLI_CLOSURE_MANIFEST), expectedClosureSha256: pin.closureSha256,

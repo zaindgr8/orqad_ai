@@ -15,7 +15,7 @@ plane**. Nothing needs to run on our side:
 2. At call time, the control plane uses that connection's identity to get a
    one-hour AWS bearer token, and calls AWS's hosted
    **AWS MCP Server** through the existing remote MCP gateway.
-3. IAM decides what is allowed, CloudTrail records it, and Paperclip's
+3. IAM decides what is allowed, CloudTrail records it, and Orqad's
    gateway applies agent policy and logs every call.
 
 Every piece is AWS-owned and documented for automated agents. We add no
@@ -58,7 +58,7 @@ What option A gives up compared with the proxy, and how we cover it:
 - **Proxy `--read-only`** (hides tools that write): our gateway already
   classifies tools by reviewed risk. We can also mint read-only tokens through
   an IAM session policy (below), which is stronger because AWS enforces it.
-- **Switching between accounts in one session**: one Paperclip connection is
+- **Switching between accounts in one session**: one Orqad connection is
   one AWS account and role. Companies with several accounts add several
   connections.
 - **Default region metadata**: the proxy injects `AWS_REGION` into requests.
@@ -90,8 +90,8 @@ interface CredentialMinter {
   call once. An authentication failure means the provider didn't execute the
   call, so the retry is safe.
 - **Mint failure** (role deleted, trust changed) marks the connection's health
-  with a plain-language reason ("Paperclip can no longer use the AWS role. Check
-  that it still trusts Paperclip.") and never shows raw AWS errors to end
+  with a plain-language reason ("Orqad can no longer use the AWS role. Check
+  that it still trusts Orqad.") and never shows raw AWS errors to end
   users.
 - **Restarts and deploys**: the cache is memory-only, so the next call after a
   restart simply mints again. There is nothing to recover and no Retry.
@@ -110,7 +110,7 @@ setup.
 federation, the same mechanism GitHub Actions, GitLab and Vercel use to reach
 AWS.
 
-- *Once per company:* Paperclip publishes the company's issuer
+- *Once per company:* Orqad publishes the company's issuer
   `https://<instance>/oidc/companies/<companyId>`. Its discovery document is
   at `<issuer>/.well-known/openid-configuration` and its public key set at
   `<issuer>/jwks.json` (see
@@ -126,9 +126,9 @@ AWS.
     connection (for example `connection:<id>`) and `aud` equals
     `sts.amazonaws.com`.
 - *At call time:*
-  1. Paperclip signs a 5-minute JWT: issuer is the company's issuer URL,
+  1. Orqad signs a 5-minute JWT: issuer is the company's issuer URL,
      `sub` is the connection, `aud` is `sts.amazonaws.com`.
-  2. Paperclip calls `AssumeRoleWithWebIdentity`. That call needs no AWS
+  2. Orqad calls `AssumeRoleWithWebIdentity`. That call needs no AWS
      credentials at all; the signed JWT is the proof.
   3. AWS checks the signature against the public keys at the company's
      issuer, then returns one-hour role credentials.
@@ -136,7 +136,7 @@ AWS.
   - The instance does not have to run on AWS. It only has to serve those two
     URLs over HTTPS with a publicly trusted certificate, reachable from the
     internet.
-  - Paperclip Cloud instances qualify. Local, private-network or Tailscale-only
+  - Orqad Cloud instances qualify. Local, private-network or Tailscale-only
     instances don't, and use method 2.
   - The issuer URL must stay stable. Changing an instance's domain breaks
     existing trusts until the customer updates the identity provider.
@@ -219,7 +219,7 @@ need the CLI is option D, which is a later opt-in.
   policy.
 - Every call goes through the gateway: activity log, timeouts, redaction.
   CloudTrail on the customer side shows the session name, so customers can see
-  which Paperclip connection acted.
+  which Orqad connection acted.
 
 ### 4. Setup experience
 
@@ -253,22 +253,22 @@ test it. Verify it when the personal-grant method is built.
 
 | # | Deliverable | Proof |
 |---|---|---|
-| 0 | **Done 2026-11-18. Results are in "Spike findings".** Verified: AWS accepts a JWT from a tunnelled Paperclip issuer; connection isolation; the token exchange; tool listing; reads and writes through `aws___run_script`; read-only session policies through `AssumeRoleWithWebIdentity` and `GetFederationToken`; the region is passed per call; timings. Resolved: the server offers no `aws___call_aws`. **Not tested, deferred:** DCR OAuth sign-in as a person, and `AssumeRole` from an access key. | Findings recorded in this doc |
+| 0 | **Done 2026-11-18. Results are in "Spike findings".** Verified: AWS accepts a JWT from a tunnelled Orqad issuer; connection isolation; the token exchange; tool listing; reads and writes through `aws___run_script`; read-only session policies through `AssumeRoleWithWebIdentity` and `GetFederationToken`; the region is passed per call; timings. Resolved: the server offers no `aws___call_aws`. **Not tested, deferred:** DCR OAuth sign-in as a person, and `AssumeRole` from an access key. | Findings recorded in this doc |
 | 1 | **Built.** Methods can declare `credentialMinter`. The gateway and health checks mint the `Authorization` header at call time and share one in-memory cache per connection and grant. A 401 mints again without replaying the call. AWS errors map to plain health reasons. See `doc/connections/AWS.md`. | Red/green unit and integration tests; a real-AWS run of the integrated path |
 | 1b | **Built** (paperclipai/paperclip#22083). Per-company workload-identity issuer (`/oidc/companies/<companyId>`): signing key stored in the database, encrypted with the vault master key; discovery and JWKS routes, key rotation, JWT signing for a connection. | Red/green tests; AWS accepted its tokens in the spike and in the integrated run |
 | 2 | **Built.** The AWS minter (role and access key), the app definition behind `enableAwsConnector`, reviewed tools, artwork, and `doc/connections/AWS.md` (paperclipai/paperclip#22195). A guided setup screen: save a draft, show the issuer, subject and trust policy, offer a per-connection CloudFormation template (validated by AWS), then test the same draft. | Real-AWS run: both methods listed 8 tools; a read succeeded and AWS refused a write. Browser check of the setup screen |
-| 3 | Paperclip Cloud staging verification. | An AWS task completed on a staging stack |
+| 3 | Orqad Cloud staging verification. | An AWS task completed on a staging stack |
 | Later | Option D (sandbox credentials for Terraform/CDK). Further minters as connectors need them, such as GCP service-account impersonation or Azure client credentials. Each needs its own check of what the provider supports. | Separate plans |
 
 ## Spike findings (2026-11-18)
 
-The spike ran against the Paperclip dev AWS account (`paperclip-dev` profile).
+The spike ran against the Orqad dev AWS account (`paperclip-dev` profile).
 It used the merged issuer code (paperclipai/paperclip#22083) served over a
 temporary public HTTPS tunnel. All spike resources were deleted afterwards.
 
 | Check | Result |
 |---|---|
-| AWS accepts a Paperclip-signed connection token (`AssumeRoleWithWebIdentity`) | Yes. The role session appears as `assumed-role/<role>/<session name>`. |
+| AWS accepts a Orqad-signed connection token (`AssumeRoleWithWebIdentity`) | Yes. The role session appears as `assumed-role/<role>/<session name>`. |
 | Another connection's token assumes this connection's role | No: `AccessDenied`. The `sub` condition isolates connections. |
 | Role credentials to an AWS MCP bearer token (`CreateOAuth2TokenWithIAM`, `client_credentials`, resource `aws-mcp.amazonaws.com`) | Yes. The token lasts 3,599 seconds and has no refresh token. |
 | MCP `initialize` and `tools/list` with that bearer | Yes. 8 tools. Writes: `aws___run_script`, `aws___get_presigned_url`. Reads: `aws___search_documentation`, `aws___read_documentation`, `aws___retrieve_skill`, `aws___list_regions`, `aws___get_regional_availability`, `aws___get_tasks`. **No `aws___call_aws`.** |
@@ -278,7 +278,7 @@ temporary public HTTPS tunnel. All spike resources were deleted afterwards.
 | Read-only session policy with only `ReadOnlyAccess` | The token exchange fails: `signin:CreateOAuth2Token` is not allowed. Add `AWSMCPSignInOAuthAccessPolicy` too. |
 | Access-key method: the key directly, then the token exchange | Yes |
 | Access-key method: `GetFederationToken` with read-only session policies, then the token exchange | Yes |
-| Paperclip Cloud front door forwards the issuer paths | Yes, after the Paperclip Cloud gateway added `GET`/`HEAD` on these two paths for a lowercase company UUID to its anonymous allowlist (2026-11-18). Staging returns the app's 404 for a company without a key, and other `/oidc` paths still get 401. |
+| Orqad Cloud front door forwards the issuer paths | Yes, after the Orqad Cloud gateway added `GET`/`HEAD` on these two paths for a lowercase company UUID to its anonymous allowlist (2026-11-18). Staging returns the app's 404 for a company without a key, and other `/oidc` paths still get 401. |
 
 Timings (ms, from a laptop to us-east-1):
 

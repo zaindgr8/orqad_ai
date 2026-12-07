@@ -147,7 +147,7 @@ export function agentHarnessVerificationService(db: Db, manager: PluginWorkerMan
         { ...context, consumerType: "environment", consumerId: environmentId });
       config = { ...config, env: { ...resolved.env, ...parseObject(config.env) } };
     }
-    // Cloud starter-trial agents use Paperclip Cloud's server-proxied OpenRouter
+    // Cloud starter-trial agents use Orqad Cloud's server-proxied OpenRouter
     // starter key instead of a user AI connection. Verify eligibility, active
     // starter key availability, and model restriction without spending tokens or
     // requiring a user-managed AI connection.

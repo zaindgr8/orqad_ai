@@ -231,7 +231,7 @@ export class NativeSessionCleanupQuarantinedError extends Error {
 
   constructor() {
     super(
-      "native_session_cleanup_quarantined: the previous session is still shutting down; Paperclip finishes the cleanup automatically and the saved work is kept.",
+      "native_session_cleanup_quarantined: the previous session is still shutting down; Orqad finishes the cleanup automatically and the saved work is kept.",
     );
     this.name = "NativeSessionCleanupQuarantinedError";
   }
@@ -262,7 +262,7 @@ export interface NativeSession {
      * submitting `message`. Only for a resumed session with prior context.
      */
     compact?: true;
-    /** Last context occupancy Paperclip recorded before a compaction turn. */
+    /** Last context occupancy Orqad recorded before a compaction turn. */
     contextTokensBefore?: number;
   }): Promise<{
     turnId: string;

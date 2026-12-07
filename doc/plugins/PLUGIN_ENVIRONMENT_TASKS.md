@@ -616,7 +616,7 @@ back to reading remote paths on the server. Existing artifact uploads are unchan
 
 A task driver (`kind: "environment_driver"` with `supportsTasks: true`) lists
 the adapters it runs in `supportedAdapters`. Support is all or nothing: a listed
-adapter that has a Paperclip sign-in (Claude, Codex and Grok today) must also be
+adapter that has a Orqad sign-in (Claude, Codex and Grok today) must also be
 signed in on the driver, so the manifest must declare `supportsLoginPty` and
 `creationOperationVersion: 1`. Core checks the running worker for every method
 each listed adapter needs: `environmentTask`, `environmentAcquireLease` and

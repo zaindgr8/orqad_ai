@@ -304,7 +304,7 @@ describe("automatic retained workspace recovery", () => {
     const f = await seed();
     const pluginId = f.lease.metadata!.pluginId as string;
     const manifest: typeof plugins.$inferInsert.manifestJson = { id: `fixture.export-cwd.${pluginId}`, apiVersion: 1, version: "1.0.0",
-      displayName: "Fixture export provider", description: "Records provider boundary calls", author: "Paperclip",
+      displayName: "Fixture export provider", description: "Records provider boundary calls", author: "Orqad",
       categories: ["automation"], capabilities: ["environment.drivers.register"], entrypoints: { worker: "dist/worker.js" },
       environmentDrivers: [{ driverKey: "daytona", kind: "sandbox_provider", displayName: "Fixture", configSchema: { type: "object" } }] };
     await db.insert(plugins).values({ id: pluginId, pluginKey: manifest.id,

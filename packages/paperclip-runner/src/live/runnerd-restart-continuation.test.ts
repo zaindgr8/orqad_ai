@@ -211,7 +211,7 @@ it("starts a new turn when the restored runner reports a lost turn the checkpoin
 }, 40_000);
 
 it("finalizes the durable proposed result when the runner and provider die before the turn terminal", async () => {
-  // The provider proposed a complete result and Paperclip durably recorded it.
+  // The provider proposed a complete result and Orqad durably recorded it.
   // Both processes were then killed before the provider turn ended. The
   // restored runner recovers that turn's authoritative result: recovery must
   // finalize it instead of failing reconciliation or re-running the task.

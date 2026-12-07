@@ -23,7 +23,7 @@ function config() {
   };
 }
 
-describe("Paperclip Cloud Google grant revocation", () => {
+describe("Orqad Cloud Google grant revocation", () => {
   function decodeClaims(request: string) {
     return JSON.parse(Buffer.from(request.split(".")[1]!, "base64url").toString("utf8"));
   }

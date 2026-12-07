@@ -9,7 +9,7 @@ const workspace = join(root, "task");
 const home = join(root, "home");
 mkdirSync(workspace); mkdirSync(home);
 symlinkSync(home, join(workspace, "to-home"));
-// The CLI's private --gemini-dir for this run, as Paperclip lays it out (<agent home>/antigravity-cli).
+// The CLI's private --gemini-dir for this run, as Orqad lays it out (<agent home>/antigravity-cli).
 const stateDirectory = join(root, "agent-home", "antigravity-cli");
 const SESSION = "9c3e4522-32a6-436f-94dd-427b32a6d896";
 mkdirSync(join(stateDirectory, "antigravity-cli", "brain", SESSION), { recursive: true });

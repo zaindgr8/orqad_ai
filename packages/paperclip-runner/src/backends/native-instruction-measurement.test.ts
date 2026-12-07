@@ -17,8 +17,8 @@ import { nativeSystemInstructions, nativeTaskConstraints } from "./runtime-conte
 import { createRunnerdNativeSessionBackend } from "./codex-native-backend.js";
 import { inspectNativeCompletionSourceMetadata } from "../../../../tests/runner-e2e/native-completion-git-source.mjs";
 
-// This captures Paperclip's real runnerd RPC boundary with a scripted transport.
-// It measures complete Paperclip-supplied instruction/tool/message projections,
+// This captures Orqad's real runnerd RPC boundary with a scripted transport.
+// It measures complete Orqad-supplied instruction/tool/message projections,
 // not provider-owned stock prompts, tokenization, billing or model behavior.
 const tools = PAPERCLIP_SEMANTIC_ACTION_CATALOG
   .filter(tool => tool.placement === "always")
@@ -117,7 +117,7 @@ describe("native instruction payload measurement", () => {
         const turn = captured.calls.find(call => call.method === "turn/start")!.params;
         const instructions = setup.developerInstructions ?? setup.baseInstructions;
         expect(instructions).toContain(PAPERCLIP_EXECUTION_PROMPT);
-        expect(instructions).toContain("You are an agent in a Paperclip company.");
+        expect(instructions).toContain("You are an agent in a Orqad company.");
         const deliveredTools = setup.dynamicTools as Array<{ name: string; description: string }>;
         expect(deliveredTools.filter(tool => tool.name === "paperclip_finish")).toEqual([
           expect.objectContaining({ description: PRP_COMPLETION_TOOL_DESCRIPTION }),
@@ -236,7 +236,7 @@ afterAll(() => {
     sourceMetadata: source.sourceMetadata,
     sourceHashes: Object.fromEntries(sourcePaths.map(file => [file.split("/").at(-1)!, sha256(readFileSync(new URL(file, repositoryRoot)))])),
     fixtureSha256: sha256(readFileSync(new URL(import.meta.url))),
-    boundary: "scripted runnerd RPC; complete Paperclip instructions, fixture core tool schemas and turn input",
+    boundary: "scripted runnerd RPC; complete Orqad instructions, fixture core tool schemas and turn input",
     providerCalls: 0, tokenCount: null, vendorStockPrompt: "unavailable", modelBehavior: "not_measured",
     receipts, directOpenCodeReceipts,
   }, null, 2)}\n`);

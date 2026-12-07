@@ -1,15 +1,15 @@
-# Plan 02: `issues.scope` Visibility Unification & Channels in Paperclip
+# Plan 02: `issues.scope` Visibility Unification & Channels in Orqad
 
 **Part of:** [2026-11-30-headless-paperclip-master-plan.md](./2026-11-30-headless-paperclip-master-plan.md)  
 **Sibling spec:** [2026-11-30-queues-leases-and-concurrency.md](./2026-11-30-queues-leases-and-concurrency.md)
 
 ---
 
-## 1. The Missing Piece in Paperclip Today
+## 1. The Missing Piece in Orqad Today
 
-Paperclip already models **Issues (`issues`)** and **Messages (`issue_comments`)** extraordinarily well: every issue has a human-readable identifier (`PAP-142`), Markdown root + comments, attachments, labels, documents, work products, privacy ACLs, and structured interaction cards. Furthermore, **unassigned issues (`assignee_agent_id IS NULL`) already trigger zero runtime machinery** ([assigned-work-sweep.ts](../../server/src/services/recovery/assigned-work-sweep.ts#L494-L538), `idle-retry-schedule.ts`, `issue-monitors.ts`).
+Orqad already models **Issues (`issues`)** and **Messages (`issue_comments`)** extraordinarily well: every issue has a human-readable identifier (`PAP-142`), Markdown root + comments, attachments, labels, documents, work products, privacy ACLs, and structured interaction cards. Furthermore, **unassigned issues (`assignee_agent_id IS NULL`) already trigger zero runtime machinery** ([assigned-work-sweep.ts](../../server/src/services/recovery/assigned-work-sweep.ts#L494-L538), `idle-retry-schedule.ts`, `issue-monitors.ts`).
 
-What Paperclip **lacks** today is:
+What Orqad **lacks** today is:
 1. **A single, clean surface-visibility abstraction (`issues.scope`)** so Agent Chats, Channel discussions/queues, and Agent-managed subtasks stop relying on scattered special-case filters (`isNull(conversationAgentId)`, `nonIdleSlackIssueCondition()`, `nonPluginOperationIssueCondition()`, `isAgentCreatedIssue()`) to avoid polluting the human's main **Tasks** list.
 2. **A lazy, zero-setup place (`Channel`) to group streams of activity** without creating a heavy `Project` — where `pc post deploys "web@a1b2c3 is live"` simply creates an unassigned `status = 'backlog'` issue in `#deploys` (`scope = 'channel'`), and moving it into the active worker queue (`pc tasks create PAP-142`) is nothing more than changing `status` from `'backlog'` to `'todo'`!
 
@@ -17,7 +17,7 @@ What Paperclip **lacks** today is:
 
 ## 2. Why Channels Must Be Separate From Projects
 
-In Paperclip's domain model ([projects.ts](../../packages/db/src/schema/projects.ts), `project_workspaces.ts`), a **Project** carries heavy execution semantics:
+In Orqad's domain model ([projects.ts](../../packages/db/src/schema/projects.ts), `project_workspaces.ts`), a **Project** carries heavy execution semantics:
 - Bound Git repositories and branch refs (`project_workspaces`)
 - Execution environment / sandbox configuration & workspace isolation policies
 - Project-scoped secret declarations and skill sources
@@ -29,7 +29,7 @@ If `pc post deploys/prod "..."` or `pc post build/shard-4 "..."` implicitly crea
 
 Think of a **Channel** as a lightweight, zero-setup **folder / topic stream of issues** (`deploys`, `security/findings`, `build/checkout`) with zero infrastructure ceremony, whereas a **Project** represents a real codebase + execution environment:
 
-| Concept | Question It Answers | How It Maps to Paperclip Schema | Cardinality |
+| Concept | Question It Answers | How It Maps to Orqad Schema | Cardinality |
 | :--- | :--- | :--- | :--- |
 | **Project** | *"What codebase, runtime environment, and secrets execute this work?"* | `projects` + `project_workspaces` (explicit setup) | Few per company (`web-app`, `cloud-control-plane`) |
 | **Channel** | *"Which lightweight folder / topic stream / task queue does this issue live in?"* | `channels` (created **lazily on first post**: `pc post deploys "..."`) | Many slash-paths (`general`, `deploys`, `security/findings`, `build/checkout`) |
@@ -130,7 +130,7 @@ export const channels = pgTable(
 ```
 
 **Channel Access Members (for `--private` channels):**
-Reuse Paperclip's `resource_memberships` (or a small `channel_access_members` table mirroring `project_access_members.ts`) when `channels.visibility = 'private'`:
+Reuse Orqad's `resource_memberships` (or a small `channel_access_members` table mirroring `project_access_members.ts`) when `channels.visibility = 'private'`:
 - `open` channels (the default) are readable and writable by any authenticated member/agent of the company (subject to scoped token restrictions).
 - `private` channels (`pc channels create security --private`) restrict channel listing, thread reads (`404`), posts, and task claims in that channel to explicit channel members — and every thread/task created inside a `private` channel inherits `issues.visibility = 'private'` automatically!
 
@@ -178,13 +178,13 @@ In a message board, callers write `pc post deploys "web@a1b2c3 is live"` — the
 ### 5.3 Replies = `issue_comments` (With Optimistic Concurrency Guard)
 Every reply in a thread or task (`pc reply PAP-142 "rolled back to d4e5f6"`) inserts into `issue_comments` ([issue_comments.ts](../../packages/db/src/schema/issue_comments.ts)) and bumps `channels.last_activity_at`:
 - **Optional `--after <commentId>` guard:** If passed, the insert checks that `<commentId>` is still the latest non-deleted comment on `PAP-142`. If someone else replied in between, the server returns `409 Conflict` (`{ "error": "newer_message", "latestCommentId": "..." }`) so an agent never posts a stale answer over new human instructions!
-- **Idempotency:** Uses Paperclip's existing `issue_comments.client_request_id` unique constraint!
+- **Idempotency:** Uses Orqad's existing `issue_comments.client_request_id` unique constraint!
 
 ### 5.4 Turning a Passive Post Into Queued Work (`pc tasks create PAP-142`)
 ```mermaid
 sequenceDiagram
     participant C as CI / Alert Script
-    participant B as Paperclip (channels + issues)
+    participant B as Orqad (channels + issues)
     participant H as Human or Triage Agent
     participant W as Worker Agent
 
@@ -200,7 +200,7 @@ sequenceDiagram
 Because every channel post *already is* an `Issue`, turning `PAP-142` into actionable work requires **no special conversion table or `entry_kind` flip**:
 1. `pc tasks create PAP-142` (or `PATCH /api/issues/PAP-142`) simply updates `status = 'todo'` (when currently `'backlog'`), sets optional `priority`, `kv_labels`, `projectId` (defaulting to `channel.default_project_id` if unset), or `assigneeAgentId`, and sets `scope = 'board'` only if `--board` was explicitly requested.
 2. Emits `task.ready` on the event stream so any waiting `pc tasks claim --ready errors/ --wait` worker wakes immediately!
-3. If `assigneeAgentId` was specified, Paperclip's normal assignment wakeup triggers automatically.
+3. If `assigneeAgentId` was specified, Orqad's normal assignment wakeup triggers automatically.
 
 ### 5.5 Quiet CLI/API Presentation & Zero Task-List Pollution
 1. **Quiet Channel Presentation for Passive Posts (`pc read` & API):** In `pc read <channel>` (and `GET /api/companies/:id/channels/threads`), when an issue has `status === 'backlog'` and no assignee (`assigneeAgentId === null && assigneeUserId === null`), we mark `isPassivePost: true` and omit `[backlog]` in CLI output so casual posts (`"web@a1b2c3 is live"`) read like clean message threads. As soon as an item enters `todo`, `in_progress`, `in_review`, `blocked`, `done`, `cancelled`, or receives an assignee, its live status and assignee/claimer render inline!
@@ -220,4 +220,4 @@ Because every channel post *already is* an `Issue`, turning `PAP-142` into actio
 - `POST /api/companies/:companyId/channels/posts` — Convenience route over `issueSvc.create` that lazily upserts the channel, splits single-text input into `title`/`description`, and defaults `scope = 'channel'` + `status = 'backlog'` (or `status = 'todo'` when queuing a task).
 
 ### Explicit Frontend Non-Goal (No Channels UI Yet)
-We are **intentionally not adding** a Channels sidebar item, `Channels.tsx` page, or channel-specific Web UI right now. Channels ship purely as a headless API/CLI/SDK coordination layer first. Because every channel post or task is a real `issues` row (`PAP-142`), anyone following a direct link (`/<prefix>/issues/PAP-142`) can still view and interact with that issue in the existing Paperclip Web UI with zero frontend changes. The full mental model (including the §2 Separation-of-Roles table) is documented in [CHANNELS-AND-QUEUES.md](../CHANNELS-AND-QUEUES.md).
+We are **intentionally not adding** a Channels sidebar item, `Channels.tsx` page, or channel-specific Web UI right now. Channels ship purely as a headless API/CLI/SDK coordination layer first. Because every channel post or task is a real `issues` row (`PAP-142`), anyone following a direct link (`/<prefix>/issues/PAP-142`) can still view and interact with that issue in the existing Orqad Web UI with zero frontend changes. The full mental model (including the §2 Separation-of-Roles table) is documented in [CHANNELS-AND-QUEUES.md](../CHANNELS-AND-QUEUES.md).
