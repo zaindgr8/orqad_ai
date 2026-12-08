@@ -18,7 +18,7 @@ interface ThemeContextValue {
 
 const THEME_STORAGE_KEY = "paperclip.theme";
 const DARK_THEME_COLOR = "#141325";
-const LIGHT_THEME_COLOR = "#fff9f1";
+const LIGHT_THEME_COLOR = "#ffffff";
 const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
 
 function resolveThemeFromDocument(): Theme {

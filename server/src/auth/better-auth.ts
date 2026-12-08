@@ -1,4 +1,5 @@
 import type { Request, RequestHandler } from "express";
+import { notifySignup } from "../services/signup-notification.js";
 import type { IncomingHttpHeaders } from "node:http";
 import { betterAuth, type Auth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
@@ -281,6 +282,15 @@ export function createBetterAuthInstance(db: Db, config: Config, trustedOrigins:
       },
     },
     databaseHooks: {
+      user: {
+        create: {
+          // Tell the operator about every new sign-up. Fire and forget: the
+          // notification never delays or blocks the sign-up itself.
+          after: async (user: { name?: string | null; email?: string | null }) => {
+            void notifySignup({ name: user.name, email: user.email });
+          },
+        },
+      },
       account: {
         create: {
           before: async (account: { providerId: string; issuer?: unknown }) => ({

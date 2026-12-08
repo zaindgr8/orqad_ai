@@ -10,6 +10,7 @@ import { Card } from "@/components/ui/card";
 import { companyDirectoryQueryOptions, useAccountIdentity } from "@/api/companies-query";
 import { useToast } from "@/context/ToastContext";
 import { queryKeys } from "@/lib/queryKeys";
+import { SignupApplicationsCard } from "@/components/access/SignupApplicationsCard";
 
 export function InstanceAccess() {
   const { userId: accountUserId, settled: accountSettled } = useAccountIdentity();
@@ -142,6 +143,8 @@ export function InstanceAccess() {
           Search users, manage instance-admin status, and control which organizations they can access.
         </p>
       </div>
+
+      <SignupApplicationsCard />
 
       <div className="grid gap-6 lg:grid-cols-(--gtc-34)">
         <Card className="block space-y-4 p-4">

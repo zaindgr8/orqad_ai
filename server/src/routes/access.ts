@@ -90,6 +90,7 @@ import {
   type InviteRateLimiter,
 } from "../services/invite-rate-limit.js";
 import { logger } from "../middleware/logger.js";
+import { signupWaitlistService } from "../services/signup-waitlist.js";
 import { validate } from "../middleware/validate.js";
 import { collectReachableInterfaceHosts } from "../runtime-api.js";
 import {
@@ -4785,6 +4786,35 @@ export function accessRoutes(
       res.status(201).json(result);
     }
   );
+
+  // Sign-up waitlist: people who signed up on their own wait here until an
+  // instance admin approves them (they then get their own organization).
+  const signupWaitlist = signupWaitlistService(db);
+
+  router.get("/admin/signup-applications", async (req, res) => {
+    await assertInstanceAdmin(req);
+    assertAccessAdminVisible();
+    res.json(await signupWaitlist.listPending());
+  });
+
+  router.post("/admin/signup-applications/:userId/approve", async (req, res) => {
+    await assertInstanceAdmin(req);
+    assertAccessAdminVisible();
+    const actorUserId = req.actor.userId ?? "board";
+    const result = await signupWaitlist.approve(req.params.userId as string, actorUserId);
+    logger.info({ applicantUserId: result.userId, companyId: result.companyId, actorUserId }, "sign-up application approved");
+    res.status(201).json(result);
+  });
+
+  router.post("/admin/signup-applications/:userId/decline", async (req, res) => {
+    await assertInstanceAdmin(req);
+    assertAccessAdminVisible();
+    const result = await signupWaitlist.decline(req.params.userId as string);
+    // The applicant has no organization, so there is no company activity log
+    // to write to; the decision is recorded in the server log instead.
+    logger.info({ applicantUserId: result.userId, actorUserId: req.actor.userId ?? "board" }, "sign-up application declined");
+    res.json(result);
+  });
 
   router.get("/admin/users", async (req, res) => {
     await assertInstanceAdmin(req);

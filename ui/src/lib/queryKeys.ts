@@ -667,6 +667,7 @@ export const queryKeys = {
     companyUserDirectory: (companyId: string) =>
       ["access", "company-user-directory", companyId] as const,
     adminUsers: (query: string) => ["access", "admin-users", query] as const,
+    signupApplications: ["access", "signup-applications"] as const,
     userCompanyAccess: (userId: string) =>
       ["access", "user-company-access", userId] as const,
     invite: (token: string) => ["access", "invite", token] as const,

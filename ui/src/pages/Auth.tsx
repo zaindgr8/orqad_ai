@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { OrqadSiteLink } from "../components/OrqadSiteLink";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate, useSearchParams } from "@/lib/router";
 import { authApi } from "../api/auth";
@@ -127,7 +128,9 @@ export function AuthPage() {
       <div className="w-full md:w-1/2 flex flex-col overflow-y-auto">
         <div className="w-full max-w-md mx-auto my-auto px-8 py-12">
           <div className="mb-8">
-            <PaperclipLockup className="h-5 w-auto" />
+            <OrqadSiteLink>
+              <PaperclipLockup decorative className="h-5 w-auto" />
+            </OrqadSiteLink>
           </div>
 
           <h1 className="text-xl font-semibold">

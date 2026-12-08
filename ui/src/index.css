@@ -5974,7 +5974,7 @@ html:has(.design-proposal-theme) .agent-markdown-name-field [data-slot="input"],
 
 /* ─────────────────────────────────────────────────────────────────────────
    Orqad brand layer (Brand guidelines v2.0).
-   Warm cream ground, one bold Squad Violet, a colour for every teammate.
+   Clean white ground, one bold Squad Violet, a colour for every teammate.
    This block only re-points semantic tokens, so every screen keeps its
    layout and components; delete it to return to the neutral palette.
    It sits last in the file so it wins over the earlier theme blocks of
@@ -5985,13 +5985,14 @@ html:has(.design-proposal-theme) .agent-markdown-name-field [data-slot="input"],
   --orqad-violet-night: #6e54ff;
   --orqad-violet-soft-night: #8b78ff;
   --orqad-ink: #1b1a2e;
-  --orqad-cream: #fff9f1;
+  --orqad-cream: #ffffff;
+  --orqad-mist: #f7f7fb;
   --orqad-lilac: #eee9ff;
   --orqad-white: #ffffff;
-  --orqad-sand: #f6efe4;
-  --orqad-line: #efe6d8;
-  --orqad-line-strong: #e6dccb;
-  --orqad-muted-ink: #6b6880;
+  --orqad-sand: #f3f3f8;
+  --orqad-line: #e5e5ee;
+  --orqad-line-strong: #d6d6e2;
+  --orqad-muted-ink: #5d5a72;
   --orqad-coral: #ff7b5c;
   --orqad-sky: #5ab8ff;
   --orqad-mint: #4fd8a0;
@@ -6031,7 +6032,7 @@ html:has(.design-proposal-theme) .agent-markdown-name-field [data-slot="input"],
   --chart-3: var(--orqad-sky);
   --chart-4: var(--orqad-mint);
   --chart-5: var(--orqad-sunny);
-  --sidebar: var(--orqad-cream);
+  --sidebar: var(--orqad-mist);
   --sidebar-foreground: var(--orqad-ink);
   --sidebar-primary: var(--orqad-violet);
   --sidebar-primary-foreground: var(--orqad-white);

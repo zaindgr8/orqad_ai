@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useSignOut } from "@/hooks/useSignOut";
 import { RefreshCw } from "lucide-react";
 import { Navigate, Outlet, useLocation } from "@/lib/router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -56,17 +57,24 @@ export function CloudAccessError({
 }
 
 function NoBoardAccessPage() {
+  const signOut = useSignOut();
   return (
-    <div className="mx-auto max-w-xl py-10">
-      <Card className="block p-6">
-        <h1 className="text-xl font-semibold">No organization access</h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          This account is signed in, but it does not have an active organization membership or instance-admin access on
-          this Orqad instance.
+    <div className="mx-auto max-w-xl px-4 py-10">
+      <Card className="block space-y-3 p-6">
+        <h1 className="text-xl font-semibold">You're on the waitlist</h1>
+        <p className="text-sm text-muted-foreground">
+          Thanks for signing up. An admin will review your application, and once it's approved you'll get your own
+          workspace here. Sign in again later to check.
         </p>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Use an organization invite or sign in with an account that already belongs to this org.
+        <p className="text-sm text-muted-foreground">
+          Were you invited to an existing organization? Open the invite link you were sent while signed in to this
+          account.
         </p>
+        <div className="pt-2">
+          <Button variant="outline" onClick={() => signOut.mutate()} disabled={signOut.isPending}>
+            {signOut.isPending ? "Signing out…" : "Sign out"}
+          </Button>
+        </div>
       </Card>
     </div>
   );

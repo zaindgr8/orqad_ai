@@ -146,6 +146,14 @@ export type CompanyMembersResponse = {
   };
 };
 
+/** Someone who signed up and is waiting for an instance admin to approve them. */
+export type SignupApplication = {
+  userId: string;
+  name: string;
+  email: string;
+  appliedAt: string;
+};
+
 export type CompanyUserDirectoryEntry = {
   principalId: string;
   status: "active";
@@ -400,6 +408,18 @@ export const accessApi = {
 
   cancelCliAuthChallenge: (id: string, token: string) =>
     api.post<{ cancelled: boolean; status: string }>(`/cli-auth/challenges/${id}/cancel`, { token }),
+
+  listSignupApplications: () =>
+    api.get<SignupApplication[]>("/admin/signup-applications"),
+
+  approveSignupApplication: (userId: string) =>
+    api.post<{ userId: string; companyId: string; companyName: string }>(
+      `/admin/signup-applications/${encodeURIComponent(userId)}/approve`,
+      {},
+    ),
+
+  declineSignupApplication: (userId: string) =>
+    api.post<{ userId: string; email: string }>(`/admin/signup-applications/${encodeURIComponent(userId)}/decline`, {}),
 
   searchAdminUsers: (query: string) =>
     api.get<AdminUserDirectoryEntry[]>(`/admin/users?query=${encodeURIComponent(query)}`),
