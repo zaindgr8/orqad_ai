@@ -1,0 +1,6 @@
+# Orqad AI landing site. Every page here may be crawled, AI search crawlers included.
+User-agent: *
+Allow: /
+Disallow: /storybook/
+
+Sitemap: __SITE_URL__/sitemap.xml
