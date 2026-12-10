@@ -1,5 +1,5 @@
 import type { ComponentProps, ReactNode, Ref } from "react";
-import { ChevronDown, CirclePlus, Columns3, List, ListTree } from "lucide-react";
+import { ChevronDown, CirclePlus, Columns3, Group, List, ListTree } from "lucide-react";
 import { IssueFiltersPopover } from "./IssueFiltersPopover";
 import { Button } from "./ui/button";
 import { ToolbarSearch } from "./ToolbarSearch";
@@ -9,7 +9,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "./ui/tooltip";
 import { taskListViews as views, type TaskListView } from "@/lib/task-list-views";
 
 /** Canonical proposed task toolbar; review under Components / Toolbars / Tasks. */
-export function TaskListToolbar({ view, onViewChange, viewOptions = views, viewControl, query, onQueryChange, searchRef, layout, onLayoutChange, allExpanded, onToggleExpanded, onNewTask, filters }: {
+export function TaskListToolbar({ view, onViewChange, viewOptions = views, viewControl, query, onQueryChange, searchRef, layout, onLayoutChange, allExpanded, onToggleExpanded, onNewTask, filters, grouped, onGroupedChange }: {
   view: TaskListView;
   onViewChange: (view: TaskListView) => void;
   viewOptions?: readonly { value: TaskListView; label: string }[];
@@ -22,6 +22,8 @@ export function TaskListToolbar({ view, onViewChange, viewOptions = views, viewC
   allExpanded: boolean;
   onToggleExpanded: () => void;
   onNewTask: () => void;
+  grouped?: boolean;
+  onGroupedChange?: (grouped: boolean) => void;
   filters: ComponentProps<typeof IssueFiltersPopover>;
 }) {
   return (
@@ -42,6 +44,7 @@ export function TaskListToolbar({ view, onViewChange, viewOptions = views, viewC
         ))}
       </div>
       <div className="design-toolbar-actions">
+        {onGroupedChange ? <Tooltip><TooltipTrigger asChild><Button variant="outline" className="design-toolbar-button design-toolbar-icon" disabled={layout !== "list"} aria-label="Group by status" aria-pressed={grouped === true} onClick={() => onGroupedChange(!grouped)}><Group aria-hidden /></Button></TooltipTrigger><TooltipContent>{grouped ? "Stop grouping by status" : "Group by status"}</TooltipContent></Tooltip> : null}
         <Tooltip><TooltipTrigger asChild><Button variant="outline" className="design-toolbar-button design-toolbar-icon" disabled={layout !== "list"} aria-label={allExpanded ? "Collapse all tasks" : "Expand all tasks"} onClick={onToggleExpanded}><ListTree aria-hidden /></Button></TooltipTrigger><TooltipContent>{allExpanded ? "Collapse all tasks" : "Expand all tasks"}</TooltipContent></Tooltip>
         <div className="design-toolbar-filter"><IssueFiltersPopover {...filters} presentation="refreshed" buttonVariant="outline" iconOnly enableExternalObjectFilters={false} /></div>
         <Button className="design-toolbar-button design-new-task" onClick={onNewTask}><CirclePlus aria-hidden />New Task</Button>

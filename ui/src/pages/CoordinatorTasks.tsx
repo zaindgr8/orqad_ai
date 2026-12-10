@@ -39,6 +39,11 @@ import { normalizeTaskViewKey, ORGANIZATION_SCOPED_PARAMS, taskView } from "@/li
 import type { Issue } from "@paperclipai/shared";
 
 const pageSize = 200;
+const groupedStorageKey = "orqad:tasks-grouped-by-status";
+
+function loadGrouped(): boolean {
+  try { return localStorage.getItem(groupedStorageKey) !== "false"; } catch { return true; }
+}
 
 /** Coordinator's existing IA and attention feed, rendered with the production
  * components reviewed in Design proposals / Pages / Tasks. */
@@ -53,6 +58,11 @@ export function CoordinatorTasks({ viewControl }: { viewControl?: ReactNode } = 
   const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
   const [layout, setLayout] = useState<"list" | "board">("list");
+  const [grouped, setGroupedState] = useState(loadGrouped);
+  const setGrouped = (next: boolean) => {
+    setGroupedState(next);
+    try { localStorage.setItem(groupedStorageKey, String(next)); } catch {}
+  };
   const urlAssignee = JSON.stringify(params.getAll("assignee"));
   const urlStatuses = JSON.stringify(params.getAll("status"));
   const urlLabels = JSON.stringify(params.getAll("label").filter(Boolean));
@@ -208,10 +218,11 @@ export function CoordinatorTasks({ viewControl }: { viewControl?: ReactNode } = 
     assigneeAgent: agentById.get(issue.assigneeAgentId ?? ""),
     assigneeUserAvatarUrl: users.get(issue.assigneeUserId ?? "")?.image,
   }));
+  const liveIssueIds = collectLiveIssueIds(liveRuns.data, records);
   const collection = useTaskListCollection({ items, companyId, userId, query, onQueryChange: setQuery, view: needsAttention ? "all" : view,
     layout, onLayoutChange: setLayout,
     searchMode: "server",
-    liveIssueIds: collectLiveIssueIds(liveRuns.data, records),
+    liveIssueIds,
     viewStorageKey,
     initialFilters: { labels: params.getAll("label").filter(Boolean), assignees: params.getAll("assignee"), statuses: initialStatuses, routineTasksOnly, ...urlUpdatedFilter },
   });
@@ -299,7 +310,7 @@ export function CoordinatorTasks({ viewControl }: { viewControl?: ReactNode } = 
   return <FlyoutAppearanceProvider><TruncatedTextMarqueeProvider><section ref={listRef} className="coordinator-task-list task-row-design-preview flex min-w-0 flex-col gap-8" aria-label="Tasks">
     <TaskListToolbar view={view} onViewChange={setView} viewControl={viewControl}
       query={collection.query} onQueryChange={collection.setQuery} layout={collection.layout} onLayoutChange={collection.setLayout}
-      allExpanded={collection.allExpanded} onToggleExpanded={collection.toggleExpanded} onNewTask={() => openNewIssue()}
+      allExpanded={collection.allExpanded} onToggleExpanded={collection.toggleExpanded} onNewTask={() => openNewIssue()} grouped={grouped} onGroupedChange={setGrouped}
       filters={{ enableRoutineTasksFilter: true, state: collection.filters, onChange: updateFilters, activeFilterCount: collection.activeFilterCount,
         agents: agents.data ?? [], projects: projects.data ?? [], labels: labels.data ?? [], currentUserId: userId, creators: collection.creators }} />
     {error ? <div role="alert" className="flex items-center gap-2 text-sm text-destructive"><span>{error instanceof Error ? error.message : "Could not load tasks"}</span><Button variant="outline" size="sm" onClick={retry}>Retry</Button></div> : null}
@@ -309,6 +320,7 @@ export function CoordinatorTasks({ viewControl }: { viewControl?: ReactNode } = 
         items={(needsAttention ? collection.matchingItems : collection.visibleItems).map(enrichItem)} allItems={collection.companyItems.map(enrichItem)}
         preferenceLocation={userId ? { companyId, collectionKey: `coordinator-tasks:${userId}` } : undefined}
         collectionKey={JSON.stringify([companyId, userId, needsAttention, deferredQuery, participantAgentId, workspaceIds, collection.view, archivedView, collection.filters])}
+        groupBy={grouped ? "status" : "none"} liveIssueIds={liveIssueIds} onNewInStatus={status => openNewIssue({ status })}
         sort={sort} onSortChange={setSort} preloadCompanyId={collection.layout === "list" ? companyId : null}
         getArchiveAction={getArchiveAction} issueLinkState={issueLinkState} collapsedIds={collection.collapsedIds} onCollapsedIdsChange={collection.setCollapsedIds} /> : empty}</div>
       {collection.layout === "board" ? collection.matchingItems.length

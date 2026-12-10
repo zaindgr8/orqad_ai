@@ -4914,6 +4914,10 @@ html:has(.design-proposal-theme) .design-navigation-group-label {
 .design-sidebar-recents .design-sidebar-item { font-weight: var(--font-weight-normal); }
 .design-sidebar-navigation > :not(.design-sidebar-recents) { flex-shrink: 0; }
 .design-sidebar-recents { display: flex; flex: 1; min-height: 0; }
+/* The full sections can fill the sidebar; keep Recents readable and scroll the rest. */
+.coordinator-sidebar .design-sidebar-recents:has([data-slot="collapsible-content"][data-state="open"]) { flex-shrink: 0; min-height: calc(var(--spacing) * 40); }
+.coordinator-sidebar-sections { display: flex; flex-direction: column; margin-inline: calc(var(--spacing) * -3); }
+.coordinator-sidebar-sections a { font-size: var(--design-sidebar-label-size); line-height: var(--design-sidebar-label-leading); }
 .design-sidebar-recents [data-slot="sidebar-group-label"] { color: var(--muted-foreground); }
 .design-sidebar-recents > div { display: flex; flex: 1; flex-direction: column; min-width: 0; min-height: 0; }
 .design-sidebar-recents > div > :first-child { flex-shrink: 0; }
@@ -6176,7 +6180,8 @@ html.dark .coordinator-workspace {
 .orqad-compare-head { font-weight: 700; color: var(--muted-foreground); font-size: var(--text-xs); }
 .orqad-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(var(--spacing) * 5); list-style: none; padding: 0; }
 .orqad-step-number { display: inline-grid; place-items: center; width: calc(var(--spacing) * 10); height: calc(var(--spacing) * 10); border-radius: 50%; background: var(--primary); color: var(--primary-foreground); font-weight: 800; }
-.orqad-squad-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: calc(var(--spacing) * 5); }
+.orqad-squad-grid { display: flex; flex-wrap: wrap; gap: calc(var(--spacing) * 5); }
+.orqad-squad-grid > * { flex: 1 1 min(22rem, 100%); }
 .orqad-teammate-card { padding: calc(var(--spacing) * 5); }
 .orqad-working-pill { font-size: var(--text-xs); font-weight: 700; color: var(--status-text-success, var(--foreground)); background: color-mix(in oklab, var(--orqad-mint) 22%, var(--card)); border-radius: 999px; padding: calc(var(--spacing) * 1) calc(var(--spacing) * 2.5); white-space: nowrap; }
 .orqad-working-pill::before { content: "● "; color: var(--orqad-mint); }
@@ -6194,6 +6199,95 @@ html.dark .coordinator-workspace {
 .orqad-cta { background: var(--orqad-violet); color: var(--orqad-white); border-radius: calc(var(--radius) * 2.6); padding: clamp(2rem, 5vw, 4rem); }
 .orqad-cta .orqad-heading { color: var(--orqad-white); }
 .orqad-footer { border-top: 1px solid var(--border); padding-block: calc(var(--spacing) * 10); }
+/* Landing: product tour sections */
+.orqad-center { text-align: center; margin-inline: auto; }
+.orqad-face-xs { width: calc(var(--spacing) * 5); height: calc(var(--spacing) * 5); flex: none; }
+.orqad-demo-band { padding-top: calc(var(--spacing) * 8); }
+.orqad-demo { display: grid; grid-template-columns: calc(var(--spacing) * 56) minmax(0, 1fr); min-height: calc(var(--spacing) * 108); overflow: hidden; border: 1px solid var(--border); border-radius: calc(var(--radius) * 1.8); background: var(--card); box-shadow: 0 calc(var(--spacing) * 8) calc(var(--spacing) * 20) calc(var(--spacing) * -10) color-mix(in oklab, var(--primary) 45%, transparent); text-align: start; }
+.orqad-demo svg:not([viewBox="0 0 48 48"]) { width: calc(var(--spacing) * 4); height: calc(var(--spacing) * 4); flex: none; }
+.orqad-demo-side { display: flex; flex-direction: column; gap: calc(var(--spacing) * 0.5); padding: calc(var(--spacing) * 5) calc(var(--spacing) * 4); border-inline-end: 1px solid var(--border); background: color-mix(in oklab, var(--accent) 40%, var(--card)); }
+.orqad-demo-item { display: flex; align-items: center; gap: calc(var(--spacing) * 2.5); padding: calc(var(--spacing) * 1.5) calc(var(--spacing) * 2); font-size: var(--text-sm); font-weight: 600; }
+.orqad-demo-label { margin-top: calc(var(--spacing) * 3); padding-inline: calc(var(--spacing) * 2); font-size: var(--text-xs); color: var(--muted-foreground); }
+.orqad-dot { width: calc(var(--spacing) * 2.5); height: calc(var(--spacing) * 2.5); margin-inline: calc(var(--spacing) * 1); border-radius: 50%; background: currentColor; }
+.orqad-live { margin-inline-start: auto; font-style: normal; font-size: var(--text-xs); font-weight: 700; color: var(--primary); white-space: nowrap; }
+.orqad-live::before { content: "● "; }
+.orqad-demo-main { padding: calc(var(--spacing) * 5); min-width: 0; }
+.orqad-demo-tabs { display: flex; gap: calc(var(--spacing) * 2); margin-bottom: calc(var(--spacing) * 5); }
+.orqad-demo-tabs button { display: inline-flex; align-items: center; gap: calc(var(--spacing) * 2); border-radius: 999px; padding: calc(var(--spacing) * 2) calc(var(--spacing) * 4); font-size: var(--text-sm); font-weight: 600; color: var(--muted-foreground); }
+.orqad-demo-tabs button:hover, .orqad-demo-tabs button[aria-pressed="true"] { background: var(--accent); color: var(--foreground); }
+.orqad-demo-tabs button:focus-visible, .orqad-faq summary:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.orqad-demo-group h3 { display: flex; align-items: center; gap: calc(var(--spacing) * 2); padding-block: calc(var(--spacing) * 3) calc(var(--spacing) * 2); font-size: var(--text-sm); font-weight: 700; }
+.orqad-demo-task { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--spacing) * 2) calc(var(--spacing) * 4); padding: calc(var(--spacing) * 3) calc(var(--spacing) * 2); border-top: 1px solid var(--border); font-size: var(--text-sm); }
+.orqad-demo-task code, .orqad-ticket-head code { font-size: var(--text-xs); color: var(--muted-foreground); }
+.orqad-demo-who { display: inline-flex; align-items: center; gap: calc(var(--spacing) * 2); font-size: var(--text-sm); font-weight: 600; }
+.orqad-org { display: flex; flex-direction: column; align-items: center; padding-block: calc(var(--spacing) * 6); }
+.orqad-org-node { position: relative; display: flex; align-items: center; gap: calc(var(--spacing) * 2.5); width: 100%; max-width: calc(var(--spacing) * 44); padding: calc(var(--spacing) * 2.5) calc(var(--spacing) * 3); border: 1px solid var(--border); border-radius: calc(var(--radius) * 1.2); background: var(--card); font-size: var(--text-sm); }
+.orqad-org-node small { display: block; color: var(--muted-foreground); }
+.orqad-org-row { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(var(--spacing) * 4); width: 100%; max-width: calc(var(--spacing) * 100); margin-top: calc(var(--spacing) * 6); padding-top: calc(var(--spacing) * 6); border-top: 1px solid var(--orqad-line-strong); }
+.orqad-org-row::before { content: ""; position: absolute; left: 50%; bottom: 100%; height: calc(var(--spacing) * 6); border-inline-start: 1px solid var(--orqad-line-strong); }
+.orqad-org-leaf { display: flex; justify-content: center; }
+.orqad-features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: hidden; border: 1px solid var(--border); border-radius: calc(var(--radius) * 1.8); background: var(--border); gap: 1px; }
+.orqad-features a { padding: calc(var(--spacing) * 8) calc(var(--spacing) * 7); background: var(--card); }
+.orqad-features a { transition: background-color 0.15s ease; }
+.orqad-features a:hover { background: color-mix(in oklab, var(--accent) 55%, var(--card)); }
+.orqad-features a:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
+.orqad-landing section[id] { scroll-margin-top: calc(var(--spacing) * 16); }
+.orqad-features h3 { margin-top: calc(var(--spacing) * 5); font-size: var(--text-lg); font-weight: 700; }
+.orqad-features p { margin-top: calc(var(--spacing) * 2); color: var(--muted-foreground); }
+.orqad-feature-icon { display: inline-grid; place-items: center; width: calc(var(--spacing) * 11); height: calc(var(--spacing) * 11); border-radius: 50%; background: color-mix(in oklab, currentColor 24%, var(--card)); }
+.orqad-feature-icon svg { width: calc(var(--spacing) * 5); height: calc(var(--spacing) * 5); color: var(--foreground); }
+.orqad-ladder { display: grid; gap: calc(var(--spacing) * 3); }
+.orqad-ladder li { padding: calc(var(--spacing) * 4) calc(var(--spacing) * 5); border: 1px solid var(--border); border-radius: calc(var(--radius) * 1.4); background: var(--card); }
+.orqad-ladder li:first-child { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+.orqad-ladder li:nth-child(2) { margin-inline-start: 6%; }
+.orqad-ladder li:nth-child(3) { margin-inline-start: 12%; }
+.orqad-ladder li:nth-child(4) { margin-inline-start: 18%; }
+.orqad-ladder small { display: block; opacity: 0.75; }
+.orqad-timeline { overflow-x: auto; }
+.orqad-timeline-inner { min-width: calc(var(--spacing) * 160); }
+.orqad-timeline-hours { display: grid; grid-template-columns: repeat(4, 1fr); margin-inline-start: calc(var(--spacing) * 28); font-size: var(--text-xs); color: var(--muted-foreground); }
+.orqad-timeline-row { display: grid; grid-template-columns: calc(var(--spacing) * 28) minmax(0, 1fr); align-items: center; margin-top: calc(var(--spacing) * 3); }
+.orqad-timeline-track { position: relative; height: calc(var(--spacing) * 10); border-radius: var(--radius); background: var(--muted); }
+.orqad-timeline-block { position: absolute; inset-block: calc(var(--spacing) * 1); display: flex; align-items: center; padding-inline: calc(var(--spacing) * 2); border-radius: calc(var(--radius) * 0.7); background: currentColor; overflow: hidden; }
+.orqad-timeline-block b { color: var(--orqad-ink); font-size: var(--text-xs); white-space: nowrap; }
+.orqad-budget { width: 100%; font-size: var(--text-sm); text-align: start; }
+.orqad-budget th { text-align: start; font-weight: 600; }
+.orqad-budget thead th { color: var(--muted-foreground); font-size: var(--text-xs); }
+.orqad-budget :is(th, td) { padding: calc(var(--spacing) * 3) calc(var(--spacing) * 2); border-bottom: 1px solid var(--border); }
+.orqad-budget tfoot :is(th, td) { border-bottom: 0; font-weight: 800; }
+.orqad-budget :is(th, td):last-child { text-align: end; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.orqad-budget td:nth-child(2) { width: 45%; }
+.orqad-ticket { display: grid; gap: calc(var(--spacing) * 4); }
+.orqad-ticket-head { display: flex; align-items: center; gap: calc(var(--spacing) * 3); }
+.orqad-ticket-head .orqad-tag { margin-inline-start: auto; }
+.orqad-bubble { justify-self: start; max-width: 88%; padding: calc(var(--spacing) * 3) calc(var(--spacing) * 4); border-radius: calc(var(--radius) * 1.4); background: var(--muted); font-size: var(--text-sm); }
+.orqad-bubble small { display: flex; align-items: center; gap: calc(var(--spacing) * 1.5); margin-bottom: calc(var(--spacing) * 1); font-weight: 700; }
+.orqad-bubble-you { justify-self: end; background: var(--accent); }
+.orqad-trace { border-top: 1px solid var(--border); padding-top: calc(var(--spacing) * 3); font-size: var(--text-sm); }
+.orqad-trace li { display: flex; justify-content: space-between; gap: calc(var(--spacing) * 4); padding-block: calc(var(--spacing) * 1.5); }
+.orqad-trace em { display: inline-flex; align-items: center; gap: calc(var(--spacing) * 1); font-style: normal; font-weight: 600; color: var(--muted-foreground); }
+.orqad-trace li:last-child em { color: var(--primary); }
+.orqad-trace svg { width: calc(var(--spacing) * 3.5); height: calc(var(--spacing) * 3.5); }
+.orqad-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(var(--spacing) * 3); }
+.orqad-controls li { padding: calc(var(--spacing) * 3) calc(var(--spacing) * 6); border: 1px solid var(--border); border-radius: 999px; background: var(--card); font-size: var(--text-lg); font-weight: 700; }
+.orqad-faq-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: calc(var(--spacing) * 10); }
+.orqad-faq { border-bottom: 1px solid var(--orqad-line-strong); }
+.orqad-faq summary { display: flex; justify-content: space-between; gap: calc(var(--spacing) * 4); padding-block: calc(var(--spacing) * 5); font-size: var(--text-lg); font-weight: 700; cursor: pointer; list-style: none; }
+.orqad-faq summary::-webkit-details-marker { display: none; }
+.orqad-faq summary::after { content: "+"; color: var(--primary); }
+.orqad-faq[open] summary::after { content: "–"; }
+.orqad-faq p { padding-bottom: calc(var(--spacing) * 5); color: var(--muted-foreground); max-width: 44rem; }
+@media (max-width: 900px) {
+  .orqad-demo, .orqad-faq-grid { grid-template-columns: minmax(0, 1fr); }
+  .orqad-demo-side { display: none; }
+  .orqad-split > .orqad-ticket { order: 1; }
+  .orqad-features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .orqad-features a:last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 520px) {
+  .orqad-features { grid-template-columns: minmax(0, 1fr); }
+  .orqad-features a { padding: calc(var(--spacing) * 6); }
+}
 @media (max-width: 900px) {
   .orqad-hero-grid, .orqad-split { grid-template-columns: minmax(0, 1fr); }
   .orqad-steps { grid-template-columns: minmax(0, 1fr); }

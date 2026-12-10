@@ -1,6 +1,7 @@
 import { useEffect, type ReactNode } from "react";
 import { Link } from "@/lib/router";
 import { ArrowRight, Check, X } from "lucide-react";
+import { BringYourOwnAi, CostControl, FeatureGrid, GoalAlignment, Governance, Heartbeats, ORQAD_REPO_URL, ProductDemo, Questions, TaskHistory } from "./LandingSections";
 import { OrqadLogo, OrqadMark, TeammateFace } from "../components/OrqadMark";
 import { cn } from "../lib/utils";
 import { useSuppressConnectionBanner } from "../components/ConnectionStatusBanner";
@@ -44,25 +45,15 @@ const SQUAD: Teammate[] = [
 const STEPS = [
   { title: "Set the goal", body: "Tell Orqad what you want this quarter, in plain words. “Grow sales 20%” is enough to start." },
   { title: "Hire your squad", body: "Pick teammates for sales, design, support and finance. Each one gets a job, a manager and a budget." },
-  { title: "Approve and relax", body: "Your squad wakes up on schedule, does the work and reports back. Anything important waits for your yes." },
-];
-
-const PRODUCT_WORDS = [
-  { term: "Orqad Org", body: "Your team chart: who does what, and who reports to whom.", tag: "Atlas → Nova, Pixel, Echo", tone: "violet" as const },
-  { term: "Heartbeats", body: "When your teammates wake up and get to work, on a schedule you set.", tag: "On shift · next 2:00 am", tone: "mint" as const },
-  { term: "Spend Caps", body: "A hard budget for each teammate and for the whole team. No surprise bills.", tag: "62% of cap", tone: "sunny" as const },
-  { term: "Approval Gate", body: "Nothing goes out (emails, posts, payments) until you say yes.", tag: "Waiting for you", tone: "coral" as const },
-  { term: "BYO-Model", body: "Bring the AI you already pay for: Claude Code, Codex, Cursor, Gemini, Grok and more.", tag: "Your model, your seat", tone: "sky" as const },
+  { title: "Approve and relax", body: "Your squad wakes up on schedule, does the work and reports back. You choose what waits for your yes." },
 ];
 
 const FREELANCER_VS_TEAM = [
   ["Waits for your next prompt", "Wakes up on schedule and keeps going"],
   ["Forgets what the others did", "Shares one goal and one team chart"],
   ["Spends without asking", "Works inside a hard spend cap"],
-  ["Acts on its own", "Asks before anything goes out"],
+  ["Leaves you guessing", "Shows you every step it took"],
 ];
-
-const MODELS = ["Claude Code", "Codex", "Cursor", "Gemini", "Grok", "OpenCode", "Hermes", "Kimi", "OpenClaw"];
 
 function toneClass(tone: Teammate["tone"]) {
   return `orqad-tone-${tone}`;
@@ -139,7 +130,7 @@ export function LandingPage() {
           observer.unobserve(entry.target);
         }
       },
-      { threshold: 0.15 },
+      { threshold: 0.08 },
     );
     nodes.forEach((node) => observer.observe(node));
     return () => observer.disconnect();
@@ -156,8 +147,9 @@ export function LandingPage() {
           </Link>
           <nav className="flex items-center gap-1 sm:gap-2" aria-label="Main">
             <a href="#how-it-works" className="orqad-nav-link max-md:hidden">How it works</a>
-            <a href="#squad" className="orqad-nav-link max-md:hidden">Meet the squad</a>
-            <a href="#control" className="orqad-nav-link max-md:hidden">Why it’s safe</a>
+            <a href="#features" className="orqad-nav-link max-md:hidden">Features</a>
+            <a href="#costs" className="orqad-nav-link max-md:hidden">Costs</a>
+            <a href="#questions" className="orqad-nav-link max-md:hidden">Questions</a>
             <AppLink className="orqad-button orqad-button-primary">
               Open dashboard
             </AppLink>
@@ -186,7 +178,7 @@ export function LandingPage() {
               <ul className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground">
                 <li className="flex items-center gap-1.5"><Check className="size-4 text-primary" aria-hidden="true" /> Works 24/7</li>
                 <li className="flex items-center gap-1.5"><Check className="size-4 text-primary" aria-hidden="true" /> Hard spend caps</li>
-                <li className="flex items-center gap-1.5"><Check className="size-4 text-primary" aria-hidden="true" /> You approve what goes out</li>
+                <li className="flex items-center gap-1.5"><Check className="size-4 text-primary" aria-hidden="true" /> You stay in charge</li>
               </ul>
             </div>
 
@@ -206,6 +198,8 @@ export function LandingPage() {
             </div>
           </div>
         </section>
+
+        <ProductDemo />
 
         <section className="orqad-band" aria-labelledby="orqad-freelancers-title">
           <div className="orqad-reveal orqad-wrap orqad-split">
@@ -268,35 +262,14 @@ export function LandingPage() {
           </div>
         </section>
 
-        <section id="control" className="orqad-band orqad-band-soft" aria-labelledby="orqad-control-title">
-          <div className="orqad-reveal orqad-wrap">
-            <h2 id="orqad-control-title" className="orqad-heading">Hands-off work. Hands-on control.</h2>
-            <p className="orqad-body mt-4">
-              Your squad works on its own, inside rules you set. You always know who did what, what it cost, and what
-              is waiting for you.
-            </p>
-            <div className="orqad-words-grid mt-8">
-              {PRODUCT_WORDS.map((word) => (
-                <article key={word.term} className="orqad-card">
-                  <div className="flex items-center gap-3">
-                    <TeammateFace className={cn("orqad-face-sm", toneClass(word.tone))} />
-                    <h3 className="text-lg font-bold">{word.term}</h3>
-                  </div>
-                  <p className="mt-3 text-muted-foreground">{word.body}</p>
-                  <span className={cn("orqad-tag mt-4", toneClass(word.tone))}>{word.tag}</span>
-                </article>
-              ))}
-            </div>
-            <div className="mt-10">
-              <p className="text-sm font-semibold text-muted-foreground">Works with the AI you already pay for</p>
-              <ul className="mt-3 flex flex-wrap gap-2">
-                {MODELS.map((model) => (
-                  <li key={model} className="orqad-model-chip">{model}</li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </section>
+        <FeatureGrid />
+        <BringYourOwnAi />
+        <GoalAlignment />
+        <Heartbeats />
+        <CostControl />
+        <TaskHistory />
+        <Governance />
+        <Questions />
 
         <section className="orqad-band" aria-labelledby="orqad-cta-title">
           <div className="orqad-wrap">
@@ -326,6 +299,7 @@ export function LandingPage() {
           </div>
           <div className="flex flex-col items-start gap-3 text-sm">
             <AppLink className="font-semibold text-primary">Open dashboard</AppLink>
+            <a href={ORQAD_REPO_URL} className="font-semibold text-primary">Code on GitHub</a>
             <span className="flex items-center gap-2 text-muted-foreground">
               <OrqadMark className="size-4" /> Orqad AI · hire your squad
             </span>
