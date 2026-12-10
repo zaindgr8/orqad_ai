@@ -7,7 +7,7 @@
   <a href="#how-it-works"><strong>How it works</strong></a> &middot;
   <a href="#meet-your-squad"><strong>Meet your squad</strong></a> &middot;
   <a href="#development"><strong>Development</strong></a>
-</p>
+</p>x
 
 <p align="center">
   <img src="https://img.shields.io/badge/license-MIT-5B3DF5" alt="MIT License" />
