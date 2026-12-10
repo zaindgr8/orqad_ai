@@ -43,7 +43,7 @@ moving while you sleep.
 | **Nova**  | Sales   | Coral  | Follow-ups, outreach, pipeline       |
 | **Pixel** | Design  | Sky    | Ad creatives, social posts, layouts  |
 | **Echo**  | Support | Mint   | Inbox, tickets, customer replies     |
-| **Penny** | Finance | Sunny  | Invoices, reconciliation, reports    |
+| **Penny** | Finance | Sunny  | Invoices, reconciliation, reportse    |
 
 Rename them, hire more, or add your own roles. Every teammate shows up in your **Orqad Org** chart.
 
