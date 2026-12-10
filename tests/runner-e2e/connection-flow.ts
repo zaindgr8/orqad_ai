@@ -29,7 +29,7 @@ async function choose(page: Page, label: string, name: string) {
 }
 
 async function openAdvanced(page: Page, mode: ConnectionMode) {
-  const names: Record<string, string> = { openrouter: "OpenRouter", bedrock: "Amazon Bedrock", responses: "Custom gateway", messages: "Custom gateway", chat: "Custom gateway" };
+  const names: Record<string, string> = { openrouter: "OpenRouter", bedrock: "Amazon Bedrock", responses: "Any other API", messages: "Any other API", chat: "Any other API" };
   await page.getByRole("button", { name: new RegExp(`^${names[mode]}`) }).click();
 }
 

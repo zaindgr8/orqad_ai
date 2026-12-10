@@ -103,3 +103,43 @@ it("masks the selected connection in the trigger and the account labels in the o
   expect(replayLeaks("wren.halloway@example.test", document.body)).toEqual({ rendered: true, recorded: false });
   expect(replayLeaks("Connect an account", document.body)).toEqual({ rendered: true, recorded: false });
 });
+
+const kimi = {
+  id: "kimi", grantId: "grant", companyId: "company", provider: "openai" as const, method: "api_key" as const,
+  name: "Company NVIDIA", ownership: "shared" as const, status: "connected" as const,
+  routing: { kind: "gateway" as const, protocol: "chat" as const, auth: "bearer" as const,
+    baseUrl: "https://integrate.api.nvidia.com/v1", models: [{ id: "moonshotai/kimi-k3.1-pro" }, { id: "deepseek-ai/deepseek-v4" }] },
+};
+const kimiBinding = { provider: "openai", method: "api_key", mode: "shared", connectionId: "kimi", grantId: "grant" };
+const pick = (option?: HTMLElement) => flushSync(() => option!.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true })));
+
+it.each(["gemini_local", "claude_local", "codex_local", "grok_local", "pi_local"])("offers every added model to a %s agent", async adapterType => {
+  const onUseModel = vi.fn();
+  const onChange = vi.fn();
+  const options = await openConnections({ adapterType, model: "some-model", connections: [kimi], onUseModel, onChange });
+  expect(options.some(option => option.textContent?.includes("moonshotai/kimi-k3.1-pro"))).toBe(true);
+  pick(options.find(option => option.textContent?.includes("deepseek-ai/deepseek-v4")));
+  expect(onUseModel).toHaveBeenCalledWith({ binding: kimiBinding, harness: "opencode_local", model: "paperclip/deepseek-ai/deepseek-v4" });
+  expect(onChange).not.toHaveBeenCalled();
+});
+
+it("replaces a model the chosen connection does not have", async () => {
+  const onUseModel = vi.fn();
+  const options = await openConnections({ model: "openai/gpt-5", connections: [kimi], onUseModel });
+  pick(options.find(option => option.textContent?.includes("Company NVIDIA")));
+  expect(onUseModel).toHaveBeenCalledWith({ binding: kimiBinding, harness: "opencode_local", model: "paperclip/moonshotai/kimi-k3.1-pro" });
+});
+
+it("keeps a model the chosen connection already has", async () => {
+  const onUseModel = vi.fn();
+  const onChange = vi.fn();
+  const options = await openConnections({ model: "paperclip/deepseek-ai/deepseek-v4", connections: [kimi], onUseModel, onChange });
+  pick(options.find(option => option.textContent?.includes("Company NVIDIA")));
+  expect(onChange).toHaveBeenCalledWith(kimiBinding);
+  expect(onUseModel).not.toHaveBeenCalled();
+});
+
+it("hides added models whose account needs attention", async () => {
+  const options = await openConnections({ adapterType: "gemini_local", connections: [{ ...kimi, status: "revoked" }], onUseModel: vi.fn() });
+  expect(options.some(option => option.textContent?.includes("kimi"))).toBe(false);
+});

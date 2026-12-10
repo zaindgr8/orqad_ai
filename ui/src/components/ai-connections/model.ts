@@ -1,5 +1,5 @@
 /** Redacted presentation contracts shared with the production API. */
-import { isAiConnectionCompatible, type AiConnectionMetadata, type AiProvider, type AiAuthMethod, type AiManagedConnectionSummary, type AiConnectionBinding } from "@paperclipai/shared";
+import { aiRoutingDefaultHarness, aiRoutingModel, isAiConnectionCompatible, type AiConnectionMetadata, type AiProvider, type AiAuthMethod, type AiManagedConnectionSummary, type AiConnectionBinding } from "@paperclipai/shared";
 export type { AiProvider, AiAuthMethod, AiConnectionBinding } from "@paperclipai/shared";
 export type AiConnectionStatus = AiManagedConnectionSummary["status"];
 
@@ -36,6 +36,33 @@ export function isAiConnectionCompatibleForSelection(
   model?: string,
 ) {
   return isAiConnectionCompatible(connection, adapterType, model || `${connection.provider}/`);
+}
+
+/** Everything an agent needs to run one added model. */
+export interface AiModelChoice {
+  binding: AiConnectionBinding;
+  harness: string;
+  model: string;
+}
+
+export function aiConnectionBinding(connection: AiConnectionSummary): AiConnectionBinding {
+  return {
+    provider: connection.provider,
+    method: connection.method,
+    mode: connection.ownership === "shared" ? "shared" : "delegated",
+    connectionId: connection.id,
+    grantId: connection.grantId,
+  };
+}
+
+/** Keeps the agent's harness when it can run the model; otherwise uses the one that can. */
+export function aiModelChoice(connection: AiConnectionSummary, adapterType: string, modelId?: string): AiModelChoice | undefined {
+  const routing = connection.routing;
+  const id = modelId ?? routing?.models[0]?.id;
+  if (!routing || !id) return undefined;
+  const harness = isAiConnectionCompatible(connection, adapterType, id) ? adapterType : aiRoutingDefaultHarness(routing);
+  const model = aiRoutingModel(routing, harness, id);
+  return isAiConnectionCompatible(connection, harness, model) ? { binding: aiConnectionBinding(connection), harness, model } : undefined;
 }
 
 export interface AiConnectionRequirement {

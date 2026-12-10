@@ -28,6 +28,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { AiConnectionCredentialStep } from "./AiConnectionCredentialStep";
+import { AI_PROVIDER_PRESETS, aiProviderPresetProtocol, aiProviderPresetsFor } from "./provider-presets";
 import { ANALYTICS_MASK_CLASS } from "@/lib/analytics/privacy";
 import { cn } from "@/lib/utils";
 
@@ -58,8 +59,8 @@ const providers = [
   },
   {
     id: "gateway",
-    name: "Custom gateway",
-    description: "Emissary or another compatible endpoint",
+    name: "Any other API",
+    description: "Your own URL and API key",
     advanced: true,
   },
   {
@@ -69,6 +70,8 @@ const providers = [
     advanced: true,
   },
 ] as const;
+const PRESET_PREFIX = "preset:";
+const CUSTOM_PRESET = "custom";
 type ProviderChoice = (typeof providers)[number]["id"] | "github";
 
 export function AiProviderSetup({
@@ -133,6 +136,9 @@ export function AiProviderSetup({
     reconnect?.routing?.models.map((m) => m.id).join(", ") ?? "",
   );
   const [apiKey, setApiKey] = useState("");
+  const [presetId, setPresetId] = useState<string>(CUSTOM_PRESET);
+  const preset = AI_PROVIDER_PRESETS.find((p) => p.id === presetId);
+  const presetOptions = aiProviderPresetsFor(initialProtocol);
   const client = useQueryClient();
   const accounts = useQuery({
     queryKey: ["ai-connections", companyId, agentId],
@@ -147,7 +153,7 @@ export function AiProviderSetup({
     queryFn: () => agentsApi.list(companyId),
   });
   const agentsView = useQueryView(agents);
-  const label = providerLabel ?? providers.find((p) => p.id === provider)?.name ?? (provider === "github" ? "GitHub Copilot" : "provider");
+  const label = preset?.name ?? providerLabel ?? providers.find((p) => p.id === provider)?.name ?? (provider === "github" ? "GitHub Copilot" : "provider");
   const advanced = reconnect ? Boolean(reconnect.routing) : ["openrouter", "bedrock", "gateway", "local"].includes(provider ?? "");
   const nativeProvider: AiProvider =
     provider === "bedrock"
@@ -160,7 +166,7 @@ export function AiProviderSetup({
   const name =
     reconnect?.name ??
     `${ownership === "personal" ? "My" : "Company"} ${
-      provider === "gateway" && baseUrl
+      provider === "gateway" && baseUrl && !preset
         ? (() => {
             try {
               return new URL(baseUrl).hostname;
@@ -223,7 +229,26 @@ export function AiProviderSetup({
       setApiKey("");
     },
   });
+  function applyPreset(id: string) {
+    const next = AI_PROVIDER_PRESETS.find((p) => p.id === id);
+    const nextProtocol = next ? aiProviderPresetProtocol(next, initialProtocol) : initialProtocol ?? "chat";
+    setPresetId(next ? id : CUSTOM_PRESET);
+    setProtocol(nextProtocol);
+    setBaseUrl(next?.baseUrls[nextProtocol] ?? "");
+    setModels(next?.models.join(", ") ?? "");
+    setAuth("bearer");
+    // A key belongs to one provider; never carry it to a different address.
+    setApiKey("");
+    save.reset();
+  }
   function selectProvider(id: string) {
+    if (id === "gateway" || id.startsWith(PRESET_PREFIX)) {
+      setProvider("gateway");
+      setStep("connect");
+      applyPreset(id.startsWith(PRESET_PREFIX) ? id.slice(PRESET_PREFIX.length) : CUSTOM_PRESET);
+      return;
+    }
+    setPresetId(CUSTOM_PRESET);
     setProvider(id as ProviderChoice);
     setStep("connect");
     setApiKey("");
@@ -231,8 +256,15 @@ export function AiProviderSetup({
     save.reset();
   }
   function choices(advancedFilter?: boolean) {
-    const options = providers
-      .filter(p => advancedFilter === undefined || ("advanced" in p) === advancedFilter)
+    // Known API-key providers and "Any other API" lead; they never hide under Advanced.
+    const isOpen = (id: string) => id === "gateway";
+    const presetChoices = advancedFilter === true && !advancedOnly ? [] : presetOptions.map(p => ({
+      id: `${PRESET_PREFIX}${p.id}`, name: p.name, description: p.description, icon: <AppLogo name={p.name} brandKey={p.id} />,
+    }));
+    const nativeChoices = providers
+      .filter(p => advancedFilter === undefined || advancedOnly
+        ? advancedFilter === undefined || "advanced" in p
+        : ("advanced" in p && !isOpen(p.id)) === advancedFilter)
       .map(p => ({
         ...p,
         icon: p.id === "gateway" || p.id === "local" ? (
@@ -241,6 +273,12 @@ export function AiProviderSetup({
           </span>
         ) : <AppLogo name={p.name} brandKey={aiConnectionCatalogSlug(p.id)} />,
       }));
+    const options = [
+      ...nativeChoices.filter(p => !("advanced" in p)),
+      ...presetChoices,
+      ...nativeChoices.filter(p => "advanced" in p && isOpen(p.id)),
+      ...nativeChoices.filter(p => "advanced" in p && !isOpen(p.id)),
+    ];
     if (providerGrid) return (
       <div role="list" aria-label="Model providers" className="grid gap-2 sm:grid-cols-2">
         {options.map(p => <PluginTile key={p.id} slug={p.id} name={p.name}
@@ -268,7 +306,7 @@ export function AiProviderSetup({
   const accessDefaults = !reconnect ? (
     <ConnectionAccessDefaults
       companyId={companyId}
-      extra={advanced ? modelSettings : undefined}
+      extra={advanced && provider !== "gateway" && provider !== "local" ? modelSettings : undefined}
       agents={agents.data ?? []}
       sentence={connectionDefaultSummarySentence({ grantKind: ownership === "shared" ? "organization" : "user", authKind: auth === "none" ? "none" : "api_key", installChoice: allAgents ? "all" : "specific", installCount: agentIds.size })}
       capabilities={{ canCreateOrganizationGrant: canManageConnections, canSetCompanyInstall: canManageConnections }}
@@ -345,6 +383,22 @@ export function AiProviderSetup({
         >
           {(provider === "gateway" || provider === "local") && (
             <>
+              {provider === "gateway" && !reconnect && presetOptions.length > 0 && (
+                <label className="block space-y-2 text-xs text-muted-foreground">
+                  Provider
+                  <Select value={presetId} onValueChange={applyPreset} disabled={save.isPending}>
+                    <SelectTrigger aria-label="Provider" className={cn("w-full", ANALYTICS_MASK_CLASS)}>
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent className={ANALYTICS_MASK_CLASS}>
+                      {presetOptions.map((p) => (
+                        <SelectItem key={p.id} value={p.id}>{p.name}</SelectItem>
+                      ))}
+                      <SelectItem value={CUSTOM_PRESET}>Any other API</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </label>
+              )}
               <label className="block space-y-2 text-xs text-muted-foreground">
                 Provider URL
                 <Input
@@ -364,7 +418,11 @@ export function AiProviderSetup({
                 <Select
                   value={protocol}
                   onValueChange={(v) => {
-                    setProtocol(v as typeof protocol);
+                    const next = v as typeof protocol;
+                    setProtocol(next);
+                    // Formats live at different addresses; a preset without this one becomes custom.
+                    if (preset?.baseUrls[next]) setBaseUrl(preset.baseUrls[next]);
+                    else if (preset) { setPresetId(CUSTOM_PRESET); setBaseUrl(""); setApiKey(""); }
                     if (v !== "messages" && auth === "api_key")
                       setAuth("bearer");
                   }}
@@ -444,6 +502,7 @@ export function AiProviderSetup({
               </label>
             )
           }
+          {!reconnect && (provider === "gateway" || provider === "local") && modelSettings}
           {reconnect && <details><summary className="cursor-pointer text-sm text-muted-foreground">Model settings</summary>{modelSettings}</details>}
           <p className="text-xs text-muted-foreground">
             Test the connection with your chosen model in the agent’s execution

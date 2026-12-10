@@ -3710,7 +3710,11 @@ async function resolveCommandPath(
   const hasExtension =
     process.platform === "win32" && path.extname(command).length > 0;
 
-  for (const dir of dirs) {
+  for (const entry of dirs) {
+    // pnpm puts "./node_modules/.bin" on PATH. The existence check runs in this
+    // process's directory but the child starts in the agent's, so a relative
+    // match must become absolute here or the spawn fails with ENOENT.
+    const dir = path.resolve(entry);
     const candidates =
       process.platform === "win32"
         ? hasExtension

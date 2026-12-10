@@ -2198,6 +2198,14 @@ export function AgentConfigForm(props: AgentConfigFormProps) {
           {!isExternalRunner && !isCreate && selectedCompanyId && <AiConnectionField companyId={selectedCompanyId} agentId={props.agent.id} agentName={props.agent.name} adapterType={aiRoutingHarness(adapterType, eff("adapterConfig", "provider", config.provider), eff("adapterConfig", "acpxAgent", config.acpxAgent))}
             routerAdapterType={adapterType} value={aiRuntimeConnectionBindingSchema.safeParse(currentAiConnection).data}
             model={String(eff("adapterConfig", "model", config.model) ?? "")} environmentId={currentDefaultEnvironmentId || undefined} legacy
+            onUseModel={({ binding, harness, model }) => setOverlay(prev => {
+              const runtime = { ...prev.runtime, runtimeConfig: {
+                ...((prev.runtime.runtimeConfig as Record<string, unknown> | undefined) ?? runtimeConfig), aiConnection: binding } };
+              if (harness === selectedHarness) return { ...prev, runtime, adapterConfig: { ...prev.adapterConfig, model } };
+              // Same reset as choosing another harness, so old settings don't carry over.
+              return { ...prev, runtime, adapterType: harness, runner: "auto",
+                adapterConfig: { model, effort: "", modelReasoningEffort: "", variant: "", mode: "" } };
+            })}
             onChange={binding => {
               mark("runtime", "runtimeConfig", { ...(runtimeOverlay ?? runtimeConfig), aiConnection: binding });
               if (accountBoundCatalog && hashKey([modelAiBinding ?? null]) === hashKey([binding ?? null])) void refreshConnectionModels();

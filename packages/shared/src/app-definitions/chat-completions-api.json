@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "slug": "chat-completions-api",
   "name": "Chat Completions API",
-  "description": "Connect any compatible harness to a Chat Completions-compatible provider or gateway.",
+  "description": "Add Kimi, DeepSeek, NVIDIA, Qwen, Mistral, Groq or any other AI API with your own key.",
   "categories": [
     "ai"
   ],
@@ -28,7 +28,7 @@
       "ownershipModes": [
         "customer"
       ],
-      "whenToUse": "Connect any compatible harness to a Chat Completions-compatible provider or gateway.",
+      "whenToUse": "Add Kimi, DeepSeek, NVIDIA, Qwen, Mistral, Groq or any other AI API with your own key.",
       "guidanceMd": "Use your personal account or an explicitly shared company account.",
       "riskTier": "S3",
       "credentialFields": [

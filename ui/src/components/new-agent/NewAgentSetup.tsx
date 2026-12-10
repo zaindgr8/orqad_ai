@@ -5,6 +5,7 @@ import { useConnectionModels } from "../ai-connections/useConnectionModels";
 import { AgentCharacter } from "../AgentCharacter";
 import { useAgentAppearanceDraft } from "../../hooks/useAgentAppearanceDraft";
 import { AiConnectionField, aiProviderForAdapter } from "../ai-connections/AiConnectionField";
+import type { AiModelChoice } from "../ai-connections/model";
 import type { AiConnectionBinding } from "@paperclipai/shared";
 import type { AgentRunner, AgentRunnerChoice } from "@paperclipai/shared";
 import { SelectPopover } from "../ui/select";
@@ -710,6 +711,31 @@ function Setup({
     }
   }
 
+  async function chooseAddedModel({ binding, harness, model: nextModel }: AiModelChoice) {
+    setError(null);
+    if (harness === brandType) {
+      setConnection(null);
+      setRuntimeAiBinding(binding);
+      setModel(nextModel);
+      resetTest();
+      return;
+    }
+    if (!created || completed || savingRef.current) return;
+    savingRef.current = true;
+    setSaving(true);
+    try {
+      // Save the harness change on the draft; reopening setup restores it.
+      const agent = await agentsApi.update(created.id, {
+        adapterType: harness, runner: "auto", adapterConfig: { model: nextModel },
+        runtimeConfig: { ...created.runtimeConfig, aiConnection: binding },
+      }, companyId);
+      await cache.cancelQueries({ queryKey: queryKeys.agents.detail(agent.id) });
+      cache.setQueryData(queryKeys.agents.detail(agent.id), agent);
+      navigate(`/agents/new?${new URLSearchParams({ name, adapterType: harness, setupAgentId: agent.id })}`, { replace: true });
+    } catch (cause) { setError(cause instanceof Error ? cause.message : "Could not use this model."); }
+    finally { savingRef.current = false; setSaving(false); }
+  }
+
   async function saveAndExit() {
     if (pendingAntigravity) { navigate("/agents/all"); return; }
     if (savingRef.current) return;
@@ -1102,6 +1128,7 @@ function Setup({
                             environmentId={environmentId ?? undefined}
                             value={aiBinding}
                             preferAdvanced
+                            onUseModel={choice => void chooseAddedModel(choice)}
                             onChange={binding => {
                               if (binding.mode === "router") return;
                               setConnection(null);
@@ -1219,6 +1246,7 @@ function Setup({
                         </>}
                         {!connectionAdapter && aiProviderForAdapter(brandType) && (
                           <AiConnectionField companyId={companyId} agentName={name} adapterType={brandType} model={model} environmentId={environmentId ?? undefined} value={aiBinding}
+                            onUseModel={choice => void chooseAddedModel(choice)}
                             onUseHarnessAuth={multiProvider ? () => { setRuntimeAiBinding(undefined); setConnection(null); resetTest(); } : undefined}
                             onChange={binding => { binding.mode !== "router" && setRuntimeAiBinding(binding); resetTest();
                               if (accountCatalogAvailable && hashKey([aiBinding ?? null]) === hashKey([binding ?? null])) void refreshAccountModels();

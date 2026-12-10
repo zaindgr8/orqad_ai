@@ -6,6 +6,7 @@ import { agentsApi, type AdapterModel } from "@/api/agents";
 import { useCloudInstance } from "@/hooks/useCloudInstance";
 import { useCloudHarnessPolicy } from "@/hooks/useCloudHarnessPolicy";
 import { queryKeys } from "@/lib/queryKeys";
+import { useConnectionModels } from "@/components/ai-connections/useConnectionModels";
 import { ACCOUNT_BOUND_MODEL_DISCOVERY_QUERY_OPTIONS, nativeTaskModelCatalogOptions } from "@/lib/native-model-catalog";
 import { cn } from "@/lib/utils";
 import { useMobileEntityPickerViewportStyle } from "@/hooks/useMobileEntityPickerViewportStyle";
@@ -121,6 +122,10 @@ export function ComposerRunSettingsPicker({
   }, [isMuseRunner, settings, onSettingsChange]);
   const binding = aiRuntimeConnectionBindingSchema.safeParse(agent?.runtimeConfig?.aiConnection).data;
   const poolId = binding?.mode === "router" ? binding.connectionId : undefined;
+  // An agent on an added provider can only run that provider's models.
+  const routedModels = useConnectionModels(companyId, agent && binding?.mode !== "router" ? binding : undefined,
+    agent ? agentHarnessType(agent.adapterType, agent.adapterConfig) : "");
+  const connectionModels = routedModels && (routedModels.isLoading || routedModels.models.length) ? routedModels : undefined;
   const nativeCatalog = nativeTaskModelCatalogOptions(agent);
   const acpxAgent = agent?.adapterType === "paperclip_runner" && provider === "acpx" && typeof agent.adapterConfig.acpxAgent === "string" ? agent.adapterConfig.acpxAgent : undefined;
   const nativeCatalogScope = JSON.stringify(nativeCatalog ?? null);
@@ -133,7 +138,7 @@ export function ComposerRunSettingsPicker({
       environmentId: agent!.defaultEnvironmentId ?? null, provider, poolId, acpxAgent, ...nativeCatalog,
     }),
     ...(nativeCatalog ? ACCOUNT_BOUND_MODEL_DISCOVERY_QUERY_OPTIONS : {}),
-    enabled: Boolean(agent && modelSupported && !modelOptionsOverride && (!nativeCatalog || requestNativeModels)),
+    enabled: Boolean(agent && modelSupported && !modelOptionsOverride && !connectionModels && (!nativeCatalog || requestNativeModels)),
   });
   useEffect(() => {
     if (requestNativeModels) void refreshModels();
@@ -141,8 +146,8 @@ export function ComposerRunSettingsPicker({
   // The server resolves instance-declared models first and otherwise returns the
   // adapter's curated catalog. Do not replace a declared Codex list locally.
   const models: readonly (AdapterModel & { detail?: string })[] = modelOptionsOverride
-    ?? fetchedModels;
-  const catalogPending = modelsPending && !modelOptionsOverride;
+    ?? connectionModels?.models ?? fetchedModels;
+  const catalogPending = (connectionModels ? connectionModels.isLoading : modelsPending) && !modelOptionsOverride;
   const base = assigneeValue === currentAssigneeValue
     ? readComposerRunSettings(overrides, agent?.adapterType)
     : DEFAULT_COMPOSER_RUN_SETTINGS;
@@ -198,7 +203,8 @@ export function ComposerRunSettingsPicker({
     setView("settings");
     setAssigneeSearch("");
   };
-  const chooseModel = (value: string | null) => {
+  const chooseModel = (requested: string | null) => {
+    const value = requested && (routedModels?.resolveModel(requested) ?? requested);
     const nextChoices = composerEfforts(agent, value ?? configuredModel, models.map((item) => item.id));
     const preferred = selected.effort ?? getLastComposerEffort(companyId);
     onSettingsChange({ model: value, effort: preferred && nextChoices.includes(preferred) ? preferred : null, fast: false });

@@ -116,6 +116,14 @@ export function isAiRoutingCompatible(
   if (route.protocol === "messages") return harness === "claude_local";
   return ["opencode_local", "hermes_local"].includes(harness);
 }
+
+/** The harness that runs a provider when an agent's current one cannot. */
+export function aiRoutingDefaultHarness(route: Pick<AiProviderRouting, "kind" | "protocol">): string {
+  if (route.kind === "bedrock" || (route.kind !== "openrouter" && route.protocol === "messages")) return "claude_local";
+  if (route.kind !== "openrouter" && route.protocol === "responses") return "codex_local";
+  return "opencode_local";
+}
+
 export function aiRoutingBaseUrl(
   route: AiProviderRouting,
   harness: string,

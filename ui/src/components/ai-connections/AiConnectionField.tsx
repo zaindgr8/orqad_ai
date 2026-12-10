@@ -18,7 +18,7 @@ import { AiConnectionSelect } from "./AiConnectionSelect";
 import { AiProviderSetup } from "./AiProviderSetup";
 import { AiConnectionCredentialStep } from "./AiConnectionCredentialStep";
 import { AiConnectionLegacyNotice } from "./AiConnectionManagement";
-import { aiConnectionDisplayLabel, isAiConnectionCompatibleForSelection } from "./model";
+import { aiConnectionDisplayLabel, aiModelChoice, isAiConnectionCompatibleForSelection, type AiModelChoice } from "./model";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
@@ -93,6 +93,7 @@ export function AiConnectionField({
   preferAdvanced = false,
   routerAdapterType,
   onUseHarnessAuth,
+  onUseModel,
 }: {
   companyId: string;
   agentId?: string;
@@ -107,6 +108,8 @@ export function AiConnectionField({
   preferAdvanced?: boolean;
   routerAdapterType?: string;
   onUseHarnessAuth?: () => void;
+  /** Sets connection, model and, when needed, harness together. */
+  onUseModel?: (choice: AiModelChoice) => void;
 }) {
   const piProvider = adapterType === "pi_local" ? model?.split("/")[0] : undefined;
   const provider = adapterType === "pi_local" && ["anthropic", "openai", "google", "openrouter"].includes(piProvider ?? "")
@@ -116,6 +119,7 @@ export function AiConnectionField({
   const restoreFocus = (event: Event) => { event.preventDefault(); returnFocus.current?.focus(); };
   const [adopting, setAdopting] = useState(false);
   const [pendingAdoption, setPendingAdoption] = useState<AiRuntimeConnectionBinding>();
+  const [pendingModel, setPendingModel] = useState<AiModelChoice>();
   const [connecting, setConnecting] = useState(false);
   const [advancedSetup, setAdvancedSetup] = useState(false);
   const viewGeneration = useRef(0);
@@ -132,9 +136,15 @@ export function AiConnectionField({
   const [allAgents, setAllAgents] = useState(true);
   const [savedAccount, setSavedAccount] = useState<{ connectionId: string; grantId: string; method: AiAuthMethod }>();
   const changeBinding = (next: AiRuntimeConnectionBinding) => {
+    setPendingModel(undefined);
     if (legacy && !value) { if (!connecting) returnFocus.current = document.activeElement as HTMLElement; setPendingAdoption(next); }
     else onChange(next);
   };
+  const applyModel = onUseModel && ((choice: AiModelChoice) => {
+    if (!legacy || value) return onUseModel(choice);
+    changeBinding(choice.binding);
+    setPendingModel(choice);
+  });
   const client = useQueryClient();
   const accounts = useQuery({
     queryKey: ["ai-connections", companyId, agentId],
@@ -206,6 +216,7 @@ export function AiConnectionField({
         adapterType={adapterType}
         model={model}
         onUseHarnessAuth={onUseHarnessAuth}
+        onUseModel={applyModel}
         requirement={{ companyId, provider }}
         connections={accounts.data?.connections ?? []}
         value={value}
@@ -253,7 +264,9 @@ export function AiConnectionField({
             </Button>
             <Button
               onClick={() => {
-                if (pendingAdoption) onChange(pendingAdoption);
+                if (pendingModel) onUseModel?.(pendingModel);
+                else if (pendingAdoption) onChange(pendingAdoption);
+                setPendingModel(undefined);
                 setPendingAdoption(undefined);
               }}
             >
@@ -279,11 +292,17 @@ export function AiConnectionField({
             advancedOnly={preferAdvanced}
             initialProtocol={adapterType === "claude_local" ? "messages" : adapterType === "codex_local" ? "responses" : "chat"}
             onCancel={() => preferAdvanced ? closeConnection() : showSetup(false)}
-            onComplete={binding => {
+            onComplete={async binding => {
+              if (generation !== viewGeneration.current) return;
+              // A just-added model may need a different harness or model ID.
+              const refreshed = applyModel ? await accounts.refetch() : undefined;
               if (generation !== viewGeneration.current) return;
               void client.invalidateQueries({ queryKey: ["ai-connections", companyId] });
               closeConnection();
-              changeBinding(binding);
+              const added = refreshed?.data?.connections.find(c => c.id === binding.connectionId && c.grantId === binding.grantId);
+              const choice = added && aiModelChoice(added, adapterType);
+              if (choice) applyModel?.(choice);
+              else changeBinding(binding);
             }}
           /> : <>
           {savedAccount ? <div className="space-y-4">

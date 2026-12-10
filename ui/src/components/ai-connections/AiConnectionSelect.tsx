@@ -2,20 +2,23 @@ import { useId } from "react";
 import { Plus, UserRound } from "lucide-react";
 import {
   aiConnectionCatalogSlug,
-  type AiConnectionBinding,
 } from "@paperclipai/shared";
 import {
   Select,
   SelectContent,
+  SelectGroup,
   SelectItem,
+  SelectLabel,
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
 import { AppLogo } from "@/pages/apps/AppLogo";
 import { Button } from "@/components/ui/button";
-import { aiConnectionDisplayLabel, aiConnectionProblem, isAiConnectionCompatibleForSelection, personalAiDefault } from "./model";
+import { aiConnectionBinding, aiConnectionDisplayLabel, aiConnectionProblem, aiModelChoice, isAiConnectionCompatibleForSelection, personalAiDefault } from "./model";
 import type { AiConnectionPickerProps } from "./AiConnectionPicker";
-import type { AiConnectionSummary } from "./model";
+import type { AiConnectionSummary, AiModelChoice } from "./model";
+import { aiRoutingModel } from "@paperclipai/shared";
+import { getAdapterLabel } from "@/adapters/adapter-display-registry";
 import { ANALYTICS_MASK_CLASS } from "@/lib/analytics/privacy";
 import { cn } from "@/lib/utils";
 
@@ -44,7 +47,8 @@ export function AiConnectionSelect({
   adapterType,
   model,
   onUseHarnessAuth,
-}: AiConnectionPickerProps & { adapterType: string; model?: string; onUseHarnessAuth?: () => void }) {
+  onUseModel,
+}: AiConnectionPickerProps & { adapterType: string; model?: string; onUseModel?: (choice: AiModelChoice) => void; onUseHarnessAuth?: () => void }) {
   const selectId = useId();
   const personal = personalAiDefault(connections, requirement, currentUserId);
   const selected =
@@ -69,6 +73,16 @@ export function AiConnectionSelect({
         Number(Boolean(a.routing)) - Number(Boolean(b.routing)) ||
         a.name.localeCompare(b.name),
     );
+  // Models added on connections this agent's harness cannot run. Choosing one
+  // moves the agent to the harness that can.
+  const otherModels = onUseModel
+    ? connections
+        .filter((c) => c.companyId === requirement.companyId && !compatible.includes(c) && c.id !== selected?.id && !aiConnectionProblem(c))
+        .flatMap((c) => (c.routing?.models ?? []).flatMap((m) => {
+          const choice = aiModelChoice(c, adapterType, m.id);
+          return choice ? [{ key: `model:${c.id}:${m.id}`, connection: c, label: m.label ?? m.id, choice }] : [];
+        }))
+    : [];
   const unavailable = Boolean(
     value &&
       value.mode !== "responsible_user" &&
@@ -96,15 +110,17 @@ export function AiConnectionSelect({
         method: personal?.method ?? "api_key",
         mode: "responsible_user",
       });
+    const other = otherModels.find((item) => item.key === id);
+    if (other) return onUseModel?.(other.choice);
     const connection = compatible.find((c) => c.id === id);
     if (!connection || aiConnectionProblem(connection)) return;
-    onChange({
-      provider: connection.provider,
-      method: connection.method,
-      mode: connection.ownership === "shared" ? "shared" : "delegated",
-      connectionId: connection.id,
-      grantId: connection.grantId,
-    } satisfies AiConnectionBinding);
+    const routing = connection.routing;
+    // The agent's old model does not exist on this account, so take one that does.
+    const choice = onUseModel && routing?.models.length
+      && !routing.models.some((m) => aiRoutingModel(routing, adapterType, m.id) === model)
+      ? aiModelChoice(connection, adapterType) : undefined;
+    if (choice) return onUseModel?.(choice);
+    onChange(aiConnectionBinding(connection));
   };
   return (
     <div className="space-y-2">
@@ -156,6 +172,14 @@ export function AiConnectionSelect({
               {!canUseDefault && " · Incompatible with this harness and model"}
             </SelectItem>
           )}
+          {otherModels.length > 0 && <SelectGroup>
+            <SelectLabel>Other added models</SelectLabel>
+            {otherModels.map(({ key, connection, label, choice }) => (
+              <SelectItem key={key} value={key}>
+                <ConnectionLabel connection={connection} label={`${label} · ${connection.name} · Runs on ${getAdapterLabel(choice.harness)}`} wrap />
+              </SelectItem>
+            ))}
+          </SelectGroup>}
           <SelectItem value="connect">
             <span className="flex size-5 shrink-0 items-center justify-center"><Plus className="size-4" /></span>
             Connect an account…
