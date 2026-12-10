@@ -154,6 +154,16 @@ export type SignupApplication = {
   appliedAt: string;
 };
 
+/** Someone already approved, with the link that starts their onboarding. */
+export type ApprovedSignup = {
+  userId: string;
+  email: string;
+  companyName: string;
+  approvedAt: string;
+  onboardingPath: string;
+  onboardingUrl: string | null;
+};
+
 export type CompanyUserDirectoryEntry = {
   principalId: string;
   status: "active";
@@ -412,8 +422,11 @@ export const accessApi = {
   listSignupApplications: () =>
     api.get<SignupApplication[]>("/admin/signup-applications"),
 
+  listApprovedSignups: () =>
+    api.get<ApprovedSignup[]>("/admin/signup-applications/approved"),
+
   approveSignupApplication: (userId: string) =>
-    api.post<{ userId: string; companyId: string; companyName: string }>(
+    api.post<{ userId: string; companyName: string; emailStatus: "sent" | "skipped" | "failed" }>(
       `/admin/signup-applications/${encodeURIComponent(userId)}/approve`,
       {},
     ),

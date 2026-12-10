@@ -1,13 +1,13 @@
 import { logger } from "../middleware/logger.js";
 
 /**
- * Tells the operator by email that someone signed up and is waiting on the
- * waitlist. Sent through Resend's HTTP API. The recipients, sender and key are
+ * Sign-up emails: tells the operator that someone is waiting on the waitlist,
+ * and sends an approved applicant their onboarding link. Sent through Resend's HTTP API. The recipients, sender and key are
  * deployment settings (environment variables), never hardcoded here.
  *
  *   RESEND_API_KEY                 Resend API key
  *   RESEND_FROM                    verified sender, for example "Orqad <hello@example.com>"
- *   PAPERCLIP_SIGNUP_NOTIFY_EMAIL  one or more recipients, comma separated
+ *   PAPERCLIP_SIGNUP_NOTIFY_EMAIL  operator recipients, comma separated (not needed for approval emails)
  */
 
 export const SIGNUP_REVIEW_PATH = "/company/settings/instance/access";
@@ -79,21 +79,81 @@ export async function notifySignup(
     );
     return "skipped";
   }
+  return sendEmail(config.apiKey, buildSignupNotificationEmail(applicant, config), "sign-up notification", options.fetchImpl);
+}
+
+type EmailResult = "sent" | "skipped" | "failed";
+
+interface EmailMessage {
+  from: string;
+  to: string[];
+  subject: string;
+  text: string;
+  html: string;
+}
+
+/** Never throws: the caller's work is already done, so a mail problem is only logged. */
+async function sendEmail(
+  apiKey: string,
+  message: EmailMessage,
+  label: string,
+  fetchImpl: typeof fetch = fetch,
+): Promise<EmailResult> {
   try {
-    const response = await (options.fetchImpl ?? fetch)("https://api.resend.com/emails", {
+    const response = await fetchImpl("https://api.resend.com/emails", {
       method: "POST",
-      headers: { Authorization: `Bearer ${config.apiKey}`, "Content-Type": "application/json" },
-      body: JSON.stringify(buildSignupNotificationEmail(applicant, config)),
+      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+      body: JSON.stringify(message),
       signal: AbortSignal.timeout(10_000),
     });
     if (!response.ok) {
       const detail = await response.text().catch(() => "");
-      logger.warn({ status: response.status, detail: detail.slice(0, 500) }, "sign-up notification email was rejected");
+      logger.warn({ status: response.status, detail: detail.slice(0, 500) }, `${label} email was rejected`);
       return "failed";
     }
     return "sent";
   } catch (error) {
-    logger.warn({ err: error }, "sign-up notification email could not be sent");
+    logger.warn({ err: error }, `${label} email could not be sent`);
     return "failed";
   }
+}
+
+/** The app's public address plus a path, or null when no public address is set. */
+export function publicAppUrl(path: string, env: NodeJS.ProcessEnv = process.env): string | null {
+  const base = env.PAPERCLIP_PUBLIC_URL?.trim().replace(/\/+$/, "");
+  return base ? `${base}${path}` : null;
+}
+
+export function buildApprovalEmail(applicant: { name?: string | null; email: string }, onboardingUrl: string, from: string): EmailMessage {
+  const greeting = applicant.name?.trim() ? `Hi ${applicant.name.trim()},` : "Hi,";
+  return {
+    from,
+    to: [applicant.email],
+    subject: "You're in: set up your Orqad squad",
+    text: [
+      greeting,
+      "Your Orqad account is approved.",
+      `Set up your squad here: ${onboardingUrl}`,
+      "Sign in with the email and password you signed up with.",
+    ].join("\n\n"),
+    html: [
+      `<p>${escapeHtml(greeting)}</p>`,
+      "<p>Your Orqad account is approved.</p>",
+      `<p><a href="${escapeHtml(onboardingUrl)}">Set up your squad</a></p>`,
+      "<p>Sign in with the email and password you signed up with.</p>",
+    ].join(""),
+  };
+}
+
+/** Sends an approved applicant their onboarding link. "skipped" means email is not set up. */
+export async function notifySignupApproved(
+  applicant: { name?: string | null; email: string },
+  onboardingUrl: string | null,
+  options: { env?: NodeJS.ProcessEnv; fetchImpl?: typeof fetch } = {},
+): Promise<EmailResult> {
+  const env = options.env ?? process.env;
+  const apiKey = env.RESEND_API_KEY?.trim();
+  const from = env.RESEND_FROM?.trim();
+  if (!apiKey || !from || !onboardingUrl) return "skipped";
+  return sendEmail(apiKey, buildApprovalEmail(applicant, onboardingUrl, from), "sign-up approval", options.fetchImpl);
 }

@@ -23,6 +23,8 @@ import { clearCloudSignInAttempt } from "@/lib/cloud-sign-in";
 
 /** Poll while the server reports `starting`; outages are polled by `lib/connectivity`. */
 const SERVER_STARTING_POLL_MS = 5_000;
+/** How often the waitlist screen checks whether an admin has approved the account. */
+const WAITLIST_POLL_MS = 20_000;
 
 export function CloudAccessError({
   temporary,
@@ -58,13 +60,22 @@ export function CloudAccessError({
 
 function NoBoardAccessPage() {
   const signOut = useSignOut();
+  const queryClient = useQueryClient();
+  useEffect(() => {
+    const timer = setInterval(() => {
+      void queryClient.invalidateQueries({ queryKey: queryKeys.auth.session });
+      void queryClient.invalidateQueries({ queryKey: queryKeys.access.currentBoardAccess });
+      void queryClient.invalidateQueries({ queryKey: queryKeys.companies.all });
+    }, WAITLIST_POLL_MS);
+    return () => clearInterval(timer);
+  }, [queryClient]);
   return (
     <div className="mx-auto max-w-xl px-4 py-10">
       <Card className="block space-y-3 p-6">
         <h1 className="text-xl font-semibold">You're on the waitlist</h1>
         <p className="text-sm text-muted-foreground">
-          Thanks for signing up. An admin will review your application, and once it's approved you'll get your own
-          workspace here. Sign in again later to check.
+          Thanks for signing up. An admin will review your application and share a link to set up your squad once
+          it's approved. If you keep this page open, it moves on by itself.
         </p>
         <p className="text-sm text-muted-foreground">
           Were you invited to an existing organization? Open the invite link you were sent while signed in to this

@@ -1,6 +1,6 @@
 import { and, desc, eq, inArray } from "drizzle-orm";
 import type { Db } from "@paperclipai/db";
-import { authUsers, companyMemberships, instanceUserRoles } from "@paperclipai/db";
+import { activityLog, authUsers, companies, companyMemberships, instanceUserRoles } from "@paperclipai/db";
 import { conflict, notFound } from "../errors.js";
 import { accessService } from "./access.js";
 import { companyService } from "./companies.js";
@@ -21,8 +21,28 @@ export interface SignupApplication {
   appliedAt: string;
 }
 
+/** Someone an admin has let in, with where their first visit should land. */
+export interface ApprovedSignup {
+  userId: string;
+  email: string;
+  companyName: string;
+  approvedAt: string;
+  onboardingPath: string;
+}
+
+const APPROVED_ACTION = "signup_application.approved";
+const RECENT_APPROVALS = 10;
+
+/**
+ * The onboarding page of an approved applicant's own organization. It holds no
+ * secret: the applicant still signs in with the password they chose.
+ */
+export function onboardingPathFor(issuePrefix: string): string {
+  return `/${issuePrefix}/onboarding`;
+}
+
 export interface SignupWaitlistDeps {
-  createWorkspace?: (input: { name: string; ownerUserId: string }) => Promise<{ id: string; name: string }>;
+  createWorkspace?: (input: { name: string; ownerUserId: string }) => Promise<{ id: string; name: string; issuePrefix: string }>;
 }
 
 /** The organization name an approved applicant starts with. */
@@ -39,7 +59,7 @@ export function signupWaitlistService(db: Db, deps: SignupWaitlistDeps = {}) {
     deps.createWorkspace ??
     (async ({ name, ownerUserId }) => {
       const company = await companyService(db).create({ name, defaultResponsibleUserId: ownerUserId });
-      return { id: company.id, name: company.name };
+      return { id: company.id, name: company.name, issuePrefix: company.issuePrefix };
     });
 
   async function pendingUserIds(userIds: string[]): Promise<Set<string>> {
@@ -107,12 +127,42 @@ export function signupWaitlistService(db: Db, deps: SignupWaitlistDeps = {}) {
         companyId: company.id,
         actorType: "user",
         actorId: actorUserId,
-        action: "signup_application.approved",
+        action: APPROVED_ACTION,
         entityType: "company",
         entityId: company.id,
         details: { applicantUserId: user.id, applicantEmail: user.email, name: company.name },
       });
-      return { userId: user.id, companyId: company.id, companyName: company.name };
+      return {
+        userId: user.id,
+        name: user.name,
+        email: user.email,
+        companyId: company.id,
+        companyName: company.name,
+        onboardingPath: onboardingPathFor(company.issuePrefix),
+      };
+    },
+
+    /** The latest approvals, so an admin can share an onboarding link again. */
+    async listApproved(): Promise<ApprovedSignup[]> {
+      const rows = await db
+        .select({
+          details: activityLog.details,
+          approvedAt: activityLog.createdAt,
+          companyName: companies.name,
+          issuePrefix: companies.issuePrefix,
+        })
+        .from(activityLog)
+        .innerJoin(companies, eq(activityLog.companyId, companies.id))
+        .where(eq(activityLog.action, APPROVED_ACTION))
+        .orderBy(desc(activityLog.createdAt))
+        .limit(RECENT_APPROVALS);
+      return rows.map((row) => ({
+        userId: String(row.details?.applicantUserId ?? ""),
+        email: String(row.details?.applicantEmail ?? ""),
+        companyName: row.companyName,
+        approvedAt: row.approvedAt.toISOString(),
+        onboardingPath: onboardingPathFor(row.issuePrefix),
+      }));
     },
 
     /** Removes the applicant's account. Sessions and credentials go with it. */

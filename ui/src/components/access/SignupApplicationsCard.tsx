@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { UserPlus } from "lucide-react";
-import { accessApi, type SignupApplication } from "@/api/access";
+import { Check, Copy, UserPlus } from "lucide-react";
+import { accessApi, type ApprovedSignup, type SignupApplication } from "@/api/access";
 import { QueryErrorState, useQueryView } from "@/components/QueryView";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -10,6 +10,46 @@ import { queryKeys } from "@/lib/queryKeys";
 
 function describeError(error: unknown): string {
   return error instanceof Error && error.message ? error.message : "Something went wrong. Try again.";
+}
+
+function onboardingLink(signup: ApprovedSignup): string {
+  return signup.onboardingUrl ?? `${window.location.origin}${signup.onboardingPath}`;
+}
+
+/** One approved person: their onboarding link, ready to copy or email. */
+function ApprovedRow({ signup }: { signup: ApprovedSignup }) {
+  const [copied, setCopied] = useState(false);
+  const { pushToast } = useToast();
+  const link = onboardingLink(signup);
+  const subject = "You're in: set up your Orqad squad";
+  const body = `Hi,\n\nYour Orqad account is approved. Set up your squad here:\n${link}\n\nSign in with the email and password you signed up with.`;
+  const mailto = `mailto:${encodeURIComponent(signup.email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  return (
+    <li className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border px-3 py-3">
+      <div className="min-w-0">
+        <div className="truncate font-medium">{signup.email}</div>
+        <div className="break-all text-sm text-muted-foreground select-all">{link}</div>
+      </div>
+      <div className="flex items-center gap-2">
+        <Button asChild size="sm" variant="outline">
+          <a href={mailto}>Write email</a>
+        </Button>
+        <Button
+          size="sm"
+          variant="outline"
+          onClick={() => {
+            navigator.clipboard.writeText(link).then(
+              () => setCopied(true),
+              () => pushToast({ title: "Could not copy", body: "Select the link and copy it instead.", tone: "error" }),
+            );
+          }}
+        >
+          {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
+          {copied ? "Copied" : "Copy link"}
+        </Button>
+      </div>
+    </li>
+  );
 }
 
 /**
@@ -27,7 +67,13 @@ export function SignupApplicationsCard() {
   });
   const applicationsView = useQueryView(applicationsQuery);
 
+  const approvedQuery = useQuery({
+    queryKey: queryKeys.access.approvedSignups,
+    queryFn: () => accessApi.listApprovedSignups(),
+  });
+
   const refresh = async () => {
+    await queryClient.invalidateQueries({ queryKey: queryKeys.access.approvedSignups });
     await queryClient.invalidateQueries({ queryKey: queryKeys.access.signupApplications });
     await queryClient.invalidateQueries({ queryKey: ["access", "admin-users"] });
   };
@@ -36,7 +82,12 @@ export function SignupApplicationsCard() {
     mutationFn: (application: SignupApplication) => accessApi.approveSignupApplication(application.userId),
     onSuccess: async (result, application) => {
       await refresh();
-      pushToast({ title: `${application.name || application.email} approved`, body: `They now own ${result.companyName}.`, tone: "success" });
+      pushToast({ title: `${application.name || application.email} approved`, body:
+          result.emailStatus === "sent"
+            ? "We emailed them their onboarding link."
+            : "No email was sent. Copy their onboarding link below and share it with them.",
+        tone: result.emailStatus === "sent" ? "success" : "warn",
+      });
     },
     onError: (error) => pushToast({ title: "Could not approve", body: describeError(error), tone: "error" }),
   });
@@ -66,7 +117,7 @@ export function SignupApplicationsCard() {
         )}
       </div>
       <p className="text-sm text-muted-foreground">
-        People who signed up wait here. Approve to give them their own organization, or decline to remove the account.
+        People who signed up wait here. Approve to give them their own organization and onboarding link, or decline to remove the account.
       </p>
 
       {applicationsView.kind === "error" ? (
@@ -121,6 +172,16 @@ export function SignupApplicationsCard() {
             );
           })}
         </ul>
+      )}
+
+      {approvedQuery.data && approvedQuery.data.length > 0 && (
+        <div className="space-y-2">
+          <h3 className="text-sm font-semibold">Recently approved</h3>
+          <p className="text-sm text-muted-foreground">Share the link so they can sign in and set up their squad.</p>
+          <ul className="space-y-2">
+            {approvedQuery.data.map((signup) => <ApprovedRow key={`${signup.userId}-${signup.approvedAt}`} signup={signup} />)}
+          </ul>
+        </div>
       )}
     </Card>
   );

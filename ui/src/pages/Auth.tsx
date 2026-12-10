@@ -23,7 +23,7 @@ export function AuthPage() {
   const queryClient = useQueryClient();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const [mode, setMode] = useState<AuthMode>("sign_in");
+  const [mode, setMode] = useState<AuthMode>(() => (searchParams.get("mode") === "sign_up" ? "sign_up" : "sign_in"));
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -139,7 +139,9 @@ export function AuthPage() {
           <p className="mt-1 text-sm text-muted-foreground">
             {mode === "sign_in"
               ? "Use your email and password to access this instance."
-              : "Create an account for this instance. Email confirmation is not required in v1."}
+              : nextPath.startsWith("/invite/")
+                ? "Create an account to accept your invite."
+                : "Sign up to join the waitlist. Once an admin approves you, you'll get a link to set up your squad."}
           </p>
 
           <form

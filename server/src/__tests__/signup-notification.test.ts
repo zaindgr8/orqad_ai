@@ -3,6 +3,8 @@ import {
   SIGNUP_REVIEW_PATH,
   buildSignupNotificationEmail,
   notifySignup,
+  notifySignupApproved,
+  publicAppUrl,
   readSignupNotificationConfig,
 } from "../services/signup-notification.js";
 
@@ -47,5 +49,31 @@ describe("sign-up notification", () => {
     const broken = vi.fn().mockRejectedValue(new Error("network down"));
     await expect(notifySignup({ email: "a@example.com" }, { env, fetchImpl: broken })).resolves.toBe("failed");
     await expect(notifySignup({ email: "a@example.com" }, { env: {} as NodeJS.ProcessEnv })).resolves.toBe("skipped");
+  });
+});
+
+describe("approval email", () => {
+  const applicant = { name: "Ada <b>", email: "ada@example.com" };
+  const url = publicAppUrl("/ADA/onboarding", env);
+
+  it("sends the applicant their onboarding link, with no operator address needed", async () => {
+    const fetchImpl = vi.fn(async () => new Response("{}", { status: 200 }));
+    const result = await notifySignupApproved(applicant, url, {
+      env: { ...env, PAPERCLIP_SIGNUP_NOTIFY_EMAIL: "" },
+      fetchImpl: fetchImpl as unknown as typeof fetch,
+    });
+    expect(result).toBe("sent");
+    const [, init] = fetchImpl.mock.calls[0] as unknown as [string, RequestInit];
+    const message = JSON.parse(String(init.body));
+    expect(message.to).toEqual(["ada@example.com"]);
+    expect(message.text).toContain("https://app.example.com/ADA/onboarding");
+    expect(message.html).not.toContain("<b>");
+  });
+
+  it("reports skipped without email settings and failed when Resend refuses", async () => {
+    expect(await notifySignupApproved(applicant, url, { env: {} as NodeJS.ProcessEnv })).toBe("skipped");
+    expect(await notifySignupApproved(applicant, null, { env })).toBe("skipped");
+    const refuse = (async () => new Response("no", { status: 403 })) as unknown as typeof fetch;
+    expect(await notifySignupApproved(applicant, url, { env, fetchImpl: refuse })).toBe("failed");
   });
 });

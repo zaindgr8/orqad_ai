@@ -52,7 +52,7 @@ describeEmbeddedPostgres("signupWaitlistService", () => {
         const [company] = await db
           .insert(companies)
           .values({ name, issuePrefix: `T${randomUUID().slice(0, 6).toUpperCase()}` })
-          .returning({ id: companies.id, name: companies.name });
+          .returning({ id: companies.id, name: companies.name, issuePrefix: companies.issuePrefix });
         return company!;
       },
     });
@@ -72,6 +72,10 @@ describeEmbeddedPostgres("signupWaitlistService", () => {
     const result = await service().approve(applicant, "admin-user");
 
     expect(result.companyName).toBe("Ada's workspace");
+    expect(result.onboardingPath).toMatch(/^\/T[A-Z0-9]+\/onboarding$/);
+    expect(await service().listApproved()).toMatchObject([
+      { userId: applicant, email: result.email, onboardingPath: result.onboardingPath },
+    ]);
     const memberships = await db.select().from(companyMemberships).where(eq(companyMemberships.principalId, applicant));
     expect(memberships).toMatchObject([{ companyId: result.companyId, membershipRole: "owner", status: "active" }]);
     expect(await service().listPending()).toEqual([]);

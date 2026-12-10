@@ -90,6 +90,7 @@ import {
   type InviteRateLimiter,
 } from "../services/invite-rate-limit.js";
 import { logger } from "../middleware/logger.js";
+import { notifySignupApproved, publicAppUrl } from "../services/signup-notification.js";
 import { signupWaitlistService } from "../services/signup-waitlist.js";
 import { validate } from "../middleware/validate.js";
 import { collectReachableInterfaceHosts } from "../runtime-api.js";
@@ -4797,13 +4798,22 @@ export function accessRoutes(
     res.json(await signupWaitlist.listPending());
   });
 
+  router.get("/admin/signup-applications/approved", async (req, res) => {
+    await assertInstanceAdmin(req);
+    assertAccessAdminVisible();
+    const approved = await signupWaitlist.listApproved();
+    res.json(approved.map((row) => ({ ...row, onboardingUrl: publicAppUrl(row.onboardingPath) })));
+  });
+
   router.post("/admin/signup-applications/:userId/approve", async (req, res) => {
     await assertInstanceAdmin(req);
     assertAccessAdminVisible();
     const actorUserId = req.actor.userId ?? "board";
     const result = await signupWaitlist.approve(req.params.userId as string, actorUserId);
-    logger.info({ applicantUserId: result.userId, companyId: result.companyId, actorUserId }, "sign-up application approved");
-    res.status(201).json(result);
+    const onboardingUrl = publicAppUrl(result.onboardingPath);
+    const email = await notifySignupApproved(result, onboardingUrl);
+    logger.info({ applicantUserId: result.userId, companyId: result.companyId, actorUserId, email }, "sign-up application approved");
+    res.status(201).json({ ...result, onboardingUrl, emailStatus: email });
   });
 
   router.post("/admin/signup-applications/:userId/decline", async (req, res) => {

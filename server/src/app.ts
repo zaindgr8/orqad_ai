@@ -81,6 +81,8 @@ import { httpLogger, errorHandler } from "./middleware/index.js";
 import { skillAccessRequestContext } from "./services/skill-access.js";
 import { actorMiddleware } from "./middleware/auth.js";
 import { boardMutationGuard } from "./middleware/board-mutation-guard.js";
+import { hostExecutionGuard } from "./middleware/host-execution-guard.js";
+import { configureHostExecutionPolicy } from "./services/host-execution-policy.js";
 import {
   privateHostnameGuard,
   resolvePrivateHostnameAllowSet,
@@ -780,6 +782,9 @@ export async function createApp(
   const agentAvatars = agentAvatarRoutes();
   api.use(agentAvatars.router);
   api.use(boardMutationGuard());
+  // Before every route: only admins may set up what runs on this computer.
+  configureHostExecutionPolicy({ deploymentMode: opts.deploymentMode });
+  api.use(hostExecutionGuard(db));
   api.use("/health", health);
   api.use(openApiRoutes());
   api.use("/cloud", cloudRoutes());

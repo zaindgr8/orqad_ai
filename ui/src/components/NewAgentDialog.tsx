@@ -3,12 +3,16 @@ import { useCompany } from "../context/CompanyContext";
 import { ExternalAgentInviteDialog } from "./new-agent/ExternalAgentInviteDialog";
 import { useNavigate } from "@/lib/router";
 import { useDialog } from "../context/DialogContext";
+import { useCanSetUpAgents } from "../hooks/useCanSetUpAgents";
+import { AgentSetupAdminNotice } from "./AgentSetupAdminNotice";
 import { AgentBasicsDialog } from "./new-agent/AgentBasicsDialog";
 
 export function NewAgentDialog() {
   const { newAgentOpen, closeNewAgent } = useDialog();
   const { selectedCompanyId } = useCompany();
-  if (!newAgentOpen) return null;
+  const canSetUpAgents = useCanSetUpAgents(newAgentOpen);
+  if (!newAgentOpen || canSetUpAgents === undefined) return null;
+  if (!canSetUpAgents) return <AgentSetupAdminNotice onClose={closeNewAgent} />;
   return <NewAgentDialogContent key={selectedCompanyId} companyId={selectedCompanyId} onClose={closeNewAgent} />;
 }
 

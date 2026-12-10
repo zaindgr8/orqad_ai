@@ -1,4 +1,7 @@
 import { useEffect, type ReactNode } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { authApi } from "@/api/auth";
+import { queryKeys } from "@/lib/queryKeys";
 import { Link, useLocation } from "@/lib/router";
 import { ORQAD_REPO_URL } from "./LandingSections";
 import { OrqadLogo, OrqadMark } from "../components/OrqadMark";
@@ -20,7 +23,33 @@ export function orqadAppHref(
   return base ? `${base}${path}` : null;
 }
 
-export function AppLink({ className, to = ORQAD_APP_HOME_PATH, children }: { className?: string; to?: string; children: ReactNode }) {
+/** Where a visitor without an account starts: the sign-up form, then on to `next`. */
+export function orqadSignUpPath(next: string = ORQAD_APP_HOME_PATH): string {
+  return `/auth?mode=sign_up&next=${encodeURIComponent(next)}`;
+}
+
+/**
+ * Whether this visitor is signed in. The separately hosted site cannot see the
+ * app's session, so there everyone counts as signed out; the app's sign-in page
+ * sends people who already have a session straight on.
+ */
+function useSignedIn(): boolean {
+  const { data } = useQuery({
+    queryKey: queryKeys.auth.session,
+    queryFn: () => authApi.getSession(),
+    enabled: orqadAppHref() === null,
+    retry: false,
+  });
+  return !!data;
+}
+
+/** Opens the app for people who are signed in, and the sign-up form for everyone else. */
+export function AppLink({ to = ORQAD_APP_HOME_PATH, ...rest }: { className?: string; to?: string; children: ReactNode }) {
+  const signedIn = useSignedIn();
+  return <AppPathLink to={signedIn ? to : orqadSignUpPath(to)} {...rest} />;
+}
+
+function AppPathLink({ className, to, children }: { className?: string; to: string; children: ReactNode }) {
   const external = orqadAppHref(undefined, to);
   if (external) return <a href={external} className={className}>{children}</a>;
   return <Link to={to} className={className}>{children}</Link>;
@@ -31,6 +60,7 @@ export const SALES_MARKETING_PATH = "/solutions/sales-marketing";
 /** Header, footer and motion shared by every public page. */
 export function LandingShell({ title, children }: { title: string; children: ReactNode }) {
   const { pathname, hash } = useLocation();
+  const signedIn = useSignedIn();
   // On the home page the menu jumps; elsewhere it goes home first.
   const base = pathname === "/" ? "" : "/";
 
@@ -84,8 +114,9 @@ export function LandingShell({ title, children }: { title: string; children: Rea
             <Link to={SALES_MARKETING_PATH} className="orqad-nav-link max-md:hidden">Sales &amp; marketing</Link>
             <a href={`${base}#costs`} className="orqad-nav-link max-md:hidden">Costs</a>
             <a href={`${base}#questions`} className="orqad-nav-link max-md:hidden">Questions</a>
+            {!signedIn && <AppPathLink to="/auth" className="orqad-nav-link whitespace-nowrap">Sign in</AppPathLink>}
             <AppLink className="orqad-button orqad-button-primary">
-              Open dashboard
+              {signedIn ? "Open dashboard" : "Join waitlist"}
             </AppLink>
           </nav>
         </div>
@@ -102,7 +133,7 @@ export function LandingShell({ title, children }: { title: string; children: Rea
             </p>
           </div>
           <div className="flex flex-col items-start gap-3 text-sm">
-            <AppLink className="font-semibold text-primary">Open dashboard</AppLink>
+            <AppLink className="font-semibold text-primary">{signedIn ? "Open dashboard" : "Join waitlist"}</AppLink>
             <Link to={SALES_MARKETING_PATH} className="font-semibold text-primary">Sales &amp; marketing team</Link>
             <a href={ORQAD_REPO_URL} className="font-semibold text-primary">Code on GitHub</a>
             <span className="flex items-center gap-2 text-muted-foreground">

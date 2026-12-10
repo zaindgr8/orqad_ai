@@ -1,3 +1,4 @@
+import { HOST_EXECUTION_DENIED_CODE, HOST_RUN_DENIED_MESSAGE, mayRunOnHost } from "./host-execution-policy.js";
 import { registerHeldPreparationResumer } from "./interrupted-preparation-hold-settlement.js";
 import { antigravitySwarmQuotaScope } from "./antigravity-swarm.js";
 import { registerCompletedTurnCleanupResumer } from "./native-runtime/completed-turn-cleanup-hold-settlement.js";
@@ -2251,6 +2252,13 @@ export function heartbeatService(
         return;
       }
       let agent = loadedAgent;
+
+      // Nothing may start on this computer for an organization no admin has joined.
+      if (!(await mayRunOnHost(db, run.companyId))) {
+        throw new ConfigurationIncompleteFailure(HOST_RUN_DENIED_MESSAGE, {
+          configurationIncomplete: { reason: HOST_EXECUTION_DENIED_CODE, companyId: run.companyId, agentId: agent.id },
+        });
+      }
 
       // The claimed adapter identity is immutable recovery evidence. Do not
       // execute a newly selected adapter under a previous adapter's claim.
