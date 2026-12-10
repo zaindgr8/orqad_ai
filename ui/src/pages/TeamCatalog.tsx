@@ -749,7 +749,7 @@ export function TeamDetailPane({
     <div className="flex-1 overflow-auto">
       <div className="space-y-5 p-5">
         {/* Header */}
-        <div className="flex items-start justify-between gap-4">
+        <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="min-w-0 space-y-1.5">
             <h2 className="text-base font-semibold">{team.name}</h2>
             <div className="flex flex-wrap items-center gap-1.5">
@@ -2159,6 +2159,7 @@ export function ApplySuccess({
       )}
       <ul className="space-y-1 text-sm">
         <li><a className="text-primary hover:underline" href="/agents/all">View imported agents →</a></li>
+        <li><a className="text-primary hover:underline" href="/issues">View tasks →</a></li>
         <li><a className="text-primary hover:underline" href="/projects">View imported projects →</a></li>
         <li><a className="text-primary hover:underline" href="/routines">View routines →</a></li>
         <li><a className="text-primary hover:underline" href="/activity">View activity log →</a></li>
@@ -2225,7 +2226,7 @@ export function TeamRow({
       </div>
       <div className="flex items-center gap-1.5 text-(length:--text-micro) text-muted-foreground">
         <span>
-          {team.counts.agents}a · {team.counts.projects}p · {team.counts.routines}r · {skillCount(team)}s
+          {team.counts.agents} {team.counts.agents === 1 ? "agent" : "agents"} · {team.counts.routines} {team.counts.routines === 1 ? "routine" : "routines"}
         </span>
         <TrustChip level={team.trustLevel} iconOnly />
       </div>
@@ -2346,7 +2347,7 @@ export function TeamCatalog() {
   useEffect(() => {
     setBreadcrumbs([
       { label: "Org Chart", href: "/org" },
-      { label: "Teams", href: TEAM_CATALOG_ROUTE_ROOT },
+      { label: "Ready-made teams", href: TEAM_CATALOG_ROUTE_ROOT },
     ]);
   }, [setBreadcrumbs]);
 
@@ -2451,8 +2452,11 @@ export function TeamCatalog() {
   return (
     <div className="flex h-full flex-col">
       {/* Toolbar */}
-      <div data-canonical-toolbar="teams" role="toolbar" aria-label="Teams controls" className="flex flex-wrap items-center gap-2 border-b border-border px-5 py-3">
-        <h1 className="text-lg font-semibold">Teams</h1>
+      <div data-canonical-toolbar="teams" role="toolbar" aria-label="Teams controls" className={cn(
+          "flex flex-wrap items-center gap-2 border-b border-border px-5 py-3",
+          !isDesktop && selectedTeam && "hidden",
+        )}>
+        <h1 className="text-lg font-semibold">Ready-made teams</h1>
         <div className="relative">
           <Search className="absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
           <Input
@@ -2626,7 +2630,7 @@ export function TeamCatalog() {
         {(isDesktop || selectedTeam) && (
           <div
             className={cn(
-              "flex min-h-0 flex-1 flex-col",
+              "flex min-h-0 min-w-0 flex-1 flex-col",
               !isDesktop && !selectedTeam && "hidden",
             )}
           >

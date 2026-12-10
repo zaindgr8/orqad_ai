@@ -1,29 +1,10 @@
-import { useEffect, type ReactNode } from "react";
-import { Link } from "@/lib/router";
 import { ArrowRight, Check, X } from "lucide-react";
-import { BringYourOwnAi, CostControl, FeatureGrid, GoalAlignment, Governance, Heartbeats, ORQAD_REPO_URL, ProductDemo, Questions, TaskHistory } from "./LandingSections";
-import { OrqadLogo, OrqadMark, TeammateFace } from "../components/OrqadMark";
+import { BringYourOwnAi, CostControl, FeatureGrid, GoalAlignment, Governance, Heartbeats, ProductDemo, Questions, TaskHistory } from "./LandingSections";
+import { AppLink, LandingShell } from "./LandingShell";
+import { TeammateFace } from "../components/OrqadMark";
 import { cn } from "../lib/utils";
-import { useSuppressConnectionBanner } from "../components/ConnectionStatusBanner";
 
-/** Where every "open the app" button goes: the signed-in home of the user's organisation. */
-export const ORQAD_APP_HOME_PATH = "/home";
-
-/**
- * When the landing page is hosted on its own (for example on Vercel), set
- * VITE_ORQAD_APP_URL at build time to the app's public address so every
- * "open the app" button leaves the static site for the running Orqad server.
- */
-export function orqadAppHref(appUrl: string | undefined = import.meta.env.VITE_ORQAD_APP_URL): string | null {
-  const base = appUrl?.trim().replace(/\/+$/, "");
-  return base ? `${base}${ORQAD_APP_HOME_PATH}` : null;
-}
-
-function AppLink({ className, children }: { className?: string; children: ReactNode }) {
-  const external = orqadAppHref();
-  if (external) return <a href={external} className={className}>{children}</a>;
-  return <Link to={ORQAD_APP_HOME_PATH} className={className}>{children}</Link>;
-}
+export { ORQAD_APP_HOME_PATH, orqadAppHref } from "./LandingShell";
 
 type Teammate = {
   name: string;
@@ -104,59 +85,10 @@ function TeammateCard({ teammate }: { teammate: Teammate }) {
 }
 
 export function LandingPage() {
-  // A separately hosted landing page has no Orqad server behind it, so the
-  // app-wide "Connection interrupted" notice would be wrong there.
-  useSuppressConnectionBanner(orqadAppHref() !== null);
-  useEffect(() => {
-    const previous = document.title;
-    document.title = "Orqad AI: Hire an AI Squad That Never Sleeps";
-    return () => {
-      document.title = previous;
-    };
-  }, []);
-
-  // Scroll reveal: sections fade up as they enter the viewport.
-  useEffect(() => {
-    const nodes = document.querySelectorAll<HTMLElement>(".orqad-reveal");
-    if (typeof IntersectionObserver === "undefined") {
-      nodes.forEach((node) => node.classList.add("is-revealed"));
-      return;
-    }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          entry.target.classList.add("is-revealed");
-          observer.unobserve(entry.target);
-        }
-      },
-      { threshold: 0.08 },
-    );
-    nodes.forEach((node) => observer.observe(node));
-    return () => observer.disconnect();
-  }, []);
-
   const [atlas, ...crew] = SQUAD;
 
   return (
-    <div className="orqad-landing">
-      <header className="orqad-band orqad-nav">
-        <div className="orqad-wrap flex items-center justify-between gap-4">
-          <Link to="/" className="orqad-nav-logo" aria-label="Orqad AI home">
-            <OrqadLogo />
-          </Link>
-          <nav className="flex items-center gap-1 sm:gap-2" aria-label="Main">
-            <a href="#how-it-works" className="orqad-nav-link max-md:hidden">How it works</a>
-            <a href="#features" className="orqad-nav-link max-md:hidden">Features</a>
-            <a href="#costs" className="orqad-nav-link max-md:hidden">Costs</a>
-            <a href="#questions" className="orqad-nav-link max-md:hidden">Questions</a>
-            <AppLink className="orqad-button orqad-button-primary">
-              Open dashboard
-            </AppLink>
-          </nav>
-        </div>
-      </header>
-
+    <LandingShell title="Orqad AI: Hire an AI Squad That Never Sleeps">
       <main>
         <section className="orqad-band orqad-hero" aria-labelledby="orqad-hero-title">
           <div className="orqad-wrap orqad-hero-grid">
@@ -289,23 +221,6 @@ export function LandingPage() {
         </section>
       </main>
 
-      <footer className="orqad-band orqad-footer">
-        <div className="orqad-wrap flex flex-wrap items-start justify-between gap-6">
-          <div className="max-w-md">
-            <OrqadLogo />
-            <p className="mt-3 text-sm text-muted-foreground">
-              Orqad (Organization + Squad): where solo AI tools become a managed workforce.
-            </p>
-          </div>
-          <div className="flex flex-col items-start gap-3 text-sm">
-            <AppLink className="font-semibold text-primary">Open dashboard</AppLink>
-            <a href={ORQAD_REPO_URL} className="font-semibold text-primary">Code on GitHub</a>
-            <span className="flex items-center gap-2 text-muted-foreground">
-              <OrqadMark className="size-4" /> Orqad AI · hire your squad
-            </span>
-          </div>
-        </div>
-      </footer>
-    </div>
+    </LandingShell>
   );
 }

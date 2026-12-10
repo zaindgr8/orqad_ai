@@ -16,6 +16,7 @@ const EXPECTED_BUNDLED_KEYS = [
 const EXPECTED_OPTIONAL_KEYS = [
   "paperclipai/optional/communications/speko-company-phone-agent",
   "paperclipai/optional/content/content-machine",
+  "paperclipai/optional/marketing/sales-marketing",
 ];
 
 const PACKAGE_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -102,6 +103,10 @@ describe("shipped teams catalog", () => {
       "product-design/ux-designer": { role: "designer", reportsTo: null, skills: ["wireframe", "design-critique", "task-planning"] },
       "speko-company-phone-agent/speko-company-phone-agent": { role: "general", reportsTo: null, skills: undefined },
       "content-machine/content-lead": { role: "content-strategist", reportsTo: null, skills: ["content-calendar"] },
+      "sales-marketing/sales-marketing-lead": { role: "cmo", reportsTo: null, skills: ["business-profile", "marketing-calendar"] },
+      "sales-marketing/market-researcher": { role: "researcher", reportsTo: "sales-marketing-lead", skills: ["business-profile", "market-brief"] },
+      "sales-marketing/content-writer": { role: "general", reportsTo: "sales-marketing-lead", skills: ["business-profile", "content-drafting"] },
+      "sales-marketing/sales-rep": { role: "general", reportsTo: "sales-marketing-lead", skills: ["business-profile", "outreach-drafting"] },
     };
     const observed: Record<string, unknown> = {};
     for (const team of catalogTeams) {

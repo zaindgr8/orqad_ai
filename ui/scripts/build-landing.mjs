@@ -3,7 +3,7 @@
 //   1. builds the UI with the landing's public addresses baked in,
 //   2. adds canonical, social-card and structured-data tags to <head>,
 //   3. writes robots.txt, sitemap.xml and vercel.json,
-//   4. prerenders the landing page into index.html, so crawlers that do not run
+//   4. prerenders each public page into its own HTML file, so crawlers that do not run
 //      JavaScript (social previews, most AI crawlers) still read the full page,
 //   5. captures og-image.png from the rendered hero.
 //
@@ -12,7 +12,7 @@
 //        ORQAD_APP_URL  (required: the running Orqad app, e.g. the ngrok address)
 import { spawnSync } from "node:child_process";
 import { createServer } from "node:http";
-import { readFileSync, writeFileSync, existsSync, statSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync, existsSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -74,10 +74,31 @@ try {
   await page.waitForTimeout(800);
   await page.screenshot({ path: path.join(outDir, "og-image.png"), clip: { x: 0, y: 0, width: 1200, height: 630 } });
 
-  const rootHtml = await page.evaluate(() => document.getElementById("root").innerHTML);
-  if (!rootHtml.includes("orqad-hero-title")) throw new Error("Prerender did not capture the landing page.");
-  html = readFileSync(indexPath, "utf8").replace('<div id="root"></div>', `<div id="root">${rootHtml}</div>`);
-  writeFileSync(indexPath, html);
+  // Read every page before saving any: the local server falls back to index.html.
+  const shell = readFileSync(indexPath, "utf8");
+  const prerender = async (urlPath, readySelector) => {
+    await page.goto(`${origin}${urlPath}`, { waitUntil: "networkidle", timeout: 60_000 });
+    await page.waitForSelector(readySelector, { timeout: 30_000 });
+    await page.evaluate(() => document.querySelectorAll(".orqad-reveal").forEach((n) => n.classList.add("is-revealed")));
+    const rootHtml = await page.evaluate(() => document.getElementById("root").innerHTML);
+    return shell.replace('<div id="root"></div>', () => `<div id="root">${rootHtml}</div>`);
+  };
+  const homeHtml = await prerender("/", "#orqad-hero-title");
+
+  const salesPath = "/solutions/sales-marketing";
+  const salesTitle = "AI Sales and Marketing Team | Orqad AI";
+  const salesDescription = "A ready-made AI sales and marketing team that watches your market, drafts posts and follows up with leads, then waits for your approval.";
+  const salesHtml = (await prerender(salesPath, "#orqad-sm-title"))
+    .replace(/<title>[^<]*<\/title>/, `<title>${salesTitle}</title>`)
+    .replace(/(<meta name="description" content=")[^"]*/, `$1${salesDescription}`)
+    .replace(/(<link rel="canonical" href=")[^"]*/, `$1${siteUrl}${salesPath}`)
+    .replace(/(<meta property="og:url" content=")[^"]*/, `$1${siteUrl}${salesPath}`)
+    .replace(/(<meta (?:property="og|name="twitter):title" content=")[^"]*/g, `$1${salesTitle}`)
+    .replace(/(<meta (?:property="og|name="twitter):description" content=")[^"]*/g, `$1${salesDescription}`);
+
+  writeFileSync(indexPath, homeHtml);
+  mkdirSync(path.join(outDir, "solutions"), { recursive: true });
+  writeFileSync(path.join(outDir, "solutions", "sales-marketing.html"), salesHtml);
 } finally {
   await browser.close();
   server.close();

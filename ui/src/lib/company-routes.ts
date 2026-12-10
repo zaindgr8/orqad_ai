@@ -36,7 +36,7 @@ const BOARD_ROUTE_ROOTS = new Set([
   "status",
 ]);
 
-const GLOBAL_ROUTE_ROOTS = new Set(["home", "auth", "invite", "board-claim", "cli-auth", "mcp-connect", "dot-connect", "assistant-connections", "docs", "instance"]);
+const GLOBAL_ROUTE_ROOTS = new Set(["home", "auth", "invite", "board-claim", "cli-auth", "mcp-connect", "dot-connect", "assistant-connections", "docs", "instance", "solutions"]);
 
 export function normalizeCompanyPrefix(prefix: string): string {
   return prefix.trim().toUpperCase();

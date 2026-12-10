@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "packageName": "@paperclipai/teams-catalog",
   "packageVersion": "0.1.0",
-  "generatedAt": "2026-11-09T20:56:53.242Z",
+  "generatedAt": "2026-12-10T15:28:02.849Z",
   "teams": [
     {
       "id": "paperclipai:bundled:company-defaults:core-exec-team",
@@ -96,14 +96,14 @@
         {
           "path": "TEAM.md",
           "kind": "team",
-          "sizeBytes": 2014,
-          "sha256": "e0c38e9af1a5dd1888fb81a72feba75a9ab1be4c78d8ceb658e2e5cd621c5096"
+          "sizeBytes": 2006,
+          "sha256": "9760b1a17f88602211d6ec1b7926d42e7ab521d2232a9a699486c1143739d5ec"
         },
         {
           "path": "agents/ceo/AGENTS.md",
           "kind": "agent",
-          "sizeBytes": 263,
-          "sha256": "75848c6f794646a93e23bc73b80d31ef0eb8b83c105423eb98ea29e7685d2fd0"
+          "sizeBytes": 259,
+          "sha256": "c645e06cb4824155791982e5d16856713b9ebd04493eb3644dfa44047a8e1a21"
         },
         {
           "path": "agents/cto/AGENTS.md",
@@ -132,7 +132,7 @@
       ],
       "trustLevel": "markdown_only",
       "compatibility": "compatible",
-      "contentHash": "sha256:9d0416ebc0a81585dc51b73efb25decba9e1e3f3741940fc9fca74f3238f344d"
+      "contentHash": "sha256:a67f160de30cb250d9010cc3ea5a4beef706b038a4bea706a4de66aca03a4f02"
     },
     {
       "id": "paperclipai:bundled:product:product-design",
@@ -421,14 +421,14 @@
         {
           "path": "TEAM.md",
           "kind": "team",
-          "sizeBytes": 1097,
-          "sha256": "04c89ffaf7d8d778b1e18bae7cbea3c5740c359a61c42a139759eaad443b7f76"
+          "sizeBytes": 1089,
+          "sha256": "3098cd9b9c396a7763dd22fd2db64c9a28af6ee9e34a9efc6b2b16b7c67c82b6"
         },
         {
           "path": "agents/speko-company-phone-agent/AGENTS.md",
           "kind": "agent",
-          "sizeBytes": 3202,
-          "sha256": "76953ef1ab541a219d9835bd0a3461845e92a1861e90675a167734854f2647f2"
+          "sizeBytes": 3186,
+          "sha256": "55738f6129d3125c61d76ecf1f827412ae28c125728318f3a4eeb91e34176501"
         },
         {
           "path": "LICENSE",
@@ -439,13 +439,13 @@
         {
           "path": "README.md",
           "kind": "readme",
-          "sizeBytes": 1417,
-          "sha256": "445c4b7ec5a201b73123aba1ce5dbb5a52352ed488364eed62a041c30656c7d7"
+          "sizeBytes": 1409,
+          "sha256": "8e23a67fe78c14bf3907ab022502c95ce18779db662c212db57ff295f9d78b87"
         }
       ],
       "trustLevel": "assets",
       "compatibility": "compatible",
-      "contentHash": "sha256:4a38efe38a407db87a6872880aa9c575f39b34dbb8c0c65dbac0d28aec69116c"
+      "contentHash": "sha256:c84624db76939af62fa35bfbe9817219b41a2d3a73e30d2d7f18a928b9729d46"
     },
     {
       "id": "paperclipai:optional:content:content-machine",
@@ -534,6 +534,213 @@
       "trustLevel": "markdown_only",
       "compatibility": "compatible",
       "contentHash": "sha256:06822cec5f2b6910cb37ba0ebd5e04ed5c7e34f77225564ddddc2470779cdaa6"
+    },
+    {
+      "id": "paperclipai:optional:marketing:sales-marketing",
+      "key": "paperclipai/optional/marketing/sales-marketing",
+      "kind": "optional",
+      "category": "marketing",
+      "slug": "sales-marketing",
+      "name": "Sales & Marketing",
+      "description": "A ready-made sales and marketing team that researches your market, drafts content and outreach in your voice, and asks for your approval before anything goes out.",
+      "path": "catalog/optional/marketing/sales-marketing",
+      "entrypoint": "TEAM.md",
+      "schema": "agentcompanies/v1",
+      "defaultInstall": false,
+      "recommendedForCompanyTypes": [
+        "agency",
+        "ecommerce",
+        "services",
+        "startup",
+        "company-root"
+      ],
+      "tags": [
+        "sales",
+        "marketing",
+        "content",
+        "research",
+        "routines"
+      ],
+      "counts": {
+        "agents": 4,
+        "projects": 1,
+        "tasks": 1,
+        "routines": 4,
+        "localSkills": 5,
+        "catalogSkills": 0,
+        "externalSkillSources": 0
+      },
+      "rootAgentSlugs": [
+        "sales-marketing-lead"
+      ],
+      "agentSlugs": [
+        "content-writer",
+        "market-researcher",
+        "sales-marketing-lead",
+        "sales-rep"
+      ],
+      "projectSlugs": [
+        "sales-and-marketing"
+      ],
+      "requiredSkills": [
+        {
+          "type": "local",
+          "ref": "business-profile",
+          "agentSlugs": [
+            "content-writer",
+            "market-researcher",
+            "sales-marketing-lead",
+            "sales-rep"
+          ],
+          "resolved": true,
+          "localPath": "skills/business-profile/SKILL.md"
+        },
+        {
+          "type": "local",
+          "ref": "content-drafting",
+          "agentSlugs": [
+            "content-writer"
+          ],
+          "resolved": true,
+          "localPath": "skills/content-drafting/SKILL.md"
+        },
+        {
+          "type": "local",
+          "ref": "market-brief",
+          "agentSlugs": [
+            "market-researcher"
+          ],
+          "resolved": true,
+          "localPath": "skills/market-brief/SKILL.md"
+        },
+        {
+          "type": "local",
+          "ref": "marketing-calendar",
+          "agentSlugs": [
+            "sales-marketing-lead"
+          ],
+          "resolved": true,
+          "localPath": "skills/marketing-calendar/SKILL.md"
+        },
+        {
+          "type": "local",
+          "ref": "outreach-drafting",
+          "agentSlugs": [
+            "sales-rep"
+          ],
+          "resolved": true,
+          "localPath": "skills/outreach-drafting/SKILL.md"
+        }
+      ],
+      "envInputs": [],
+      "sourceRefs": [],
+      "files": [
+        {
+          "path": "TEAM.md",
+          "kind": "team",
+          "sizeBytes": 2412,
+          "sha256": "c1e43791fecbc2c5ff29959c7c2efb428d1242c3b066ecafadafec331783f0f0"
+        },
+        {
+          "path": ".paperclip.yaml",
+          "kind": "extension",
+          "sizeBytes": 872,
+          "sha256": "75ed2a0061c4d4cdcf81b44f1ff563088abb58cda12ff826b0058984303593cd"
+        },
+        {
+          "path": "agents/content-writer/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 862,
+          "sha256": "41396f7d958713f271c10f30c40946a46df35a0ea5a3663a63e8927ac7408ed9"
+        },
+        {
+          "path": "agents/market-researcher/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 869,
+          "sha256": "dc592ddc69044c7dd68608ab02e4766edcf6ba71373cb0245f853330fccac6be"
+        },
+        {
+          "path": "agents/sales-marketing-lead/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 1313,
+          "sha256": "283fbd3946808091bbd0cadb349c871e3434906042cbcaa4bbb037155e8da87b"
+        },
+        {
+          "path": "agents/sales-rep/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 881,
+          "sha256": "b92f090fae9881943c8467e21a12a49419e4d6215d128086b4f7d2077dc707a5"
+        },
+        {
+          "path": "projects/sales-and-marketing/PROJECT.md",
+          "kind": "project",
+          "sizeBytes": 313,
+          "sha256": "7bddb2077111426e8b91aff83ecdc8d7578cfd2462bf60d50c97c76c2fad9b05"
+        },
+        {
+          "path": "projects/sales-and-marketing/tasks/friday-results-review/TASK.md",
+          "kind": "task",
+          "sizeBytes": 334,
+          "sha256": "56635dddd0360f07a0f0a45919201b442001cc31ed9ff3c48282505a8ca09fd9"
+        },
+        {
+          "path": "projects/sales-and-marketing/tasks/lead-follow-up-drafts/TASK.md",
+          "kind": "task",
+          "sizeBytes": 389,
+          "sha256": "3b0d9ebe873046905b19d40c1aaea6f4e6da2581abf9ec50386738e3c644d7d2"
+        },
+        {
+          "path": "projects/sales-and-marketing/tasks/learn-our-business/TASK.md",
+          "kind": "task",
+          "sizeBytes": 366,
+          "sha256": "11b153843e127a4e3da4f3277af376b25eb0e94679fb6b8647c1e75dd594d81f"
+        },
+        {
+          "path": "projects/sales-and-marketing/tasks/morning-market-brief/TASK.md",
+          "kind": "task",
+          "sizeBytes": 311,
+          "sha256": "ff48836860a59e2764ad4a605baf1b7ab18d85e5195b0494268a0a01e11f30d9"
+        },
+        {
+          "path": "projects/sales-and-marketing/tasks/weekly-content-plan/TASK.md",
+          "kind": "task",
+          "sizeBytes": 329,
+          "sha256": "e173fd935964f787db02c15b382bcee3f7e2efbe0e25f5672168c3cbeab189fa"
+        },
+        {
+          "path": "skills/business-profile/SKILL.md",
+          "kind": "skill",
+          "sizeBytes": 1170,
+          "sha256": "831a3d88b6f82753541f3fd4f839bfd2abfc7ac10044dfb415b1e709e8ea017f"
+        },
+        {
+          "path": "skills/content-drafting/SKILL.md",
+          "kind": "skill",
+          "sizeBytes": 959,
+          "sha256": "cb6469d47f0a185cdb2d97112de75624692bf224e9e3390c0f867016b3a6a5e3"
+        },
+        {
+          "path": "skills/market-brief/SKILL.md",
+          "kind": "skill",
+          "sizeBytes": 933,
+          "sha256": "81fea6d834cd30749d1b6c9c9161b788902f829653e7bbf81d8fd3231bd60671"
+        },
+        {
+          "path": "skills/marketing-calendar/SKILL.md",
+          "kind": "skill",
+          "sizeBytes": 767,
+          "sha256": "c253f19d0d32c8608674c8e62b992a3fcdde7b86a0faafa7323b71137ecbafdf"
+        },
+        {
+          "path": "skills/outreach-drafting/SKILL.md",
+          "kind": "skill",
+          "sizeBytes": 935,
+          "sha256": "a60f9e477b17535413c731bcaa910439e8734740118c90d3b29b21bd308264d5"
+        }
+      ],
+      "trustLevel": "assets",
+      "compatibility": "compatible",
+      "contentHash": "sha256:5189e832629722cc0f4d675ba4e9a92279ffab8dd5c0a56aa9c6c54a101bd57d"
     }
   ]
 }

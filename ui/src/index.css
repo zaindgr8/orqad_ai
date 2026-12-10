@@ -6242,6 +6242,7 @@ html.dark .coordinator-workspace {
 .orqad-ladder li:nth-child(2) { margin-inline-start: 6%; }
 .orqad-ladder li:nth-child(3) { margin-inline-start: 12%; }
 .orqad-ladder li:nth-child(4) { margin-inline-start: 18%; }
+.orqad-ladder li:nth-child(5) { margin-inline-start: 24%; }
 .orqad-ladder small { display: block; opacity: 0.75; }
 .orqad-timeline { overflow-x: auto; }
 .orqad-timeline-inner { min-width: calc(var(--spacing) * 160); }
