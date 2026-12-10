@@ -7,7 +7,7 @@
   <a href="#how-it-works"><strong>How it works</strong></a> &middot;
   <a href="#meet-your-squad"><strong>Meet your squad</strong></a> &middot;
   <a href="#development"><strong>Development</strong></a>
-</p>x
+</p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/license-MIT-5B3DF5" alt="MIT License" />
@@ -90,7 +90,7 @@ pnpm verify                        # run the tests affected by your change
 
 See [`doc/DEVELOPING.md`](doc/DEVELOPING.md) for the full workflow and [`DESIGN.md`](DESIGN.md) for UI rules.
 
-## Brand
+## Brand!
 
 - **Colours:** Squad Violet `#5B3DF5`, Ink `#1B1A2E`, Cream `#FFF9F1`, Lilac `#EEE9FF`, and one colour per teammate — Coral `#FF7B5C`, Sky `#5AB8FF`, Mint `#4FD8A0`, Sunny `#FFC94A`.
 - **Type:** Plus Jakarta Sans. Headlines ExtraBold, sentence case.
